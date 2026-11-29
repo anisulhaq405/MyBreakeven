@@ -94,6 +94,47 @@
 .article-table-scroll th,.article-table-scroll td{padding:10px 16px;border-top:1px solid #e7e9f2;text-align:left}
 .article-table-scroll thead th{background:#f4f3ff}
 .article-table-scroll td:last-child{text-align:right;white-space:nowrap}
+
+.growth-comparison table {
+  min-width: 0;
+  table-layout: fixed;
+}
+.growth-comparison thead th:first-child { width: 22%; }
+.growth-comparison thead th:nth-child(2) { width: 32%; }
+.growth-comparison th,
+.growth-comparison td,
+.growth-comparison td:last-child {
+  text-align: left;
+  vertical-align: top;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.growth-comparison-label { display: none; }
+
+@media (max-width: 600px) {
+  .growth-comparison thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+  .growth-comparison table,
+  .growth-comparison tbody,
+  .growth-comparison tr,
+  .growth-comparison th,
+  .growth-comparison td {
+    display: block;
+  }
+  .growth-comparison tbody th { background: #f4f3ff; }
+  .growth-comparison tbody td { border-top: 0; }
+  .growth-comparison-label {
+    display: block;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+}
+
 .industry-quick-calculator{padding:55px max(24px,calc((100% - 1180px)/2));background:#f6f7ff;scroll-margin-top:95px}
 .industry-quick-intro{max-width:790px}.industry-quick-intro>span{color:#6251ca;font-size:11px;font-weight:800;letter-spacing:.12em}.industry-quick-intro h2{margin:11px 0;font:700 clamp(28px,3vw,38px)/1.2 Sora,sans-serif;color:#17213b}.industry-quick-intro p{color:#52617a;line-height:1.65}
 .industry-quick-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px 24px;margin-top:27px}.industry-quick-fields label{display:block;min-width:0;color:#26344d;font-size:13px;font-weight:650}.industry-quick-fields label>span:first-child{display:block;margin-bottom:7px}.industry-quick-control{display:flex;align-items:center;gap:6px;min-width:0;padding:0 12px;border:1px solid #cbd2e4;border-radius:10px;background:#fff}.industry-quick-control:focus-within{outline:2px solid #6b5af3;outline-offset:2px}.industry-quick-control input{width:100%;min-width:0;height:44px;border:0;outline:0;background:transparent;color:#15223e;font-size:15px;font-weight:650;font-family:inherit}.industry-quick-control b{color:#65738c;font-size:12px}
