@@ -1,6 +1,27 @@
 export const growthUpdateDate = '2026-11-28';
 
 export const growthUpdates = {
+  'working-capital-loans': {
+    updated: '2026-11-29',
+    title: 'Working Capital Loans: Compare Costs and Repayment',
+    description: 'Compare working capital loans, credit lines and SBA options. Use a four-week cash-flow example to size your cash gap and test net proceeds, fees and repayment.',
+    heading: 'Compare working capital financing by cash need and repayment date',
+    copy: 'First identify the lowest expected cash balance before borrowing. In the four-week example below, a $10,000 shortfall plus a $3,000 minimum reserve means the business needs $13,000 in usable cash at its low point. Check when funds arrive and when payments start before comparing offers.',
+    table: {
+      headers: ['Option', 'When it may fit', 'What to compare'],
+      rows: [
+        ['Short-term term loan', 'You need one amount upfront for a defined operating cycle.', 'Gross amount, withheld fees, net deposit, first payment and total repayment.'],
+        ['Revolving line of credit', 'Draws and collections repeat, and borrowing needs change over time.', 'Draw conditions, usable limit, rate, unused-line or draw fees, and maturity.'],
+        ['Receivables or inventory-backed line', 'Eligible assets support a draw against the borrowing base.', 'Advance rates, eligibility changes, reporting and what happens if collections slow.'],
+        ['SBA 7(a) Working Capital Pilot', 'You are comparing a monitored line for eligible business working-capital needs.', 'Ask a participating lender about program eligibility, required records, collateral and terms.'],
+      ],
+    },
+    followup: [
+      'Compare offers on usable cash. In a separate fictional comparison, a $13,250 advance with a $250 fee withheld deposits $13,000. If total repayment is $13,750, the cost is $750 relative to the deposit. An offer that deposits $13,000 and requires $13,800 in total payments costs $800. These are dollar costs. A weekly repayment can still strain cash sooner than a later payment, so compare dated payment schedules as well.',
+      'Stress-test the reserve. In the four-week line-of-credit case below, drawing $13,100 instead of $13,000 covers the $100 draw fee. At the stated 12% annual simple rate for 28 days on a 365-day basis, interest is $120.59. After full repayment and both charges, ending cash is $2,779.41, which is $220.59 below the $3,000 reserve. Delay the expected customer collection in your forecast to see whether the proposed payment still fits.',
+    ],
+    links: [['Forecast cash before and after borrowing', '/calculators/cash-flow-forecast-template/'], ['Compare business loan offers and fees', '/blogs/business-loans/'], ['Check the SBA 7(a) program and Working Capital Pilot', 'https://www.sba.gov/loans/7a-loans/']],
+  },
   'calculate-contribution-margin': {
     description: 'Calculate contribution margin per unit and as a percentage of sales. See how shipping, sales fees and unit cost change what each sale contributes.',
     heading: 'Calculate contribution margin per unit and as a percentage',
@@ -59,4 +80,4 @@ export const growthUpdates = {
   },
 };
 
-export const expectedGrowthDate = (slug, currentDate) => growthUpdates[slug] ? growthUpdateDate : currentDate;
+export const expectedGrowthDate = (slug, currentDate) => growthUpdates[slug]?.updated || (growthUpdates[slug] ? growthUpdateDate : currentDate);

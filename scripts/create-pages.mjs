@@ -1,4 +1,4 @@
-import {growthUpdates, growthUpdateDate} from "../src/organicGrowthUpdates.js";
+import {growthUpdates, growthUpdateDate, expectedGrowthDate} from "../src/organicGrowthUpdates.js";
 import {editorialTeamAuthor, latestBlogCredit} from "../src/editorialCredits.js";
 import {thaiCaseRoute,thaiCaseDate,thaiCaseUpdated,thaiCaseImage,thaiCaseAlt,thaiCaseFaq} from '../src/thaiCaseData.js';
 import{statementResource,statementFaq}from '../src/incomeStatementContent.js';
@@ -266,7 +266,7 @@ for (const [route, [title, description, heading, privatePage = false]] of Object
 }
 for (const originalArticle of allArticles) {
   const growth = growthUpdates[originalArticle.slug];
-  const article = growth ? {...originalArticle, seoTitle: growth.title || originalArticle.seoTitle, metaDescription: growth.description, modified: growthUpdateDate} : originalArticle;
+  const article = growth ? {...originalArticle, seoTitle: growth.title || originalArticle.seoTitle, metaDescription: growth.description, modified: expectedGrowthDate(originalArticle.slug,originalArticle.modified)} : originalArticle;
   const route = `blogs/${article.slug}`;
   const canonical = `https://mybreakeven.com/${route}/`;
   const title = `${article.seoTitle} | MyBreakeven`;
@@ -399,7 +399,7 @@ articleModified.set('https://mybreakeven.com/guides/financial-ratios/','2026-11-
 articleModified.set('https://mybreakeven.com/guides/landscaping-business/','2026-11-18');
 articleModified.set('https://mybreakeven.com/'+thaiCaseRoute+'/',thaiCaseUpdated);
 articleModified.set('https://mybreakeven.com/blogs/'+latestBlogCredit.slug+'/',latestBlogCredit.updated);
-for (const slug of Object.keys(growthUpdates)) articleModified.set(`https://mybreakeven.com/blogs/${slug}/`, growthUpdateDate);
+for (const slug of Object.keys(growthUpdates)) articleModified.set(`https://mybreakeven.com/blogs/${slug}/`, expectedGrowthDate(slug));
 articleModified.set("https://mybreakeven.com/calculators/business-roi-calculator/", growthUpdateDate);
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${publicUrls.map(url => `  <url><loc>${escapeHtml(url)}</loc>${articleModified.has(url) ? `<lastmod>${escapeHtml(articleModified.get(url))}</lastmod>` : ""}</url>`).join("\n")}\n</urlset>\n`;
 await writeFile(new URL("../dist/sitemap.xml", import.meta.url), sitemap);
