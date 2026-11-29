@@ -1,6 +1,15 @@
 export const growthUpdateDate = '2026-11-28';
 
 export const growthUpdates = {
+  'net-income': {
+    updated: '2026-11-29',
+    description: 'Calculate business net income and net profit margin from the same income statement. See worked examples for a profit, a loss and zero net revenue.',
+    section: {
+      id: 'ratios',
+      title: 'Net profit margin formula',
+      html: `<p><strong>Net profit margin (%) = (net income ÷ net revenue) × 100.</strong> Use the bottom-line net income and net revenue for the same business and reporting period. In the annual case above, $15,600 ÷ $80,000 × 100 = <strong>19.5%</strong>. The business earned 19.5 cents of net profit per dollar of net revenue.</p><ul><li><strong>Net loss:</strong> If the same $80,000 in net revenue came with a $4,000 net loss, the margin would be −$4,000 ÷ $80,000 × 100 = <strong>−5%</strong>. That is a loss of five cents per dollar of net revenue.</li><li><strong>Zero net revenue:</strong> The margin is undefined because the denominator is zero. Report the dollar profit or loss and mark the margin as unavailable.</li></ul><p>Using the same $80,000 denominator, gross profit of $44,000 gives a 55% gross margin and operating income of $20,000 gives a 25% operating margin. The <a href="/guides/financial-ratios/#reference">financial ratios guide</a> compares these measures, and the <a href="/calculators/operating-profit-margin-calculator/">operating profit margin calculator</a> lets you test the operating subtotal separately. Use the <a href="/resources/income-statement-template/#ytd">monthly and year-to-date income statement template</a> to find matching net income and net revenue totals.</p>`,
+    },
+  },
   'working-capital-loans': {
     updated: '2026-11-29',
     title: 'Working Capital Loans: Compare Costs and Repayment',

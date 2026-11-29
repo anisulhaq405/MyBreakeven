@@ -43,6 +43,10 @@ const dateLabel = value => new Date(`${value}T12:00:00Z`).toLocaleDateString("en
 export default function LongformArticle({ article: a }) {
   const slug = a?.slug;
   const growthUpdate = growthUpdates[slug];
+  const updatedSection = growthUpdate?.section;
+  const bodyHtml = updatedSection
+    ? a.html.replace(new RegExp(`<h2 id="${updatedSection.id}">[\\s\\S]*?(?=<h2 |$)`), () => `<h2 id="${updatedSection.id}">${updatedSection.title}</h2>${updatedSection.html}`)
+    : a?.html;
   const editorialExample = slug === latestBlogCredit.slug;
   const hasIntroWidget = ['cash-flow-statement','how-to-analyze-financial-statements','marginal-cost','average-cost-per-unit','salon-booth-rent-vs-commission-owner','operating-cash-flow', 'master-budget', 'cost-drivers-small-business', 'job-order-costing', 'margin-vs-markup', 'calculate-contribution-margin', 'high-low-method', 'flexible-budget-variance-analysis', 'make-or-buy-decision', 'break-even-analysis-example'].includes(slug);
   const guideType = articleGuideType(a);
@@ -62,14 +66,14 @@ export default function LongformArticle({ article: a }) {
     <div className="article-meta"><time dateTime={a.published}>{a.editorialStatus==='draft'?'Draft prepared':'Published'} {dateLabel(a.published)}</time>{growthUpdate ? <time dateTime={expectedGrowthDate(slug,a.modified)}>Updated {dateLabel(expectedGrowthDate(slug,a.modified))}</time> : editorialExample ? <time dateTime={latestBlogCredit.updated}>Updated {dateLabel(latestBlogCredit.updated)}</time> : <span>Updated {dateLabel(a.modified)}</span>}</div>
     <p className="article-note">{editorialExample ? <>By <a href={editorialTeam.path} rel="author">{editorialTeam.name}</a>.</> : <>Published by <a href="/about-us/">MyBreakeven</a>.</>} <a href="/editorial-policy/">Editorial standards and corrections</a>. Report a calculation or content issue to <a href="mailto:mybreakeven1@gmail.com">mybreakeven1@gmail.com</a>.</p>
     <p className="article-lead">{a.description}</p>
-    {growthUpdate && slug!=='calculate-contribution-margin' && slug!=='working-capital-loans' && <GrowthArticleUpdate slug={slug} update={growthUpdate}/>}
+    {growthUpdate?.heading && slug!=='calculate-contribution-margin' && slug!=='working-capital-loans' && <GrowthArticleUpdate slug={slug} update={growthUpdate}/>}
     <GuideCalculatorLink slug={a.slug} />
     <EcommerceExampleLink slug={a.slug} />
     <ScenarioAnalysisLink slug={a.slug || slug} />
     <RestaurantExampleLink slug={a.slug} />
     <div className="article-tags" aria-label="Article topics">{a.tags.map(tag => <span key={tag}>{tag}</span>)}</div><GuideTopicLink article={a}/>
     {['how-to-price-products-for-ecommerce','lawn-care-pricing-per-acre'].includes(slug)&&<Batch3QuoteReview kind={slug==='lawn-care-pricing-per-acre'?'lawn':'ecommerce'}/>}
-    {a.sectionLinks&&<nav className="article-section-nav" aria-label="Guide sections">{a.sectionLinks.map(([id,label])=><a key={id} href={`#${id}`}>{label}</a>)}</nav>}
+    {a.sectionLinks&&<nav className="article-section-nav" aria-label="Guide sections">{a.sectionLinks.map(([id,label])=><a key={id} href={`#${id}`}>{id === updatedSection?.id ? updatedSection.title : label}</a>)}</nav>}
     {a.answerHtml&&<section className="article-summary" dangerouslySetInnerHTML={{__html:presentClickAnswer(a)}} />}
     {slug==='working-capital-loans'&&<GrowthArticleUpdate slug={slug} update={growthUpdate}/>}
     {slug==='salon-booth-rent-vs-commission-owner'&&<SalonBoothComparison/>}
@@ -88,7 +92,7 @@ export default function LongformArticle({ article: a }) {
     {slug==='make-or-buy-decision'&&<MakeOrBuyWidget/>}
     {slug==='break-even-analysis-example'&&<BreakEvenChartWidget/>}
     <figure className="article-featured"><img src={a.image} {...responsiveFeatureProps(a.image)} alt={a.alt} width={blogImageDimensions[a.image]?.width || 1200} height={blogImageDimensions[a.image]?.height || 675} fetchPriority={hasIntroWidget?undefined:'high'} loading={hasIntroWidget?'lazy':undefined} decoding="async"/><figcaption>{a.imageCaption}</figcaption></figure>
-    <div className="day1-markdown" dangerouslySetInnerHTML={{ __html: a.html.replaceAll('support@mybreakeven.com','mybreakeven1@gmail.com') }} />
+    <div className="day1-markdown" dangerouslySetInnerHTML={{ __html: bodyHtml.replaceAll('support@mybreakeven.com','mybreakeven1@gmail.com') }} />
     <DiscoveryNextStep article={a}/>
     <NovemberTopicConnections article={a}/><ScenarioAnalysis slug={a.slug || slug} />
     {!faq.inline && faq.items.length > 0 && <section className="article-faq" id={a.sectionLinks?'guide-faqs':undefined}><h2>Frequently asked questions</h2>{faq.items.map(item => <details key={item.q}><summary>{item.q}</summary><p>{item.a}</p></details>)}</section>}
