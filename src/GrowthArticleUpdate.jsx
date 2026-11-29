@@ -41,12 +41,15 @@ export default function GrowthArticleUpdate({slug, update}) {
   return <section className="article-summary" aria-labelledby="growth-answer" id="worked-calculation">
     <h2 id="growth-answer">{update.heading}</h2>
     <p>{update.copy}</p>
-    {update.table && <div className="article-table-scroll" role="region" aria-label={update.heading} tabIndex={0}>
-      <table>
-        <thead><tr>{update.table.headers.map(label => <th key={label} scope="col">{label}</th>)}</tr></thead>
-        <tbody>{update.table.rows.map(([label, ...cells]) => <tr key={label}>
-          <th scope="row">{label}</th>
-          {cells.map(cell => <td key={cell}>{cell}</td>)}
+    {update.table && <div className="article-table-scroll growth-comparison">
+      <table role="table" aria-labelledby="growth-answer">
+        <thead role="rowgroup"><tr role="row">{update.table.headers.map(label => <th key={label} scope="col" role="columnheader">{label}</th>)}</tr></thead>
+        <tbody role="rowgroup">{update.table.rows.map(([label, ...cells]) => <tr key={label} role="row">
+          <th scope="row" role="rowheader">{label}</th>
+          {cells.map((cell, index) => <td key={cell} role="cell">
+            <span className="growth-comparison-label" aria-hidden="true">{update.table.headers[index + 1]}</span>
+            {cell}
+          </td>)}
         </tr>)}</tbody>
       </table>
     </div>}
