@@ -41,6 +41,16 @@ export default function GrowthArticleUpdate({slug, update}) {
   return <section className="article-summary" aria-labelledby="growth-answer" id="worked-calculation">
     <h2 id="growth-answer">{update.heading}</h2>
     <p>{update.copy}</p>
+    {update.table && <div className="article-table-scroll" role="region" aria-label={update.heading} tabIndex={0}>
+      <table>
+        <thead><tr>{update.table.headers.map(label => <th key={label} scope="col">{label}</th>)}</tr></thead>
+        <tbody>{update.table.rows.map(([label, ...cells]) => <tr key={label}>
+          <th scope="row">{label}</th>
+          {cells.map(cell => <td key={cell}>{cell}</td>)}
+        </tr>)}</tbody>
+      </table>
+    </div>}
+    {update.followup?.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
     {slug === 'how-to-calculate-cost-of-goods-sold' && <CogsCalculator/>}
     {slug === 'payback-period' && <label>Excel cash-flow schedule
       <textarea aria-label="Excel cash-flow schedule" readOnly rows={6} defaultValue={excelSchedule} style={{display:'block',width:'100%',maxWidth:'100%',boxSizing:'border-box'}}/>

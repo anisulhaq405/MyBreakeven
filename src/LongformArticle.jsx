@@ -1,5 +1,5 @@
 import {editorialTeam, latestBlogCredit} from './editorialCredits.js';
-import {growthUpdates, growthUpdateDate} from './organicGrowthUpdates.js';
+import {growthUpdates, expectedGrowthDate} from './organicGrowthUpdates.js';
 import GrowthArticleUpdate from './GrowthArticleUpdate.jsx';
 import DiscoveryNextStep from './DiscoveryNextStep.jsx';
 import {presentClickAnswer} from './clickAnswerPresentation.js';
@@ -59,10 +59,10 @@ export default function LongformArticle({ article: a }) {
     {a.tag === "Agency" && <AgencyClusterLink />}{a.tag === "E-commerce" && <EcommerceClusterLink />}{a.tag === "Photography" && <PhotographyClusterLink />}{a.tag === "Restaurant" && <RestaurantClusterLink />}{a.tag === "Salon" && <SalonClusterLink />}{a.tag === "Cleaning" && <CleaningClusterLink />}{a.tag === "Landscaping" && <LandscapingClusterLink />}{a.tag === "Mobile Detailing" && <MobileDetailingClusterLink />}
     {a.editorialStatus==='draft'&&<p className="article-note" role="status">Unpublished draft for review</p>}
     <span>{a.tag} {guideType}</span><h1>{a.title}</h1>
-    <div className="article-meta"><time dateTime={a.published}>{a.editorialStatus==='draft'?'Draft prepared':'Published'} {dateLabel(a.published)}</time>{growthUpdate ? <time dateTime={growthUpdateDate}>Updated {dateLabel(growthUpdateDate)}</time> : editorialExample ? <time dateTime={latestBlogCredit.updated}>Updated {dateLabel(latestBlogCredit.updated)}</time> : <span>Updated {dateLabel(a.modified)}</span>}</div>
+    <div className="article-meta"><time dateTime={a.published}>{a.editorialStatus==='draft'?'Draft prepared':'Published'} {dateLabel(a.published)}</time>{growthUpdate ? <time dateTime={expectedGrowthDate(slug,a.modified)}>Updated {dateLabel(expectedGrowthDate(slug,a.modified))}</time> : editorialExample ? <time dateTime={latestBlogCredit.updated}>Updated {dateLabel(latestBlogCredit.updated)}</time> : <span>Updated {dateLabel(a.modified)}</span>}</div>
     <p className="article-note">{editorialExample ? <>By <a href={editorialTeam.path} rel="author">{editorialTeam.name}</a>.</> : <>Published by <a href="/about-us/">MyBreakeven</a>.</>} <a href="/editorial-policy/">Editorial standards and corrections</a>. Report a calculation or content issue to <a href="mailto:mybreakeven1@gmail.com">mybreakeven1@gmail.com</a>.</p>
     <p className="article-lead">{a.description}</p>
-    {growthUpdate && slug!=='calculate-contribution-margin' && <GrowthArticleUpdate slug={slug} update={growthUpdate}/>}
+    {growthUpdate && slug!=='calculate-contribution-margin' && slug!=='working-capital-loans' && <GrowthArticleUpdate slug={slug} update={growthUpdate}/>}
     <GuideCalculatorLink slug={a.slug} />
     <EcommerceExampleLink slug={a.slug} />
     <ScenarioAnalysisLink slug={a.slug || slug} />
@@ -71,6 +71,7 @@ export default function LongformArticle({ article: a }) {
     {['how-to-price-products-for-ecommerce','lawn-care-pricing-per-acre'].includes(slug)&&<Batch3QuoteReview kind={slug==='lawn-care-pricing-per-acre'?'lawn':'ecommerce'}/>}
     {a.sectionLinks&&<nav className="article-section-nav" aria-label="Guide sections">{a.sectionLinks.map(([id,label])=><a key={id} href={`#${id}`}>{label}</a>)}</nav>}
     {a.answerHtml&&<section className="article-summary" dangerouslySetInnerHTML={{__html:presentClickAnswer(a)}} />}
+    {slug==='working-capital-loans'&&<GrowthArticleUpdate slug={slug} update={growthUpdate}/>}
     {slug==='salon-booth-rent-vs-commission-owner'&&<SalonBoothComparison/>}
     {slug==='operating-cash-flow'&&<OperatingCashFlowWidget/>}
     {slug==='margin-vs-markup'&&<><ReviewConnections kind="margin"/><MarginMarkupWidget/></>}
