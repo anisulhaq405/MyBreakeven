@@ -101,8 +101,8 @@ for (const [route, [title, description, heading, privatePage = false]] of Object
   ] };
   if (route === 'guides/financial-ratios') {
     const page=pageSchema['@graph'].find(e=>e['@type']==='WebPage');
-    Object.assign(page,{datePublished:financeGuideDate,dateModified:"2026-11-18",mainEntity:{'@id':canonical+'#article'},primaryImageOfPage:{'@type':'ImageObject',url:'https://mybreakeven.com'+financialRatiosHub.image,width:1200,height:675}});
-    pageSchema['@graph'].push({'@type':'Article','@id':canonical+'#article',headline:heading,description,datePublished:financeGuideDate,dateModified:"2026-11-18",inLanguage:'en-US',author:{'@id':'https://mybreakeven.com/#organization'},publisher:{'@id':'https://mybreakeven.com/#organization'},mainEntityOfPage:{'@id':canonical+'#webpage'}});
+    Object.assign(page,{datePublished:financeGuideDate,dateModified:financialRatiosHub.updated,mainEntity:{'@id':canonical+'#article'},primaryImageOfPage:{'@type':'ImageObject',url:'https://mybreakeven.com'+financialRatiosHub.image,width:1200,height:675}});
+    pageSchema['@graph'].push({'@type':'Article','@id':canonical+'#article',headline:heading,description,datePublished:financeGuideDate,dateModified:financialRatiosHub.updated,inLanguage:'en-US',author:{'@id':'https://mybreakeven.com/#organization'},publisher:{'@id':'https://mybreakeven.com/#organization'},mainEntityOfPage:{'@id':canonical+'#webpage'}});
     pageSchema['@graph'].push({'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:'https://mybreakeven.com/'},{'@type':'ListItem',position:2,name:'Guides',item:'https://mybreakeven.com/blogs/'},{'@type':'ListItem',position:3,name:heading,item:canonical}]});
     pageSchema['@graph'].push({'@type':'FAQPage',mainEntity:financialRatiosHub.faq.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))});
   }
@@ -112,7 +112,7 @@ for (const [route, [title, description, heading, privatePage = false]] of Object
     page.dateModified = authorityReviewDates[route] || (route === "resources/cleaning-job-cost-worksheet" ? "2026-10-14" : ["resources", "resources/cleaning-business-budget-template"].includes(route) ? "2026-10-11" : "2026-10-10");
     if(detailedPlanResources[route]) {const p=detailedPlanResources[route];page.datePublished=detailedPlanDate;page.dateModified=detailedPlanDate;page.primaryImageOfPage={"@type":"ImageObject",url:`https://mybreakeven.com/images/resources/${p.preview}`,width:850,height:1100};pageSchema["@graph"].push({"@type":"FAQPage",mainEntity:(p.kind==='fiveYear'?fiveYearPlanFaq:generalPlanFaq).map(([q,a])=>({"@type":"Question",name:q,acceptedAnswer:{"@type":"Answer",text:a}}))});}
     if(businessPlanKey(route)) {page.datePublished=businessPlanDate;page.dateModified=businessPlanDate;page.primaryImageOfPage={"@type":"ImageObject",url:`https://mybreakeven.com/images/resources/${businessPlanKey(route)}-business-plan-example.webp`,width:850,height:1100};}
-    if(route==='resources/income-statement-template'){page.datePublished=statementResource.date;page.dateModified=statementResource.date;page.primaryImageOfPage={'@type':'ImageObject',url:'https://mybreakeven.com'+statementResource.image,width:1200,height:675};pageSchema['@graph'].push({'@type':'FAQPage',mainEntity:statementFaq.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))});}
+    if(route==='resources/income-statement-template'){page.datePublished=statementResource.date;page.dateModified=statementResource.updated;page.primaryImageOfPage={'@type':'ImageObject',url:'https://mybreakeven.com'+statementResource.image,width:1200,height:675};pageSchema['@graph'].push({'@type':'FAQPage',mainEntity:statementFaq.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))});}
     page.publisher = { "@id": "https://mybreakeven.com/#organization" };
     pageSchema["@graph"].push({ "@type": "BreadcrumbList", itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: "https://mybreakeven.com/" },
@@ -395,7 +395,8 @@ articleModified.set('https://mybreakeven.com/calculators/ecommerce-break-even-ca
 articleModified.set('https://mybreakeven.com/calculators/cleaning-business-break-even-calculator/', '2026-11-12');
 articleModified.set('https://mybreakeven.com/calculators/landscaping-break-even-calculator/', '2026-11-12');
 articleModified.set('https://mybreakeven.com/calculators/agency-break-even-calculator/', '2026-11-16');
-articleModified.set('https://mybreakeven.com/guides/financial-ratios/','2026-11-18');
+articleModified.set('https://mybreakeven.com/guides/financial-ratios/',financialRatiosHub.updated);
+articleModified.set('https://mybreakeven.com/resources/income-statement-template/',statementResource.updated);
 articleModified.set('https://mybreakeven.com/guides/landscaping-business/','2026-11-18');
 articleModified.set('https://mybreakeven.com/'+thaiCaseRoute+'/',thaiCaseUpdated);
 articleModified.set('https://mybreakeven.com/blogs/'+latestBlogCredit.slug+'/',latestBlogCredit.updated);

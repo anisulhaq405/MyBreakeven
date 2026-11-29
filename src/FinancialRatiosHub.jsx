@@ -8,7 +8,7 @@ import './finance-editorial.css';
 export default function FinancialRatiosHub(){return <article className="article-page article-with-section-nav financial-ratios-hub">
  <nav className="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/blogs/">Guides</a><span>›</span><span>Financial ratios</span></nav>
  <span>BUSINESS FINANCIAL ANALYSIS</span><h1>{hub.title}</h1>
- <div className="article-meta"><time dateTime={financeGuideDate}>Published October 26, 2026</time><span>Updated November 18, 2026</span></div>
+ <div className="article-meta"><time dateTime={financeGuideDate}>Published October 26, 2026</time><time dateTime={hub.updated}>Updated November 29, 2026</time></div>
  <p className="article-note">Published by <a href="/about-us/">MyBreakeven</a>. <a href="/editorial-policy/">Editorial standards and corrections</a>.</p>
  <p className="article-lead">Explore 55 financial measures: 19 connected worked examples and 36 additional formula definitions. Match each measure to the right records, period and business question before interpreting the result.</p>
  <p className="article-summary"><a href="/calculators/financial-ratios-calculator/">Calculate all 55 measures in the interactive calculator →</a></p>
