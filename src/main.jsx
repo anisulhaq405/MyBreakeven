@@ -161,7 +161,13 @@ export default function App() {
               <div>
                 <span>FREE INDUSTRY CALCULATOR</span>
                 <h1>Break-even point calculator</h1>
-                <p>Find the sales needed to cover your costs, then test owner pay, profit goals and capacity. Choose your business model to begin.</p><p className="calculator-definition"><strong>Breakeven means total revenue equals total costs.</strong> <a href="#breakeven-meaning">See the meaning, formula and example</a>.</p>
+                <p>Use this free break-even calculator to find how many units, jobs, or orders you need to sell, how much revenue those sales require, and whether your team can deliver that volume.</p>
+                <p className="calculator-definition"><strong>Breakeven means total revenue equals total costs.</strong> <a href="#breakeven-meaning">See the meaning, formula and example</a>.</p>
+                <p className="calculator-example-preview">
+                  <strong>Example:</strong> A service business needs <strong>40 jobs and $8,000 in monthly sales</strong> to cover overhead and owner pay.
+                  A $1,000 profit goal raises the target to 50 jobs. With capacity for 43 jobs per month, the business is 7 jobs short of that profit target.
+                  {" "}<a href="#seo-example-heading">See the full calculation</a>.
+                </p>
               </div>
               <span className="live-pill"><i /> Live</span>
             </div>
