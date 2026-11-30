@@ -160,20 +160,3 @@
 @media(max-width:950px){.proof>div{grid-template-columns:repeat(2,minmax(0,1fr))}.industries{align-items:flex-start;flex-direction:column;gap:27px}.chips{max-width:670px}.method{gap:45px}.seo-models{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:620px){.proof{padding:76px 18px}.proof>div{grid-template-columns:1fr;gap:12px;margin-top:28px}.proof article{min-height:0;padding:23px}.proof article h3{margin-top:17px}.industries{padding:72px 18px}.chips{gap:8px}.chips button{min-height:44px}.method{grid-template-columns:1fr;padding:76px 18px;gap:28px}.method .code{padding:23px;box-shadow:7px 7px 0 #d9d4ff}.method .code code{font-size:12px}.seo-content{padding-left:18px;padding-right:18px}.seo-models{grid-template-columns:1fr}.seo-models article{min-height:0}.seo-method{margin-top:68px}.seo-method li{padding-left:51px}.pricing{padding:78px 18px 85px}.pricing>div{grid-template-columns:1fr}.pricing article{padding:27px}}
 @media(prefers-reduced-motion:reduce){.chips button,.seo-models article{transition:none}}
-
-.calculator-hero .calculator-example-preview {
-  grid-column: 1 / -1;
-  margin: 0;
-  padding: 12px;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: var(--soft);
-  color: var(--ink);
-  font-size: 13px;
-  line-height: 1.55;
-}
-
-.calculator-hero .calculator-example-preview a {
-  color: var(--accent);
-  text-decoration: underline;
-}

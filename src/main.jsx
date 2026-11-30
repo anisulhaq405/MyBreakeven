@@ -163,14 +163,14 @@ export default function App() {
                 <h1>Break-even point calculator</h1>
                 <p>Use this free break-even calculator to find how many units, jobs, or orders you need to sell, how much revenue those sales require, and whether your team can deliver that volume.</p>
                 <p className="calculator-definition"><strong>Breakeven means total revenue equals total costs.</strong> <a href="#breakeven-meaning">See the meaning, formula and example</a>.</p>
+                <p className="calculator-example-preview">
+                  <strong>Example:</strong> A service business needs <strong>40 jobs and $8,000 in monthly sales</strong> to cover overhead and owner pay.
+                  A $1,000 profit goal raises the target to 50 jobs. With capacity for 43 jobs per month, the business is 7 jobs short of that profit target.
+                  {" "}<a href="#seo-example-heading">See the full calculation</a>.
+                </p>
               </div>
               <span className="live-pill"><i /> Live</span>
             </div>
-            <p className="calculator-example-preview">
-              <strong>Example:</strong> A service business needs <strong>40 jobs and $8,000 in monthly sales</strong> to cover overhead and owner pay.
-              A $1,000 profit goal raises the target to 50 jobs. With capacity for 43 jobs per month, the business is 7 jobs short of that profit target.
-              {" "}<a href="#seo-example-heading">See the full calculation</a>.
-            </p>
             {initialPlan.transferUnavailable && <p className="calculator-transfer-note" role="status">The temporary plan was unavailable or expired. Example inputs are shown; return to your source calculator to carry the edited plan again.</p>}
             {loadError && <p className="calculator-transfer-note" role="status">{loadError}</p>}
             {initialPlan.transferred && <p className="calculator-transfer-note" role="status">Your plan and currency are loaded. Review the carried costs, monthly commitments and working capacity below.</p>}
