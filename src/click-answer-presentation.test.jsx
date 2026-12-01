@@ -10,7 +10,14 @@ describe('existing answer presentation',()=>{
   for(const slug of Object.keys(clickAnswerVersions)){
    const p=blogPostMap[slug],before=JSON.stringify(p),h=renderToStaticMarkup(<LongformArticle article={p}/>);
    expect(JSON.stringify(p)).toBe(before);expect(guideTopic(slug)).toBeTruthy();expect(h.indexOf('<caption>')).toBeLessThan(h.indexOf('article-featured'));
-   expect(h).toContain(p.html.replaceAll('support@mybreakeven.com','mybreakeven1@gmail.com'));expect((h.match(/<h1\b/g)||[])).toHaveLength(1);
+   const body = slug === 'retail-break-even-analysis'
+    ? p.html.replace(/<h2 id="quick-answer">Quick answer<\/h2>\s*<p>[\s\S]*?<\/p>\s*/, '')
+    : p.html;
+   expect(h).toContain(body.replaceAll('support@mybreakeven.com','mybreakeven1@gmail.com'));expect((h.match(/<h1\b/g)||[])).toHaveLength(1);
+   if (slug === 'retail-break-even-analysis') {
+    expect(h.match(/<h2[^>]*>Quick answer<\/h2>/g)).toHaveLength(1);
+    expect(h).toContain('id="quick-answer"');
+   }
    const ids=[...h.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);expect(new Set(ids).size).toBe(ids.length);
    for(const m of (p.answerHtml||'').matchAll(/href="([^"]+)"/g))expect(h).toContain(m[0]);
   }
