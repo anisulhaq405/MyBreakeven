@@ -2,7 +2,7 @@ import {editorialTeam, latestBlogCredit} from './editorialCredits.js';
 import {growthUpdates, expectedGrowthDate} from './organicGrowthUpdates.js';
 import GrowthArticleUpdate from './GrowthArticleUpdate.jsx';
 import DiscoveryNextStep from './DiscoveryNextStep.jsx';
-import {presentClickAnswer} from './clickAnswerPresentation.js';
+import {presentArticleBody, presentClickAnswer} from './clickAnswerPresentation.js';
 import './click-answer-presentation.css';
 import{Batch3QuoteReview}from './CombinedDay3Review.jsx';
 import{Day2Review,CashBridgeWidget}from './CombinedDay2Review.jsx';
@@ -46,7 +46,7 @@ export default function LongformArticle({ article: a }) {
   const updatedSection = growthUpdate?.section;
   const bodyHtml = updatedSection
     ? a.html.replace(new RegExp(`<h2 id="${updatedSection.id}">[\\s\\S]*?(?=<h2 |$)`), () => `<h2 id="${updatedSection.id}">${updatedSection.title}</h2>${updatedSection.html}`)
-    : a?.html;
+    : presentArticleBody(slug, a?.html);
   const editorialExample = slug === latestBlogCredit.slug;
   const hasIntroWidget = ['cash-flow-statement','how-to-analyze-financial-statements','marginal-cost','average-cost-per-unit','salon-booth-rent-vs-commission-owner','operating-cash-flow', 'master-budget', 'cost-drivers-small-business', 'job-order-costing', 'margin-vs-markup', 'calculate-contribution-margin', 'high-low-method', 'flexible-budget-variance-analysis', 'make-or-buy-decision', 'break-even-analysis-example'].includes(slug);
   const guideType = articleGuideType(a);
@@ -74,7 +74,7 @@ export default function LongformArticle({ article: a }) {
     <div className="article-tags" aria-label="Article topics">{a.tags.map(tag => <span key={tag}>{tag}</span>)}</div><GuideTopicLink article={a}/>
     {['how-to-price-products-for-ecommerce','lawn-care-pricing-per-acre'].includes(slug)&&<Batch3QuoteReview kind={slug==='lawn-care-pricing-per-acre'?'lawn':'ecommerce'}/>}
     {a.sectionLinks&&<nav className="article-section-nav" aria-label="Guide sections">{a.sectionLinks.map(([id,label])=><a key={id} href={`#${id}`}>{id === updatedSection?.id ? updatedSection.title : label}</a>)}</nav>}
-    {a.answerHtml&&<section className="article-summary" dangerouslySetInnerHTML={{__html:presentClickAnswer(a)}} />}
+    {a.answerHtml&&<section className="article-summary" id={slug === "retail-break-even-analysis" ? "quick-answer" : undefined} dangerouslySetInnerHTML={{__html:presentClickAnswer(a)}} />}
     {slug==='working-capital-loans'&&<GrowthArticleUpdate slug={slug} update={growthUpdate}/>}
     {slug==='salon-booth-rent-vs-commission-owner'&&<SalonBoothComparison/>}
     {slug==='operating-cash-flow'&&<OperatingCashFlowWidget/>}
