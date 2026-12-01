@@ -33,3 +33,25 @@ export function presentClickAnswer(article){
  if(article.slug==='contribution-margin-vs-profit-margin')html=html.replace(/<div class="article-table-scroll"><table>[\s\S]*?<\/table><\/div>/,'');
  return html.replace(/<p(?:\s[^>]*)?>[\s\S]*?<\/p>/,()=>replacement);
 }
+
+export function presentArticleBody(slug, html) {
+  if (slug === 'retail-break-even-analysis') {
+    return html.replace(/<h2 id="quick-answer">Quick answer<\/h2>\s*<p>[\s\S]*?<\/p>\s*/, '');
+  }
+
+  if (slug !== 'ecommerce-orders-per-day-profitable') return html;
+
+  return html
+    .replace(
+      /<h2>Quick answer<\/h2>[\s\S]*?(?=<p><strong>Contribution per order<\/strong>)/,
+      '<h2>Quick answer</h2><p><strong>Annual orders required = (annual fixed costs + owner-income goal) ÷ contribution per order.</strong> Count owner pay once if it is already in fixed costs. Set the additional goal to zero for break-even on the costs included.</p><p>Divide the annual target by 365 for a calendar-day average in a typical year. For fulfillment, round up to whole annual orders and divide by the days you actually ship. Use contribution per placed order when planning placed orders, with returns included in the contribution estimate.</p>\n',
+    )
+    .replace(
+      'or about 9.4 orders per day.',
+      'or about 9.4 orders per calendar day.',
+    )
+    .replace(
+      'Round the annual requirement up to 3,429 whole orders, then allocate those orders across actual shipping days and peaks; a daily dispatch target is a separate operating plan.',
+      'For a store with 260 shipping days, 3,429 whole orders ÷ 260 = about 13.2 orders per shipping day. If the store plans the same whole-order capacity each shipping day, allow for at least 14 orders per day and check whether peaks or weekend backlogs need more.',
+    );
+}
