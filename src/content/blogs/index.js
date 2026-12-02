@@ -298,7 +298,8 @@ export const beforePendingBlogPosts = beforeBatch4BlogPosts.map(applyExistingBat
 export const beforePendingBlogPostMap=Object.fromEntries(beforePendingBlogPosts.map(p=>[p.slug,p]));
 import {pendingOCIPost} from './pendingCloseOCI.js';
 import {applyPendingClose} from './pendingCloseReview.js';
-export const blogPosts = [pendingOCIPost,...beforePendingBlogPosts.map(applyPendingClose)];
+import {sellerAndWarehouseGuides} from './sellerAndWarehouseGuides.js';
+export const blogPosts = [...sellerAndWarehouseGuides,pendingOCIPost,...beforePendingBlogPosts.map(applyPendingClose)];
 
 export const blogModels = Object.freeze(
   [...new Set(blogPosts.map(post => post.tag).filter(tag => tag && tag !== "Break-Even Concepts"))],
