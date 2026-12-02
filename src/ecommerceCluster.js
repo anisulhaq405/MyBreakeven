@@ -37,7 +37,9 @@ export const ecommerceClusters = [
     "slugs": [
       "break-even-roas-formula",
       "amazon-marketplace-vs-own-store-profit-per-order",
-      "subscription-box-churn-break-even"
+      "subscription-box-churn-break-even",
+      "ebay-store-subscription-break-even",
+      "printify-etsy-profit-per-sale"
     ]
   },
   {
