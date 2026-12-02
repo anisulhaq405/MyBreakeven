@@ -1,7 +1,7 @@
 import{calculatorDirectory}from'./calculatorDirectory.js';
 import{it,expect}from'vitest';import{validateGuideClusters,validateCalculatorNavigation}from'./guideClusterPolicy.js';import{blogPosts}from'./content/blogs/index.js';import{allGuideTopics,sectorTopics,hasConnectedTopicNavigation}from'./novemberTopics.js';
 const articles=[{slug:'a'},{slug:'b'}],topics=[{id:'one',title:'One',href:'/blogs/#topic-one',slugs:['a','b']}];
-it('requires every current published guide to have one subject owner and an industry subgroup where applicable',()=>{expect(validateGuideClusters(blogPosts,allGuideTopics,sectorTopics)).toEqual({guides:243,primaryTopics:23,industryHubs:8});});
+it('requires every current published guide to have one subject owner and an industry subgroup where applicable',()=>{expect(validateGuideClusters(blogPosts,allGuideTopics,sectorTopics)).toEqual({guides:246,primaryTopics:23,industryHubs:8});});
 it('rejects a new guide without primary ownership before publication',()=>{expect(()=>validateGuideClusters([...articles,{slug:'new-guide'}],topics,[])).toThrow('new-guide needs exactly one primary topic');});
 it('rejects duplicate keyword-owner assignments and unknown references',()=>{expect(()=>validateGuideClusters(articles,[...topics,{id:'two',title:'Two',href:'/blogs/#topic-two',slugs:['a']}],[])).toThrow('a needs exactly one primary topic');expect(()=>validateGuideClusters(articles,[{...topics[0],slugs:['a','b','missing']}],[])).toThrow('Unknown guide missing');});
 it('rejects industry additions without a meaningful subgroup',()=>{expect(()=>validateGuideClusters(articles,topics,[{id:'industry',slugs:['a','b'],groups:[{id:'costs',title:'Costs',slugs:['a']}]}])).toThrow('b needs a subgroup');});
