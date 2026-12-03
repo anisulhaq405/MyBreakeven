@@ -6,7 +6,7 @@ const sitemap=await fs.readFile('dist/sitemap.xml','utf8');
 for(const p of review.pages){
  const h=await fs.readFile('dist/'+p.path+'/index.html','utf8');
  const growth=growthUpdates[p.slug];
- const title=growth?.title ? growth.title+' | MyBreakeven' : p.title;
+ const title=growth?.title ? growth.title.replaceAll('&','&amp;')+' | MyBreakeven' : p.title;
  assert(h.includes('<title>'+title+'</title>'),p.slug+' expected title');
  assert(h.includes('name="description" content="'+(growth?.description || p.description)+'"'),p.slug+' expected description');
  assert(h.includes('rel="canonical" href="'+p.canonical+'"'),p.slug+' canonical');
