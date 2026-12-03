@@ -1,6 +1,71 @@
 export const growthUpdateDate = '2026-11-28';
 
 export const growthUpdates = {
+  'fixed-vs-variable-costs': {
+    updated: '2026-12-03',
+    title: 'Fixed vs Variable Costs: Examples & Formula',
+    description: 'See how rent, labor and utilities behave as volume changes. Use a worked example to separate fixed and variable costs and spot when capacity raises the total.',
+    heading: 'Fixed vs. variable costs at a glance',
+    answerId: 'gsc-answer-fixed-vs-variable-costs',
+    replaceSummary: true,
+    copy: 'Fixed costs stay the same in total within a stated period and operating range. Variable costs change with activity. In a simple monthly model, total cost = fixed costs + (variable cost per unit × units). At $3,000 fixed and $8 per unit, 500 units cost $7,000 in total, or $14 per unit.',
+    table: {
+      headers: ['Cost behavior', 'Example', 'Treatment'],
+      rows: [
+        ['Fixed', '$3,000 monthly rent', 'Use $3,000 at any volume the current space can handle.'],
+        ['Variable', '$8 materials per unit', 'Multiply $8 by units produced. At 500 units, materials cost $4,000.'],
+        ['Mixed', '$120 service charge + $0.18 per kWh', 'At 1,000 kWh the bill is $300. Put $120 in fixed costs and $180 in usage costs.'],
+      ],
+    },
+    followup: ['Classify expense lines by the contract and the activity that drives them. Guaranteed shift pay is fixed over that schedule, while piece-rate labor varies with output. Reprice the model when volume requires another shift, machine or site.'],
+    links: [
+      ['See how fixed and variable costs change at a capacity step', '#fixed-variable-step-profit'],
+      ['Calculate average cost per unit after classifying costs', '/blogs/average-cost-per-unit/'],
+      ['Compare the SBA’s explanation of fixed, variable and mixed costs', 'https://bec.www.sba.gov/'],
+    ],
+  },
+  'average-cost-per-unit': {
+    updated: '2026-12-03',
+    title: 'Average Cost per Unit: Formula & Examples',
+    description: 'Calculate average cost per unit from matched costs and completed output. Follow an $18 example, a rejects adjustment and a calculator for your own numbers.',
+    heading: 'Average cost per unit formula',
+    replaceSummary: true,
+    copy: 'Average cost per unit = total included cost ÷ matching units. If production costs $18,000 and yields 1,000 accepted units in the same month, average production cost is $18 per unit. With zero accepted units, the average is undefined.',
+    table: {
+      headers: ['Measurement', 'Calculation', 'What it tells you'],
+      rows: [
+        ['All 1,000 units accepted', '$18,000 ÷ 1,000 = $18.00', 'Average production cost across usable units.'],
+        ['Only 950 units accepted', '$18,000 ÷ 950 = $18.95', 'Internal cost per usable unit if 50 units are rejected, the same cost is incurred and there is no recovery.'],
+      ],
+    },
+    followup: ['Match the cost pool to the units that generated it. In the 950-unit scenario, the unchanged $18,000 cost is spread across fewer usable units. Keep accepted output separate from units sold when stock carries into another period. The rejects example is for internal planning. Financial inventory valuation may require different treatment.'],
+    links: [
+      ['Try the average cost calculator on this page', '#average-cost-calculator'],
+      ['Separate fixed, variable and mixed costs', '/blogs/fixed-vs-variable-costs/'],
+      ['Reconcile inventory and cost of goods sold', '/blogs/how-to-calculate-cost-of-goods-sold/'],
+    ],
+  },
+  'cafe-opening-costs': {
+    updated: '2026-12-03',
+    title: 'How Much Does It Cost to Open a Coffee Shop?',
+    description: 'See a worked $40,000 café opening budget and $50,000 funding target. Compare kiosk, counter-service and seated cafés, then calculate daily break-even orders.',
+    heading: 'Coffee shop startup costs and cash needed to open',
+    copy: 'In this fictional counter-service café example, setup costs $40,000 and the total funding target is $50,000. The extra $10,000 covers $4,000 in forecast early cash shortfalls and a $6,000 cash cushion. These are planning assumptions. Your budget starts with quotes for your location, equipment and menu.',
+    table: {
+      headers: ['Planning question', 'Example calculation', 'Result'],
+      rows: [
+        ['How much cash do I need?', '$40,000 opening outlay + $4,000 cash shortfall + $6,000 cushion', '$50,000 funding target'],
+        ['How many orders cover monthly costs?', '$15,000 fixed costs ÷ ($12 ticket − $4.50 variable cost)', '2,000 orders per month and $24,000 in sales'],
+        ['How many orders per trading day?', '2,000 ÷ 26 trading days = 76.92', '77 whole orders per day for an even daily plan'],
+      ],
+    },
+    followup: ['Peak-hour check: if about half of a 77-order day comes in two morning hours, plan for roughly 19 to 20 orders per hour during that rush. Test the bottleneck from ordering to drink pickup before committing to a lease. Keep prepaid rent in its actual payment month so the cash forecast does not charge it twice.'],
+    links: [
+      ['Open the detailed café quote and payment checklist', '#depth-cafe-opening-costs'],
+      ['Test your daily volume with the restaurant break-even calculator', '/calculators/restaurant-break-even-calculator/'],
+      ['Map deposit, payroll and supplier dates in a 13-week forecast', '/calculators/cash-flow-forecast-template/'],
+    ],
+  },
   'net-income': {
     updated: '2026-11-29',
     description: 'Calculate business net income and net profit margin from the same income statement. See worked examples for a profit, a loss and zero net revenue.',

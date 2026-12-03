@@ -38,11 +38,12 @@ function CogsCalculator() {
 }
 
 export default function GrowthArticleUpdate({slug, update}) {
-  return <section className="article-summary" aria-labelledby="growth-answer" id="worked-calculation">
-    <h2 id="growth-answer">{update.heading}</h2>
+  const headingId = update.answerId || 'growth-answer';
+  return <section className="article-summary" aria-labelledby={headingId} id="worked-calculation">
+    <h2 id={headingId}>{update.heading}</h2>
     <p>{update.copy}</p>
     {update.table && <div className="article-table-scroll growth-comparison">
-      <table role="table" aria-labelledby="growth-answer">
+      <table role="table" aria-labelledby={headingId}>
         <thead role="rowgroup"><tr role="row">{update.table.headers.map(label => <th key={label} scope="col" role="columnheader">{label}</th>)}</tr></thead>
         <tbody role="rowgroup">{update.table.rows.map(([label, ...cells]) => <tr key={label} role="row">
           <th scope="row" role="rowheader">{label}</th>
