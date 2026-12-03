@@ -74,7 +74,7 @@ export default function LongformArticle({ article: a }) {
     <div className="article-tags" aria-label="Article topics">{a.tags.map(tag => <span key={tag}>{tag}</span>)}</div><GuideTopicLink article={a}/>
     {['how-to-price-products-for-ecommerce','lawn-care-pricing-per-acre'].includes(slug)&&<Batch3QuoteReview kind={slug==='lawn-care-pricing-per-acre'?'lawn':'ecommerce'}/>}
     {a.sectionLinks&&<nav className="article-section-nav" aria-label="Guide sections">{a.sectionLinks.map(([id,label])=><a key={id} href={`#${id}`}>{id === updatedSection?.id ? updatedSection.title : label}</a>)}</nav>}
-    {a.answerHtml&&<section className="article-summary" id={slug === "retail-break-even-analysis" ? "quick-answer" : undefined} dangerouslySetInnerHTML={{__html:presentClickAnswer(a)}} />}
+    {a.answerHtml&&!growthUpdate?.replaceSummary&&<section className="article-summary" id={slug === "retail-break-even-analysis" ? "quick-answer" : undefined} dangerouslySetInnerHTML={{__html:presentClickAnswer(a)}} />}
     {slug==='working-capital-loans'&&<GrowthArticleUpdate slug={slug} update={growthUpdate}/>}
     {slug==='salon-booth-rent-vs-commission-owner'&&<SalonBoothComparison/>}
     {slug==='operating-cash-flow'&&<OperatingCashFlowWidget/>}

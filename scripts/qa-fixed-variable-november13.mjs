@@ -1,5 +1,6 @@
+import {expectedGrowthDate} from '../src/organicGrowthUpdates.js';
 import{blogPostMap}from'../src/content/blogs/index.js';
-const reviewDate=blogPostMap['fixed-vs-variable-costs'].modified,reviewLabel=new Date(reviewDate+'T12:00:00Z').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'});
+const reviewDate=expectedGrowthDate('fixed-vs-variable-costs',blogPostMap['fixed-vs-variable-costs'].modified),reviewLabel=new Date(reviewDate+'T12:00:00Z').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'});
 import{readFileSync,existsSync}from'node:fs';import assert from'node:assert/strict';
 const route='blogs/fixed-vs-variable-costs',h=readFileSync(`dist/${route}/index.html`,'utf8');
 assert.equal((h.match(/<h1\b/g)||[]).length,1);assert(h.includes(`rel="canonical" href="https://mybreakeven.com/${route}/"`));assert(!/<meta[^>]+name="robots"[^>]+content="[^"]*noindex/.test(h));
