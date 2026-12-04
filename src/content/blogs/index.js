@@ -300,7 +300,8 @@ import {pendingOCIPost} from './pendingCloseOCI.js';
 import {applyPendingClose} from './pendingCloseReview.js';
 import {sellerAndWarehouseGuides} from './sellerAndWarehouseGuides.js';
 import {salonBoothRenterGuide} from './salonBoothRenter.js';
-export const blogPosts = [salonBoothRenterGuide,...sellerAndWarehouseGuides,pendingOCIPost,...beforePendingBlogPosts.map(applyPendingClose)];
+import {marketAnalysisExample} from './marketAnalysisExample.js';
+export const blogPosts = [marketAnalysisExample,salonBoothRenterGuide,...sellerAndWarehouseGuides,pendingOCIPost,...beforePendingBlogPosts.map(applyPendingClose)];
 
 export const blogModels = Object.freeze(
   [...new Set(blogPosts.map(post => post.tag).filter(tag => tag && tag !== "Break-Even Concepts"))],

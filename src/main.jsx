@@ -245,6 +245,11 @@ export default function App() {
           </Suspense>}
         </div>
         <HomeBlogShowcase />
+        <section className="method" id="example-sales-target" aria-labelledby="example-sales-heading">
+          <h2 id="example-sales-heading">Check the sales target against real demand</h2>
+          <p>At $140 per order and $65 in variable costs, each completed order contributes $75. Monthly fixed costs of $5,400 require 72 orders or $10,080 in sales. At 1.25 crew-hours per order, plan 90 productive hours. An 80-hour schedule can deliver only 64 orders at that pace.</p>
+          <p><a href="/blogs/market-analysis-example/">See how to forecast orders from reachable customers</a> or <a href="/calculators/business-expense-calculator/">normalize recurring bills before entering overhead</a>.</p>
+        </section>
         <section className="proof" id="how">
           <span>ONE NUMBER ISN'T ENOUGH</span>
           <h2>

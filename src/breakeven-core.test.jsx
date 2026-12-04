@@ -23,5 +23,5 @@ it('updates only the existing calculation owner and preserves earlier tables, an
  }
 });
 it('keeps homepage FAQ schema aligned with visible answers and uses the real whole-site search route',()=>{
- const h=readFileSync('index.html','utf8');const schema=JSON.parse(h.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);const g=schema['@graph'];expect(g.find(e=>e['@type']==='FAQPage').mainEntity.map(q=>[q.name,q.acceptedAnswer.text])).toEqual(homeFaq);expect(g.find(e=>e['@type']==='WebSite').potentialAction.target).toBe('https://mybreakeven.com/search/?q={search_term_string}');expect(g.find(e=>e['@type']==='WebPage').dateModified).toBe('2026-11-24');
+ const h=readFileSync('index.html','utf8');const schema=JSON.parse(h.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);const g=schema['@graph'];expect(g.find(e=>e['@type']==='FAQPage').mainEntity.map(q=>[q.name,q.acceptedAnswer.text])).toEqual(homeFaq);expect(g.find(e=>e['@type']==='WebSite').potentialAction.target).toBe('https://mybreakeven.com/search/?q={search_term_string}');expect(g.find(e=>e['@type']==='WebPage').dateModified).toBe('2026-12-04');
 });

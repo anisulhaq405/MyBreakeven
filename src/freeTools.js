@@ -1,3 +1,4 @@
+import {businessExpenseTools} from "./businessExpenseTool.js";
 import {foodTruckTools} from "./foodTruckTool.js";
 import {sellerAssetTools} from './sellerAssetTools.js';
 import {marketplaceTools} from './marketplaceTools.js';
@@ -75,4 +76,4 @@ freeTools['discount-break-even-calculator']=reviewDiscount(freeTools['discount-b
 // Combined sprint Day 1 adds only two distinct deposit-rate owners.
 Object.assign(freeTools,depositTools,householdTools);
 export const beforePendingTools={...freeTools};
-Object.assign(freeTools,mortgageTools,marketplaceTools,sellerAssetTools,foodTruckTools);
+Object.assign(freeTools,mortgageTools,marketplaceTools,sellerAssetTools,foodTruckTools,businessExpenseTools);

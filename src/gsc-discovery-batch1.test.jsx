@@ -14,10 +14,10 @@ describe('scoped download indexing and existing-page discovery',()=>{
   const before=JSON.parse(readFileSync('docs/gsc-batch1-20261127/baseline.json','utf8'));
   for(const [slug,digest] of Object.entries(before.articles)) expect(hash(blogPostMap[slug]),slug).toBe(digest);
   expect(blogPosts.filter(p=>!Object.hasOwn(before.articles,p.slug)).map(p=>p.slug).sort()).toEqual([
-   'ebay-store-subscription-break-even','printify-etsy-profit-per-sale','salon-booth-renter-break-even','warehouse-automation-roi',
+   'ebay-store-subscription-break-even','market-analysis-example','printify-etsy-profit-per-sale','salon-booth-renter-break-even','warehouse-automation-roi',
   ]);
   for(const [slug,digest] of Object.entries(before.tools)) expect(hash(freeTools[slug]),slug).toBe(digest);
-  expect(Object.keys(freeTools).filter(slug=>!Object.hasOwn(before.tools,slug)).sort()).toEqual(['business-depreciation-calculator','ebay-fee-calculator','etsy-fee-calculator','food-truck-break-even-calculator','paypal-fee-calculator']);
+  expect(Object.keys(freeTools).filter(slug=>!Object.hasOwn(before.tools,slug)).sort()).toEqual(['business-depreciation-calculator','business-expense-calculator','ebay-fee-calculator','etsy-fee-calculator','food-truck-break-even-calculator','paypal-fee-calculator']);
  });
  it('renders existing, uniquely owned contextual destinations in normal server HTML',()=>{
   expect(Object.keys(discoveryNextSteps)).toHaveLength(6);

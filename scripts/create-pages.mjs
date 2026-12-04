@@ -1,3 +1,5 @@
+import {batchOneRevisions} from "../src/batchOneRevisions.js";
+import {batchOneDate,batchOneResources} from "../src/batchOneResources.js";
 import {growthUpdates, growthUpdateDate, expectedGrowthDate} from "../src/organicGrowthUpdates.js";
 import {editorialTeamAuthor, latestBlogCredit} from "../src/editorialCredits.js";
 import {thaiCaseRoute,thaiCaseDate,thaiCaseUpdated,thaiCaseImage,thaiCaseAlt,thaiCaseFaq} from '../src/thaiCaseData.js';
@@ -111,7 +113,7 @@ for (const [route, [title, description, heading, privatePage = false]] of Object
   }
   if (authorityPages[route]) {
     const page = pageSchema["@graph"].find(entity => entity["@type"] === "WebPage");
-    page.datePublished = route === "resources/budget-vs-actual-template" ? day1PlanningRelease.date : route === "resources/cleaning-business-budget-template" ? "2026-10-11" : "2026-10-10";
+    page.datePublished = batchOneResources[route] ? batchOneDate : route === "resources/budget-vs-actual-template" ? day1PlanningRelease.date : route === "resources/cleaning-business-budget-template" ? "2026-10-11" : "2026-10-10";
     page.dateModified = authorityReviewDates[route] || (route === "resources/cleaning-job-cost-worksheet" ? "2026-10-14" : ["resources", "resources/cleaning-business-budget-template"].includes(route) ? "2026-10-11" : "2026-10-10");
     if(detailedPlanResources[route]) {const p=detailedPlanResources[route];page.datePublished=detailedPlanDate;page.dateModified=detailedPlanDate;page.primaryImageOfPage={"@type":"ImageObject",url:`https://mybreakeven.com/images/resources/${p.preview}`,width:850,height:1100};pageSchema["@graph"].push({"@type":"FAQPage",mainEntity:(p.kind==='fiveYear'?fiveYearPlanFaq:generalPlanFaq).map(([q,a])=>({"@type":"Question",name:q,acceptedAnswer:{"@type":"Answer",text:a}}))});}
     if(businessPlanKey(route)) {page.datePublished=businessPlanDate;page.dateModified=businessPlanDate;page.primaryImageOfPage={"@type":"ImageObject",url:`https://mybreakeven.com/images/resources/${businessPlanKey(route)}-business-plan-example.webp`,width:850,height:1100};}
@@ -269,7 +271,7 @@ for (const [route, [title, description, heading, privatePage = false]] of Object
 }
 for (const originalArticle of allArticles) {
   const growth = growthUpdates[originalArticle.slug];
-  const article = growth ? {...originalArticle, seoTitle: growth.title || originalArticle.seoTitle, metaDescription: growth.description, modified: expectedGrowthDate(originalArticle.slug,originalArticle.modified)} : originalArticle;
+  const article = growth ? {...originalArticle, seoTitle: growth.title || originalArticle.seoTitle, metaDescription: growth.description, modified: expectedGrowthDate(originalArticle.slug,originalArticle.modified)} : batchOneRevisions[originalArticle.slug] ? {...originalArticle,modified:batchOneDate} : originalArticle;
   const route = `blogs/${article.slug}`;
   const canonical = `https://mybreakeven.com/${route}/`;
   const title = `${article.seoTitle} | MyBreakeven`;
@@ -386,9 +388,9 @@ const publicUrls = ["https://mybreakeven.com/",
   ...Object.keys(calculators).map(slug => `https://mybreakeven.com/calculators/${slug}/`),
 ];
 const articleModified = new Map(allArticles.map(article => [`https://mybreakeven.com/blogs/${article.slug}/`, article.modified]));
-articleModified.set("https://mybreakeven.com/", "2026-11-24");
+articleModified.set("https://mybreakeven.com/", batchOneDate);
 for (const slug of Object.keys(calculators)) articleModified.set(`https://mybreakeven.com/calculators/${slug}/`, (slug === "net-cash-flow-calculator" ? "2026-11-18" : freeTools[slug]?.reviewed) || (slug === "landscaping-break-even-calculator" ? "2026-10-24" : "2026-10-13"));
-for (const route of Object.keys(authorityPages)) articleModified.set(`https://mybreakeven.com/${route}/`, route === "resources/budget-vs-actual-template" ? day1PlanningRelease.date : route === "resources/cleaning-job-cost-worksheet" ? "2026-10-14" : ["founder", "resources", "resources/cleaning-business-budget-template"].includes(route) ? "2026-10-11" : "2026-10-10");
+for (const route of Object.keys(authorityPages)) articleModified.set(`https://mybreakeven.com/${route}/`, batchOneResources[route] ? batchOneDate : route === "resources/budget-vs-actual-template" ? day1PlanningRelease.date : route === "resources/cleaning-job-cost-worksheet" ? "2026-10-14" : ["founder", "resources", "resources/cleaning-business-budget-template"].includes(route) ? "2026-10-11" : "2026-10-10");
 for (const industry of ["restaurant", "cleaning", "ecommerce", "agency", "salon", "photography", "mobile-detailing", "landscaping"]) articleModified.set(`https://mybreakeven.com/guides/${industry}-business/`, "2026-10-14");
 articleModified.set(`https://mybreakeven.com/${founderCaseRoute}/`,founderCaseDate);
 for(const [route,date] of Object.entries(authorityReviewDates))articleModified.set(`https://mybreakeven.com/${route}/`,date);
@@ -404,6 +406,7 @@ articleModified.set('https://mybreakeven.com/guides/landscaping-business/','2026
 articleModified.set('https://mybreakeven.com/'+thaiCaseRoute+'/',thaiCaseUpdated);
 articleModified.set('https://mybreakeven.com/blogs/'+latestBlogCredit.slug+'/',latestBlogCredit.updated);
 for (const slug of Object.keys(growthUpdates)) articleModified.set(`https://mybreakeven.com/blogs/${slug}/`, expectedGrowthDate(slug));
+for(const slug of Object.keys(batchOneRevisions)) articleModified.set(`https://mybreakeven.com/blogs/${slug}/`, batchOneDate);
 articleModified.set("https://mybreakeven.com/calculators/business-roi-calculator/", growthUpdateDate);
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${publicUrls.map(url => `  <url><loc>${escapeHtml(url)}</loc>${articleModified.has(url) ? `<lastmod>${escapeHtml(articleModified.get(url))}</lastmod>` : ""}</url>`).join("\n")}\n</urlset>\n`;
 await writeFile(new URL("../dist/sitemap.xml", import.meta.url), sitemap);

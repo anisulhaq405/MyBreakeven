@@ -12,6 +12,7 @@ export const industryIntent = [
 ];
 
 export const decisionIntent = [
+  ["business-expense-calculator", "Monthly recurring expense run rate and one-time cash", ["operating-expenses"]],
   ["food-truck-break-even-calculator", "Food truck daily orders, event fees and service-window capacity", []],
  ['paypal-fee-calculator', 'Domestic US PayPal merchant fees and reverse pricing', ['ecommerce-profit-margin']],
  ['business-depreciation-calculator', 'Interactive annual business asset book value schedule', ['depreciation-methods', 'straight-line-depreciation']],
