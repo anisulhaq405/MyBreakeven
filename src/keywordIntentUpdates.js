@@ -16,7 +16,7 @@ export const keywordIntentUpdates = {
     'Calculate monthly photography bookings from package contribution, then check shooting, travel, editing and delivery hours.',
     'Turn photography package contribution into a monthly booking target',
     'A $500 package with $200 in direct costs leaves $300. Monthly commitments of $2,400 require 8 completed packages. If each package occupies 7 total hours across preparation, travel, shooting and editing, reserve 56 delivery hours.',
-    [['Model different photography packages and hours', '/calculators/photography-break-even-calculator/']],
+    [['Model different photography packages and hours', '/calculators/photography-business-break-even-calculator/']],
   ),
   'how-many-agency-retainer-clients': guide(
     'How Many Retainer Clients Does an Agency Need?',
