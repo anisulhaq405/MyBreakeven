@@ -1,0 +1,30 @@
+.food-truck-page .truck-fields,
+.food-truck-page .truck-day-results {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: .8rem;
+}
+.food-truck-page .truck-targets > div,
+.food-truck-page .truck-day-results > section {
+  background: var(--tool-soft);
+  border-radius: .8rem;
+  margin-block-end: .8rem;
+  padding: .9rem;
+}
+.food-truck-page .truck-metrics > div {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .6rem;
+}
+.food-truck-page .truck-metrics dd {
+  margin: 0;
+  text-align: end;
+  font-weight: 700;
+}
+@media (max-width: 540px) {
+  .food-truck-page .truck-fields,
+  .food-truck-page .truck-day-results {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

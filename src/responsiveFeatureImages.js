@@ -18,6 +18,8 @@ for(const slug of ['master-budget','cost-drivers-small-business','job-order-cost
 optimized.add('flexible-budget-variance-analysis-editorial-20261020.webp');
 optimized.add('make-or-buy-decision-editorial-20261020.webp');
 optimized.add('restaurant-budgeting-editorial.webp');
+optimized.add("food-truck-break-even-20261204.webp");
+optimized.add("salon-booth-renter-break-even-20261204.webp");
 optimized.add('startup-cost-cash-bridge-20261025.webp');
 optimized.add('business-startup-cost-editorial-20261025.webp');
 optimized.add('net-cash-flow-day5.webp');

@@ -44,6 +44,7 @@ const tools = {
   "/calculators/salon-rebooking-calculator": "src/routes/BusinessToolRoute.jsx",
   "/calculators/salon-no-show-profit-loss-calculator": "src/routes/BusinessToolRoute.jsx",
   "/calculators/mobile-detailing-travel-profit-calculator": "src/routes/BusinessToolRoute.jsx",
+  "/calculators/food-truck-break-even-calculator": "src/routes/FoodTruckRoute.jsx",
   "/calculators/recipe-cost-calculator": "src/routes/FoodToolRoute.jsx",
   "/calculators/food-cost-calculator": "src/routes/FoodToolRoute.jsx",
   "/calculators/menu-pricing-calculator": "src/routes/FoodToolRoute.jsx",

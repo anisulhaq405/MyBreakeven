@@ -34,6 +34,7 @@ export const salonClusters = [
     "description": "Keep chair income and retail contribution separate from service sales.",
     "slugs": [
       "salon-booth-rent-vs-commission-owner",
+      "salon-booth-renter-break-even",
       "salon-retail-product-profit-margin"
     ]
   },
