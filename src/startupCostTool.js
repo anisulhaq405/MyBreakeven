@@ -18,3 +18,24 @@ export const startupCostTools={
  faq:[['How much does it cost to start a small business?','There is no universal amount in this calculator. The result comes from your launch payments, paid amounts, cash collections, ongoing payments and chosen reserve. The presets are fictional cases rather than typical prices.'],['Why subtract already-paid startup costs?','They remain in the full launch budget, but the same historical payment must not be deducted again from cash that is already measured after payment. Available cash must use that same cutoff.'],['Does the reserve equal monthly overhead times a fixed number of months?','Only if there are no customer receipts or changing payments. This tool calculates the deepest cumulative trading deficit in your entered schedule, then adds the cash floor you choose.'],['What costs receive the contingency percentage?','Only unpaid launch costs. The tool shows that amount separately and leaves it aside. It does not apply the percentage to historical paid items, monthly payments or the selected floor.'],['Can I include inventory, deposits and owner pay?','Yes, as cash payments with a clear timing boundary. Opening inventory and refundable deposits still tie up cash. Count owner support once and avoid duplicating a stock payment through both launch costs and monthly cost of goods sold.'],['Can I download the startup budget?','Download a CSV snapshot of the current cost lists, inputs, funding result and monthly schedule, or use browser print/save PDF. The CSV contains values and does not recalculate. No Excel formula workbook or Google Sheets compatibility is claimed.'],['Does a zero gap mean I am ready to launch?','It means your available cash covers the entered month-end scenario. Confirm quotes, practical capacity, actual payment dates, customer evidence and funding availability separately.'],['Does changing currency convert the amounts?','No. Currency selection changes labels only. Enter all amounts in one consistent currency.']]
  }
 };
+
+// Keep the launch inputs and default scenarios independent of editorial wording.
+export function presentStartupCostTool(tool) {
+ const delayedReceipt = {
+  id: 'delayed-customer-payment',
+  title: 'Same sales, more funding: a delayed-payment example',
+  paragraphs: [
+   'Load the small service business example. Keep all costs and available cash the same. Move $2,000 of customer cash from month two to month three, so monthly collections are $1,000, $0 and $5,000. Total collections across the three months stay at $6,000.',
+   'The cumulative trading balance becomes −$1,800, −$4,600 and −$2,400. The cash need is $2,000 unpaid launch payments + $200 contingency + $4,600 deepest deficit + $1,000 cash floor = $7,800. Subtract the $3,000 already available. The funding gap rises from $2,800 to $4,800.',
+   'Both scenarios end with the same cumulative trading balance, but the delayed payment creates a deeper shortfall before then. Use the earliest date cash is usable in your account. If an expense falls before a same-month receipt, use the dated cash forecast to check the gap within that month.',
+  ],
+ };
+ return {
+  ...tool,
+  title: 'Business Startup Cost Calculator & Funding Gap',
+  description: 'Estimate startup costs, your lowest cash balance and how much more funding you need. Compare delayed receipts and download your budget as a CSV.',
+  intro: 'Calculate how much cash you need to launch and cover early shortfalls. Enter unpaid startup bills, monthly collections and your cash floor, then subtract the cash you can use now.',
+  reviewed: '2026-12-04',
+  sections: tool.sections.flatMap(section => section.id==='worked-examples' ? [section, delayedReceipt] : [section]),
+ };
+}

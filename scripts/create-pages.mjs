@@ -24,7 +24,8 @@ import { salonClusters } from "../src/salonCluster.js";
 import { mobileDetailingClusters } from "../src/mobileDetailingCluster.js";
 import { landscapingClusters } from "../src/landscapingCluster.js";
 import { cleaningClusters } from "../src/cleaningCluster.js";
-import { freeTools } from "../src/freeTools.js";
+import { freeTools as baseFreeTools } from "../src/freeTools.js";
+import { presentStartupCostTool } from "../src/startupCostTool.js";
 import { articleFaq } from "../src/articleFaq.js";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import React from "react";
@@ -38,6 +39,8 @@ import {calculatorDirectory} from '../src/calculatorDirectory.js';
 console.log('Guide cluster coverage:', validateGuideClusters(blogPosts,allGuideTopics,sectorTopics));
 console.log('Calculator navigation:', validateCalculatorNavigation(calculatorDirectory,blogPosts));
 
+const startupSlug = 'business-startup-cost-calculator';
+const freeTools = {...baseFreeTools, [startupSlug]: presentStartupCostTool(baseFreeTools[startupSlug])};
 const calculators = {
   ...Object.fromEntries(Object.entries(freeTools).map(([slug, tool]) => [slug, [tool.title, tool.description]])),
   "cleaning-business-break-even-calculator": ["Cleaning Business Break-Even Calculator | MyBreakeven", "Calculate cleaning break-even visits, recurring clients and minimum prices with paid travel, loaded wages, owner pay and crew capacity."],
@@ -88,7 +91,7 @@ finally { await renderer.close(); }
 const renderPublicPage = (path, initialArticle) => {
   const PublicPage = serverRoutes.get(routeEntryForPath(path));
   if (!PublicPage) throw new Error(`Missing server route: ${path}`);
-  return renderToString(React.createElement(PublicPage, { path, initialArticle, initialTool: freeTools[path.split("/")[2]] }));
+  return renderToString(React.createElement(PublicPage, { path, initialArticle, initialTool: baseFreeTools[path.split("/")[2]] }));
 };
 base = base.replace(/<div id="root"[^>]*>[\s\S]*?<\/div>\s*<\/body>/, `<div id="root" data-prerendered="true">${renderToString(React.createElement(HomeContent))}</div></body>`);
 await writeFile(homeFile, base);
