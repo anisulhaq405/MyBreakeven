@@ -35,10 +35,10 @@ export default function FoodTruckCalculator({tool, slug}) {
   const compare = (label, value) => <div key={label}><dt>{label}</dt><dd>{value}</dd></div>;
   return <article className="free-tool-page startup-cost-page food-truck-page" style={tool.theme}>
     <nav className="tool-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/tools/">Business calculators</a> / Food truck</nav>
-    <header className="sc-hero">
-      <h1>{tool.name}</h1><p>{tool.intro}</p>
+    <section className="sc-hero" aria-labelledby="food-truck-title">
+      <h1 id="food-truck-title">{tool.name}</h1><p>{tool.intro}</p>
       <nav aria-label="Food truck calculator sections"><a href="#truck-inputs">Enter your numbers</a><a href="#truck-results">Read results</a><a href="#worked-example">See the worked example</a></nav>
-    </header>
+    </section>
     <div className="sc-layout">
       <section id="truck-inputs">
         <h2>Plan one trading month</h2>
