@@ -30,12 +30,20 @@ export function presentStartupCostTool(tool) {
    'Both scenarios end with the same cumulative trading balance, but the delayed payment creates a deeper shortfall before then. Use the earliest date cash is usable in your account. If an expense falls before a same-month receipt, use the dated cash forecast to check the gap within that month.',
   ],
  };
+ const timeline = {
+  id: 'months-to-break-even',
+  title: 'How many months does it take a startup to break even?',
+  paragraphs: [
+   'Separate the first month when receipts cover that month’s operating cash payments from the month when cumulative net cash recovers the opening outlay. An operating cash break-even month can come earlier, and later months can fall below break-even again. To measure accounting break-even, use earned revenue and incurred expenses for each month.',
+   'For example, an $8,000 opening outlay followed by monthly operating net cash of −$2,000, $0, $3,000 and $7,000 gives cumulative cash of −$10,000, −$10,000, −$7,000 and $0. Month 2 first covers that month’s payments. Month 4 recovers the outlay at month-end. Exclude capital raised from the recovery calculation so a deposit from a loan cannot make the business look as though operations recovered its costs.',
+  ],
+ };
  return {
   ...tool,
   title: 'Business Startup Cost Calculator & Funding Gap',
   description: 'Estimate startup costs, your lowest cash balance and how much more funding you need. Compare delayed receipts and download your budget as a CSV.',
   intro: 'Calculate how much cash you need to launch and cover early shortfalls. Enter unpaid startup bills, monthly collections and your cash floor, then subtract the cash you can use now.',
   reviewed: '2026-12-04',
-  sections: tool.sections.flatMap(section => section.id==='worked-examples' ? [section, delayedReceipt] : [section]),
+  sections: tool.sections.flatMap(section => section.id==='worked-examples' ? [section, delayedReceipt, timeline] : [section]),
  };
 }
