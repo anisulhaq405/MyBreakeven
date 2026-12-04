@@ -10,10 +10,10 @@ assert(home.indexOf('id="breakeven-meaning"')<home.indexOf('Free business planni
 assert(home.includes('Breakeven is the sales level'));
 assert(home.includes('Revenue and total cost meet at 200 units'));
 assert(guide.indexOf('id="quick-answer"')<guide.indexOf('article-featured'));
-assert(guide.includes('"dateModified":"2026-11-24"'));
+assert(guide.includes('"dateModified":"2026-12-04"'));
 const schema=JSON.parse(home.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
 assert.deepEqual(schema['@graph'].find(x=>x['@type']==='FAQPage').mainEntity.map(q=>[q.name,q.acceptedAnswer.text]),homeFaq);
-assert.equal(schema['@graph'].find(x=>x['@type']==='WebPage').dateModified,'2026-11-24');
+assert.equal(schema['@graph'].find(x=>x['@type']==='WebPage').dateModified,'2026-12-04');
 assert.equal(schema['@graph'].find(x=>x['@type']==='WebSite').potentialAction.target,'https://mybreakeven.com/search/?q={search_term_string}');
 let destinations=0;
 for(const[name,h,url]of[['home',home,'https://mybreakeven.com/'],['guide',guide,'https://mybreakeven.com/blogs/calculate-break-even-point/']]){
@@ -23,5 +23,5 @@ for(const[name,h,url]of[['home',home,'https://mybreakeven.com/'],['guide',guide,
   const path=m[0].slice(6);await fs.access('dist'+path+(path.endsWith('/')?'index.html':''));destinations++;
  }
 }
-const sm=await fs.readFile('dist/sitemap.xml','utf8');assert(sm.includes('<loc>https://mybreakeven.com/</loc><lastmod>2026-11-24</lastmod>'));assert(sm.includes('<loc>https://mybreakeven.com/blogs/calculate-break-even-point/</loc><lastmod>2026-11-24</lastmod>'));
+const sm=await fs.readFile('dist/sitemap.xml','utf8');assert(sm.includes('<loc>https://mybreakeven.com/</loc><lastmod>2026-12-04</lastmod>'));assert(sm.includes('<loc>https://mybreakeven.com/blogs/calculate-break-even-point/</loc><lastmod>2026-12-04</lastmod>'));
 console.log(JSON.stringify({homepage:'passed',guide:'passed',unchangedArticles:241,localDestinations:destinations,faqSchema:'passed',sitemap:'passed',meaningFormulaAndChart:'passed'}));
