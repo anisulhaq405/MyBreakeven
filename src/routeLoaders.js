@@ -27,6 +27,7 @@ const loaders = {
   'src/routes/DirectoryRoute.jsx': () => import('./routes/DirectoryRoute.jsx'),
   'src/routes/EcommerceRoute.jsx': () => import('./routes/EcommerceRoute.jsx'),
   'src/routes/FoodToolRoute.jsx': () => import('./routes/FoodToolRoute.jsx'),
+  "src/routes/FoodTruckRoute.jsx": () => import("./routes/FoodTruckRoute.jsx"),
   'src/routes/GeneralRoute.jsx': () => import('./routes/GeneralRoute.jsx'),
   'src/routes/IndustryRoute.jsx': () => import('./routes/IndustryRoute.jsx'),
   'src/routes/LandscapingRoute.jsx': () => import('./routes/LandscapingRoute.jsx'),
