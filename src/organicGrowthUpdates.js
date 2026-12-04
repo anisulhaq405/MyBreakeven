@@ -1,6 +1,49 @@
 export const growthUpdateDate = '2026-11-28';
 
 export const growthUpdates = {
+  'ceramic-coating-profit-margin': {
+    updated: '2026-12-04',
+    title: 'Ceramic Coating Profit Margin: $900 Job Example',
+    description: 'See what a $900 ceramic coating job contributes after prep, labor and fees. Test how extra prep time changes margin, monthly job targets and bay capacity.',
+    heading: 'How much does a $900 ceramic coating job contribute?',
+    copy: 'In the fictional $900 package below, job-linked costs of $467 leave $433 in contribution, or 48.11% of sales. That amount pays toward shop overhead and owner income. It is a per-job margin before overhead.',
+    table: {
+      headers: ['Same $900 package', 'Job calculation', 'Monthly planning result'],
+      rows: [
+        ['Original scope', '$900 − $467 = $433; $433 ÷ $900 = 48.11%', '13 jobs to cover $5,500 in overhead, additional owner-pay and target profit.'],
+        ['Two extra prep hours at $45 per hour', '$900 − ($467 + $90) = $343; $343 ÷ $900 = 38.11%', '17 jobs to cover the same $5,500, before checking available bay time.'],
+      ],
+    },
+    followup: ['Round job targets up. The extra $90 of labor reduces contribution by $90 and may occupy the bay longer. Inspect paint condition before quoting, price major correction separately when scope warrants it, and check both paid technician hours and usable bay-days.'],
+    links: [
+      ['See the 13-job monthly result and bay-capacity example', '#practical-pricing-review'],
+      ['Test overhead and job capacity in the detailing calculator', '/calculators/mobile-detailing-break-even-calculator/'],
+    ],
+  },
+  'cost-performance-index': {
+    updated: '2026-12-04',
+    title: 'Cost Performance Index (CPI): Formula & Example',
+    description: 'Calculate CPI as earned value divided by actual cost. See what a 0.80 CPI means, how unpaid cost accruals change it and how to forecast completion costs.',
+    heading: 'Cost performance index formula and interpretation',
+    answerId: 'verified-answer',
+    replaceSummary: true,
+    copy: 'Cost performance index (CPI) = earned value ÷ actual cost. Earned value is the budgeted cost of completed work. With $50,000 earned value and $62,500 actual cost at the same status date, CPI is 0.80. The project earned $0.80 of budgeted work for every $1 of actual cost.',
+    table: {
+      headers: ['CPI result', 'What it means'],
+      rows: [
+        ['Below 1.00', 'Actual cost exceeds the budgeted value of work performed.'],
+        ['1.00', 'Actual cost equals the budgeted value of work performed.'],
+        ['Above 1.00', 'Actual cost is below the budgeted value of work performed.'],
+        ['Actual cost is zero', 'CPI is undefined. Check the reporting cutoff and work recorded.'],
+      ],
+    },
+    followup: ['A missing $12,500 accrual would make the example appear to have a CPI of 1.00 ($50,000 ÷ $50,000). Including the cost moves it to 0.80 and reveals a $12,500 unfavorable cost variance. Match scope and cutoff before interpreting the ratio.'],
+    links: [
+      ['Compare estimate-at-completion scenarios', '#forecast'],
+      ['Read the source-backed application and limits', '#evidence-and-application'],
+      ['See the U.S. Department of Energy earned-value formulas', 'https://www.energy.gov/sites/default/files/maprod/documents/EVMModule6.pdf#page=7'],
+    ],
+  },
   'fixed-vs-variable-costs': {
     updated: '2026-12-03',
     title: 'Fixed vs Variable Costs: Examples & Formula',

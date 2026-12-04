@@ -39,8 +39,8 @@ export function presentArticleBody(slug, html) {
     return html.replace(/<h2 id="quick-answer">Quick answer<\/h2>\s*<p>[\s\S]*?<\/p>\s*/, '');
   }
 
-  if (slug === 'cafe-opening-costs') {
-    return html.replace(/<blockquote><strong>Quick answer:<\/strong>[\s\S]*?<\/blockquote>\s*/, '');
+  if (slug === 'cafe-opening-costs' || slug === 'ceramic-coating-profit-margin') {
+    return html.replace(/<blockquote>\s*(?:<p>)?<strong>Quick answer:<\/strong>[\s\S]*?<\/blockquote>\s*/, '');
   }
 
   if (slug !== 'ecommerce-orders-per-day-profitable') return html;

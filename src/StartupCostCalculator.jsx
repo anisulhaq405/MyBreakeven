@@ -1,11 +1,13 @@
 import{Day2Review}from './CombinedDay2Review.jsx';
 import React,{useState} from 'react';
 import CurrencySelector from './CurrencySelector.jsx';
+import {presentStartupCostTool} from './startupCostTool.js';
 import FreeToolGuide from './FreeToolGuide.jsx';
 import {responsiveFeatureProps} from './responsiveFeatureImages.js';
 import {startupExamples,calculateStartupCost,startupCostCsv} from './startupCostEngine.js';
 import './startup-cost.css';
-export default function StartupCostCalculator({tool,slug}){
+export default function StartupCostCalculator({tool: baseTool,slug}){
+ const tool = presentStartupCostTool(baseTool);
  const [v,set]=useState(()=>structuredClone(startupExamples.service)),[currency,setCurrency]=useState('USD');
  const r=calculateStartupCost(v),money=n=>new Intl.NumberFormat('en-US',{style:'currency',currency,maximumFractionDigits:2}).format(n);
  const change=(key,value)=>set(p=>({...p,[key]:value}));
