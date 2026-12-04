@@ -1,5 +1,6 @@
 import React, {useState} from 'react';
 import Decimal from 'decimal.js';
+import KeywordCostWidget from './KeywordCostWidget.jsx';
 
 const excelSchedule = [
   'Year\tNet cash flow\tCumulative cash flow',
@@ -55,6 +56,7 @@ export default function GrowthArticleUpdate({slug, update}) {
       </table>
     </div>}
     {update.followup?.map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+    {['margin-of-safety-business', 'fixed-vs-variable-costs'].includes(slug) && <KeywordCostWidget slug={slug}/>}
     {slug === 'how-to-calculate-cost-of-goods-sold' && <CogsCalculator/>}
     {slug === 'payback-period' && <label>Excel cash-flow schedule
       <textarea aria-label="Excel cash-flow schedule" readOnly rows={6} defaultValue={excelSchedule} style={{display:'block',width:'100%',maxWidth:'100%',boxSizing:'border-box'}}/>

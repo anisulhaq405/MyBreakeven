@@ -1,3 +1,5 @@
+import GrowthArticleUpdate from './GrowthArticleUpdate.jsx';
+import {expectedGrowthDate} from './organicGrowthUpdates.js';
 import DiscoveryNextStep from './DiscoveryNextStep.jsx';
 import NovemberTopicConnections, {GuideTopicLink} from './NovemberTopicConnections.jsx';
 import {responsiveFeatureProps} from './responsiveFeatureImages.js';
@@ -36,13 +38,16 @@ export default function BlogArticle({slug,initialArticle}){
   if(a===undefined)return <section className="page-hero"><h1>Loading guide…</h1></section>;
   if(!a)return <section className="page-hero"><h1>Guide not found</h1><a href="/blogs/">Return to blogs</a></section>;
   if(a.html)return <LongformArticle article={a} />;
+  const growth = growthUpdates[slug];
+  const modified = expectedGrowthDate(slug, a.modified);
   return <article className="article-page">
     <nav className="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/blogs/">Guides</a><span>›</span><span>{a.tag}</span></nav>
     {a.tag === "Agency" && <AgencyClusterLink />}{a.tag === "E-commerce" && <EcommerceClusterLink />}{a.tag === "Photography" && <PhotographyClusterLink />}{a.tag === "Restaurant" && <RestaurantClusterLink />}{a.tag === "Salon" && <SalonClusterLink />}{a.tag === "Cleaning" && <CleaningClusterLink />}{a.tag === "Landscaping" && <LandscapingClusterLink />}{a.tag === "Mobile Detailing" && <MobileDetailingClusterLink />}
     <span>{a.tag} BREAK-EVEN GUIDE</span><h1>{a.title}</h1>
-    <div className="article-meta"><time dateTime={a.published}>Published {new Date(`${a.published}T12:00:00Z`).toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric",timeZone:"UTC"})}</time><span>Updated {new Date(`${a.modified}T12:00:00Z`).toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric",timeZone:"UTC"})}</span></div>
+    <div className="article-meta"><time dateTime={a.published}>Published {new Date(`${a.published}T12:00:00Z`).toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric",timeZone:"UTC"})}</time><span>Updated {new Date(`${modified}T12:00:00Z`).toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric",timeZone:"UTC"})}</span></div>
     <p className="article-note">Published by <a href="/about-us/">MyBreakeven</a>. <a href="/editorial-policy/">Editorial standards and corrections</a>. Report a calculation or content issue to <a href="mailto:mybreakeven1@gmail.com">mybreakeven1@gmail.com</a>.</p>
     <p className="article-lead">{a.description}</p>
+    {growth?.heading && <GrowthArticleUpdate slug={slug} update={growth}/>}
     <GuideCalculatorLink slug={a.slug || slug} />
     <EcommerceExampleLink slug={a.slug || slug} />
     <ScenarioAnalysisLink slug={a.slug || slug} />
@@ -59,6 +64,6 @@ export default function BlogArticle({slug,initialArticle}){
     <section className="article-faq"><h2>Frequently asked questions</h2>{a.faq.map(item=><details key={item.q}><summary>{item.q}</summary><p>{item.a}</p></details>)}</section>
     <aside><h2>How to run your own numbers</h2><p>Open the matching calculator with industry-specific inputs, exact fractional results and whole-unit operating targets.</p><a className="page-button" href={`/calculators/${a.calculatorSlug}/`}>Use the free {a.tag} break-even calculator</a></aside>
     <section className="related-guides"><h2>Related break-even resources</h2><p>Compare similar operating models or review the methodology behind every result.</p><ul>{relatedBlogPosts(slug).map(item=><li key={item.slug}><a href={`/blogs/${item.slug}/`}>{item.title}</a></li>)}<li><a href="/#calculator">Free small business break-even calculator</a></li><li><a href="/#methodology">Transparent break-even calculation methodology</a></li></ul></section>
-    <p className="article-note">Published {new Date(`${a.published}T12:00:00Z`).toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric",timeZone:"UTC"})} · Updated {new Date(`${a.modified}T12:00:00Z`).toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric",timeZone:"UTC"})}. Planning estimates only—not accounting, tax, legal or lending advice.</p>
+    <p className="article-note">Published {new Date(`${a.published}T12:00:00Z`).toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric",timeZone:"UTC"})} · Updated {new Date(`${modified}T12:00:00Z`).toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric",timeZone:"UTC"})}. Planning estimates only—not accounting, tax, legal or lending advice.</p>
   <ClusterRelatedReading article={a} /></article>
 }

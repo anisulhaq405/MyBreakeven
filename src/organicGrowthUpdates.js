@@ -1,6 +1,8 @@
+import {keywordIntentUpdates} from './keywordIntentUpdates.js';
 export const growthUpdateDate = '2026-11-28';
 
 export const growthUpdates = {
+  ...keywordIntentUpdates,
   'ceramic-coating-profit-margin': {
     updated: '2026-12-04',
     title: 'Ceramic Coating Profit Margin: $900 Job Example',
@@ -45,10 +47,10 @@ export const growthUpdates = {
     ],
   },
   'fixed-vs-variable-costs': {
-    updated: '2026-12-03',
-    title: 'Fixed vs Variable Costs: Examples & Formula',
-    description: 'See how rent, labor and utilities behave as volume changes. Use a worked example to separate fixed and variable costs and spot when capacity raises the total.',
-    heading: 'Fixed vs. variable costs at a glance',
+    updated: '2026-12-04',
+    title: 'Fixed vs Variable Costs Calculator & Examples',
+    description: 'See how rent, labor and utilities behave as volume changes. Calculate combined cost and average cost per unit. See when capacity changes the fixed cost.',
+    heading: 'Fixed vs. variable costs calculator and examples',
     answerId: 'gsc-answer-fixed-vs-variable-costs',
     replaceSummary: true,
     copy: 'Fixed costs stay the same in total within a stated period and operating range. Variable costs change with activity. In a simple monthly model, total cost = fixed costs + (variable cost per unit × units). At $3,000 fixed and $8 per unit, 500 units cost $7,000 in total, or $14 per unit.',
@@ -140,9 +142,11 @@ export const growthUpdates = {
     links: [['Forecast cash before and after borrowing', '/calculators/cash-flow-forecast-template/'], ['Compare business loan offers and fees', '/blogs/business-loans/'], ['Check the SBA 7(a) program and Working Capital Pilot', 'https://www.sba.gov/loans/7a-loans/']],
   },
   'calculate-contribution-margin': {
+    updated: '2026-12-04',
     description: 'Calculate contribution margin per unit and as a percentage of sales. See how shipping, sales fees and unit cost change what each sale contributes.',
     heading: 'Calculate contribution margin per unit and as a percentage',
     copy: 'An $80 sale with $44 of variable cost contributes $36 per unit. The contribution margin ratio is $36 ÷ $80 = 45%. At 100 identical sales, total contribution is $3,600 before fixed costs. Include any fee or shipping cost that changes with each sale. Recover fixed monthly costs from total contribution.',
+    followup: ['For cleaning, subtract paid crew time, supplies and job-linked travel. For salons, use the net service ticket and subtract used product and variable commission. For restaurants, enter ingredient and packaging cost plus any order-linked delivery fee. Fixed rent stays outside contribution. Use comparable sales and include each fee once.'],
     links: [['Calculate your contribution margin', '#contribution-calculator'], ['Turn contribution into a target sales figure', '/blogs/target-profit-sales-formula/']],
   },
   'margin-vs-markup': {

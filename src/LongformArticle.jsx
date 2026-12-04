@@ -44,9 +44,12 @@ export default function LongformArticle({ article: a }) {
   const slug = a?.slug;
   const growthUpdate = growthUpdates[slug];
   const updatedSection = growthUpdate?.section;
-  const bodyHtml = updatedSection
+  const presentedBody = updatedSection
     ? a.html.replace(new RegExp(`<h2 id="${updatedSection.id}">[\\s\\S]*?(?=<h2 |$)`), () => `<h2 id="${updatedSection.id}">${updatedSection.title}</h2>${updatedSection.html}`)
     : presentArticleBody(slug, a?.html);
+  const bodyHtml = slug === 'salon-service-pricing'
+    ? presentedBody.replace('divide monthly fixed costs and desired profit by the contribution from each appointment', 'divide monthly fixed costs and desired profit by the expected number of paid appointments')
+    : presentedBody;
   const editorialExample = slug === latestBlogCredit.slug;
   const hasIntroWidget = ['cash-flow-statement','how-to-analyze-financial-statements','marginal-cost','average-cost-per-unit','salon-booth-rent-vs-commission-owner','operating-cash-flow', 'master-budget', 'cost-drivers-small-business', 'job-order-costing', 'margin-vs-markup', 'calculate-contribution-margin', 'high-low-method', 'flexible-budget-variance-analysis', 'make-or-buy-decision', 'break-even-analysis-example'].includes(slug);
   const guideType = articleGuideType(a);
