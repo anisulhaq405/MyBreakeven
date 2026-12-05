@@ -3360,6 +3360,11 @@
       "revision": "a80da18151327d25c6f5ff86893b1a158d9de92720daf2f77361bfc3f6cbebd8",
       "status": "needs_review",
       "attemptedAt": "2026-12-05T07:57:48.766Z"
+    },
+    "https://mybreakeven.com/blogs/inventory-valuation-methods/|facebook": {
+      "revision": "91e22b7e0cb8c7739a20de73785622428c4e78860c5c35bfbf1d639862824ddd",
+      "status": "attempting",
+      "attemptedAt": "2026-12-05T07:57:51.129Z"
     }
   }
 }
