@@ -3013,7 +3013,7 @@
     },
     "https://mybreakeven.com/blogs/business-feasibility-study/|facebook": {
       "revision": "018420197d52ec01c2f169d1760c48254f3e65b85a25f2058be003bf59fbdb1e",
-      "status": "attempting",
+      "status": "needs_review",
       "attemptedAt": "2026-12-05T07:55:09.016Z"
     }
   }
