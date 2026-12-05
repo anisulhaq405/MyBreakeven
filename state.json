@@ -3850,6 +3850,11 @@
       "revision": "cdc4a36fae8213e2e62708b81bdc139652787b83dfe3c7db548e9faeaba33cd5",
       "status": "needs_review",
       "attemptedAt": "2026-12-05T08:01:37.369Z"
+    },
+    "https://mybreakeven.com/calculators/paypal-fee-calculator/|facebook": {
+      "revision": "7e7b4af373a742409d6728e80f4b64d38056cd94c8dcc560f67b597d75cf5ffd",
+      "status": "attempting",
+      "attemptedAt": "2026-12-05T08:01:39.695Z"
     }
   }
 }
