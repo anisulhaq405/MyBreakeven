@@ -8,7 +8,7 @@ export const articleWorkedReviews = {
       'A paid-search pilot projects 40 jobs at the same contribution but costs $1,400. If the team has room for only 30 extra jobs, the capacity-limited result is 30 × $75 − $1,400 = $850. It needs 19 completed jobs to cover the campaign.',
       'Use completed incremental jobs in the comparison. Track lead-to-sale conversion, cancellations and hours per job. Set a spending cap before launch and review actual contribution at the end of the pilot.',
     ],
-    links: [['Test the sales assumptions with a market analysis example','/blogs/market-analysis-example/'],['Turn the growth choice into a strategic plan','/blogs/small-business-strategic-planning/']],
+    links: [['Test the sales assumptions with a market analysis example','/blogs/market-analysis-example/'],['Turn the growth choice into a strategic plan','/blogs/small-business-strategic-planning/'],['Measure year-over-year growth','/calculators/year-over-year-growth-calculator/']],
   },
   'blogs/business-proposal-template': {
     heading: 'Worked business proposal for a fixed-price service',
@@ -52,6 +52,6 @@ export const articleWorkedReviews = {
       'Eight extra completed jobs add $600 monthly contribution before any new fixed costs or campaign spend. At a 60% quote-to-booking rate and 90% completion rate, plan for about 15 additional qualified quotes to generate eight completions on average.',
       'Assign one owner to check quotes, bookings, completed jobs and contribution weekly. At the monthly review, rework the offer if quote volume grows but job contribution falls below $75.',
     ],
-    links: [['Compare the economics of growth pilots','/blogs/business-growth-strategies/'],['Summarize the decisions on one page','/resources/one-page-business-plan-template/']],
+    links: [['Compare the economics of growth pilots','/blogs/business-growth-strategies/'],['Summarize the decisions on one page','/resources/one-page-business-plan-template/'],['Download the SWOT analysis worksheet','/resources/swot-analysis-template/']],
   },
 };

@@ -10,6 +10,7 @@ export default function BatchOneResource({route, resource = batchOneResources[ro
     <section><h2>Worked example</h2><p>{resource.example}</p><p>The download contains a filled example and a separate blank version.</p></section>
     <section><h2>How to use the workbook</h2><ol>{resource.steps.map(step=><li key={step}>{step}</li>)}</ol></section>
     <section><h2>What the numbers mean</h2><p>{resource.limits}</p></section>
+    {resource.faq && <section><h2>Frequently asked questions</h2>{resource.faq.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</section>}
     <section><h2>Related planning tools</h2><ul>{resource.links.map(([label,href])=><li key={href}><a href={href}>{label}</a></li>)}</ul></section>
   </article>;
 }
