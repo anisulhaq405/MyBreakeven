@@ -3750,6 +3750,11 @@
       "revision": "c20846505d46d1a39d9e5853573cb8c154b90053c8a42fb6dc4cf4ce0dac132e",
       "status": "needs_review",
       "attemptedAt": "2026-12-05T08:00:49.731Z"
+    },
+    "https://mybreakeven.com/calculators/business-expense-calculator/|facebook": {
+      "revision": "98bd6d696982ad292024e2363d64e22ce7301311174698913054bf82dd6c88be",
+      "status": "attempting",
+      "attemptedAt": "2026-12-05T08:00:52.008Z"
     }
   }
 }
