@@ -2938,7 +2938,7 @@
     },
     "https://mybreakeven.com/blogs/activity-based-costing/|instagram": {
       "revision": "20df3d72d22004ba561d68aabc99792ca1bcbbbb2fc1db6cf75e1265bdaa9f6b",
-      "status": "attempting",
+      "status": "needs_review",
       "attemptedAt": "2026-12-05T07:54:34.154Z"
     }
   }
