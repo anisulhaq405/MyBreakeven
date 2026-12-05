@@ -1673,7 +1673,7 @@
     },
     "https://mybreakeven.com/refund-policy/|facebook": {
       "revision": "b875cc5a5421f326170ee45cf926b4a10046902dad8885265bef936fd6565b59",
-      "status": "attempting",
+      "status": "needs_review",
       "attemptedAt": "2026-12-05T08:01:53.377Z"
     },
     "https://mybreakeven.com/refund-policy/|instagram": {
