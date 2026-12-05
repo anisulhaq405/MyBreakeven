@@ -3158,7 +3158,7 @@
     },
     "https://mybreakeven.com/blogs/cost-benefit-analysis/|instagram": {
       "revision": "a33d567fae26048037a731c7d17acd58d3ea62245eea103c4f706628cff24ac6",
-      "status": "attempting",
+      "status": "needs_review",
       "attemptedAt": "2026-12-05T07:56:16.661Z"
     }
   }
