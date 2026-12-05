@@ -3293,7 +3293,7 @@
     },
     "https://mybreakeven.com/blogs/employee-compensation/|facebook": {
       "revision": "a13c251d39998a54fa9a4fb3c69674b350b3acff901e17306a28840828349a56",
-      "status": "attempting",
+      "status": "needs_review",
       "attemptedAt": "2026-12-05T07:57:18.952Z"
     }
   }
