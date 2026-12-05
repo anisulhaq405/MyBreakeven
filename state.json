@@ -3280,6 +3280,11 @@
       "revision": "f5bd59147443c7e703e0da526dcc26114ce57baa2b7a5ff7d852b56a8f535e3b",
       "status": "needs_review",
       "attemptedAt": "2026-12-05T07:57:12.128Z"
+    },
+    "https://mybreakeven.com/blogs/ebay-store-subscription-break-even/|facebook": {
+      "revision": "cb45e9c2aab50525e5e9725beffca062636988584e3c8817c92713695e4c899c",
+      "status": "attempting",
+      "attemptedAt": "2026-12-05T07:57:14.395Z"
     }
   }
 }
