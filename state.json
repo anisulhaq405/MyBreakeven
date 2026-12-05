@@ -3598,7 +3598,7 @@
     },
     "https://mybreakeven.com/blogs/salon-booth-renter-break-even/|instagram": {
       "revision": "b438ac4c5bc1a5e1a07529d9bd23bae50b1f3665da4c6d2ca540db576eaa5a78",
-      "status": "attempting",
+      "status": "needs_review",
       "attemptedAt": "2026-12-05T07:59:38.937Z"
     }
   }
