@@ -2903,7 +2903,7 @@
     },
     "https://mybreakeven.com/blogs/accrual-accounting/|facebook": {
       "revision": "621d027ca15e7d2edc4bf7df64edd6a821e382f45592c0844bfacf993f4a7460",
-      "status": "attempting",
+      "status": "needs_review",
       "attemptedAt": "2026-12-05T07:54:17.661Z"
     }
   }
