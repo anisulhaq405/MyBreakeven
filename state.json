@@ -3430,6 +3430,11 @@
       "revision": "682172781cf7c0c4a6670da80ebc21acc67325d092d9b02a8e70000a932c48c6",
       "status": "needs_review",
       "attemptedAt": "2026-12-05T07:58:20.670Z"
+    },
+    "https://mybreakeven.com/blogs/net-revenue/|facebook": {
+      "revision": "a0414d3180e02d40bdf13a9633eea8a178a41f6029aee1d977dcac9e6c015d96",
+      "status": "attempting",
+      "attemptedAt": "2026-12-05T07:58:22.913Z"
     }
   }
 }
