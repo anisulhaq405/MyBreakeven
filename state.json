@@ -3140,6 +3140,11 @@
       "revision": "4eb84849a4753f2097ca105eaa03994f7b7e995ab08181a4653a17c944e658e4",
       "status": "needs_review",
       "attemptedAt": "2026-12-05T07:56:07.569Z"
+    },
+    "https://mybreakeven.com/blogs/cloud-accounting/|facebook": {
+      "revision": "8ebf04b15d0fca747ac3e9f05ffbbc0417d0bec29abbedf9776d771e60010c45",
+      "status": "attempting",
+      "attemptedAt": "2026-12-05T07:56:09.782Z"
     }
   }
 }
