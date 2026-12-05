@@ -3400,6 +3400,11 @@
       "revision": "c7a419653039420e1162ea720c9a6137d87e92ed0e373550542feff3d4422785",
       "status": "needs_review",
       "attemptedAt": "2026-12-05T07:58:07.477Z"
+    },
+    "https://mybreakeven.com/blogs/marginal-cost/|facebook": {
+      "revision": "782f74aadfb9da03a8b95a82c5ca9c96e3956f803d3efc4258e3c9d34ebce24a",
+      "status": "attempting",
+      "attemptedAt": "2026-12-05T07:58:09.692Z"
     }
   }
 }
