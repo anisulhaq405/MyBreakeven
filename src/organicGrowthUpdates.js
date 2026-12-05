@@ -1,3 +1,4 @@
+import {batchTwoDate,batchTwoEditedGuideSlugs} from "./batchTwoDate.js";
 import {batchOneDate} from "./batchOneResources.js";
 import {batchOneRevisions} from "./batchOneRevisions.js";
 import {keywordIntentUpdates} from './keywordIntentUpdates.js';
@@ -203,4 +204,4 @@ export const growthUpdates = {
   },
 };
 
-export const expectedGrowthDate = (slug, currentDate) => (batchOneRevisions[slug] && batchOneDate) || growthUpdates[slug]?.updated || (growthUpdates[slug] ? growthUpdateDate : currentDate);
+export const expectedGrowthDate = (slug, currentDate) => (batchTwoEditedGuideSlugs.has(slug) && batchTwoDate) || (batchOneRevisions[slug] && batchOneDate) || growthUpdates[slug]?.updated || (growthUpdates[slug] ? growthUpdateDate : currentDate);
