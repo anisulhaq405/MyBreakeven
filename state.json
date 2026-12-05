@@ -3230,6 +3230,11 @@
       "revision": "389b65dcb989dd0d76a5405a98011af541bc1498effcdcc7fa343f2bb73c6786",
       "status": "needs_review",
       "attemptedAt": "2026-12-05T07:56:48.368Z"
+    },
+    "https://mybreakeven.com/blogs/current-liabilities/|facebook": {
+      "revision": "160ef6169465ae4c7bde532352541e7c4c7089b81484412c8316b97b42d9c868",
+      "status": "attempting",
+      "attemptedAt": "2026-12-05T07:56:50.759Z"
     }
   }
 }
