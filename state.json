@@ -3770,6 +3770,11 @@
       "revision": "1b7c02b3dd50f2c4a597cd11cbb8c3c4f795da12b43eeb61323c7c9d485a972e",
       "status": "needs_review",
       "attemptedAt": "2026-12-05T08:00:59.118Z"
+    },
+    "https://mybreakeven.com/calculators/business-loan-calculator/|facebook": {
+      "revision": "43bd3cc75d801ff5b7e8ee2f4a291355e91a408a7c46926c31a64f9f3d240209",
+      "status": "attempting",
+      "attemptedAt": "2026-12-05T08:01:01.507Z"
     }
   }
 }
