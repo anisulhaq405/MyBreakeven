@@ -3785,6 +3785,11 @@
       "revision": "55b6933f3845febbbe2944f2dd96ac546521bb8a23f2baf1a1337ba64906dfaa",
       "status": "needs_review",
       "attemptedAt": "2026-12-05T08:01:06.422Z"
+    },
+    "https://mybreakeven.com/calculators/cd-calculator/|instagram": {
+      "revision": "55b6933f3845febbbe2944f2dd96ac546521bb8a23f2baf1a1337ba64906dfaa",
+      "status": "attempting",
+      "attemptedAt": "2026-12-05T08:01:08.826Z"
     }
   }
 }
