@@ -3245,6 +3245,11 @@
       "revision": "32720e39205716157f5346c3a687799d545ca572c35f2e94ebc70ad8b4fb68bd",
       "status": "needs_review",
       "attemptedAt": "2026-12-05T07:56:55.536Z"
+    },
+    "https://mybreakeven.com/blogs/customer-acquisition-cost/|instagram": {
+      "revision": "32720e39205716157f5346c3a687799d545ca572c35f2e94ebc70ad8b4fb68bd",
+      "status": "attempting",
+      "attemptedAt": "2026-12-05T07:56:57.954Z"
     }
   }
 }
