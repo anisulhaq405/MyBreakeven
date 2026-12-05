@@ -3873,7 +3873,7 @@
     },
     "https://mybreakeven.com/resources/business-expense-tracker-template/|facebook": {
       "revision": "4c69072b0101a0c1ad05cfdc4793c7e3f5e0f2404ea7d4912f46e19cd8d05062",
-      "status": "attempting",
+      "status": "needs_review",
       "attemptedAt": "2026-12-05T08:01:57.805Z"
     }
   }
