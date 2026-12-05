@@ -2943,7 +2943,7 @@
     },
     "https://mybreakeven.com/blogs/allowance-doubtful-accounts/|facebook": {
       "revision": "0475a3318dd32d2bfab805b3472906c191e1cb21bbbb5d592a7ed1a2e0f05990",
-      "status": "attempting",
+      "status": "needs_review",
       "attemptedAt": "2026-12-05T07:54:36.487Z"
     }
   }
