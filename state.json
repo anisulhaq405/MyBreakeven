@@ -2850,6 +2850,11 @@
       "revision": "e6b1364c575ae25a79faa7e04bd18b55623a35f1b086205d54cf338d3d7644a2",
       "status": "needs_review",
       "attemptedAt": "2026-10-27T14:30:26.620Z"
+    },
+    "https://mybreakeven.com/blogs/absorption-vs-variable-costing/|facebook": {
+      "revision": "503297e0287d5d5a2cff475860fe44baceeb57effba9f2fc4b15b9cfd2810c17",
+      "status": "attempting",
+      "attemptedAt": "2026-12-05T07:53:53.165Z"
     }
   }
 }
