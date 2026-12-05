@@ -86,7 +86,7 @@ for (const name of await readdir(articleDirectory)) {
 }
 await Promise.all(blogPosts.map(post => {
   const review = articleWorkedReviews[`blogs/${post.slug}`];
-  const article = review ? {...post, modified:batchThreeDate, metaDescription:review.description, workedReview:review}
+  const article = review ? {...post, modified:batchThreeDate, workedReview:review}
     : batchTwoRevisions[post.slug] ? {...post, batchTwoRevision:batchTwoRevisions[post.slug]} : post;
   return writeFile(new URL(`${post.slug}.json`, articleDirectory), JSON.stringify(article));
 }));

@@ -60,7 +60,7 @@ export default function LongformArticle({ article: a }) {
   useEffect(() => {
     if (!a) return;
     document.title = `${growthUpdate?.title || a.seoTitle} | MyBreakeven`;
-    document.querySelector('meta[name="description"]')?.setAttribute("content", a.workedReview ? a.metaDescription : growthUpdate?.description || a.metaDescription);
+    document.querySelector('meta[name="description"]')?.setAttribute("content", a.workedReview?.description || growthUpdate?.description || a.metaDescription);
     document.querySelector('link[rel="canonical"]')?.setAttribute("href", `https://mybreakeven.com/blogs/${slug}/`);
   }, [a, slug, growthUpdate]);
   if (!a) return <section className="page-hero"><h1>Guide not found</h1><a href="/blogs/">Return to blogs</a></section>;
