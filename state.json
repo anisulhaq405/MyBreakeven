@@ -3248,7 +3248,7 @@
     },
     "https://mybreakeven.com/blogs/customer-acquisition-cost/|instagram": {
       "revision": "32720e39205716157f5346c3a687799d545ca572c35f2e94ebc70ad8b4fb68bd",
-      "status": "attempting",
+      "status": "needs_review",
       "attemptedAt": "2026-12-05T07:56:57.954Z"
     }
   }
