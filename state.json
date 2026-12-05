@@ -3843,7 +3843,7 @@
     },
     "https://mybreakeven.com/calculators/mortgage-calculator/|facebook": {
       "revision": "cdc4a36fae8213e2e62708b81bdc139652787b83dfe3c7db548e9faeaba33cd5",
-      "status": "attempting",
+      "status": "needs_review",
       "attemptedAt": "2026-12-05T08:01:35.049Z"
     }
   }
