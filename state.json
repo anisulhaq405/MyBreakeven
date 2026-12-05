@@ -3810,6 +3810,11 @@
       "revision": "49643a7260f424ff627229ec77bddb3830380d39c709bf970b76691d42575ffb",
       "status": "needs_review",
       "attemptedAt": "2026-12-05T08:01:18.738Z"
+    },
+    "https://mybreakeven.com/calculators/ebay-fee-calculator/|facebook": {
+      "revision": "7737be0ea123277efc20d03cb82706070cef8ed1a7d5fe7dc6c7484426b5e01a",
+      "status": "attempting",
+      "attemptedAt": "2026-12-05T08:01:21.100Z"
     }
   }
 }
