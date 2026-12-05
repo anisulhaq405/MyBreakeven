@@ -1687,7 +1687,7 @@
     },
     "https://mybreakeven.com/terms-of-service/|facebook": {
       "revision": "abc3ab1d54db16b70c0cd776e11901de5ba10fea41605c9045c5ea978959c20f",
-      "status": "attempting",
+      "status": "needs_review",
       "attemptedAt": "2026-12-05T08:02:29.116Z"
     },
     "https://mybreakeven.com/terms-of-service/|instagram": {
