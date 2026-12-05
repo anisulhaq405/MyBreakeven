@@ -3700,6 +3700,11 @@
       "revision": "8938c5d35b28d48d549e3a29b3908b67440eabf31bd8835f502335648cd5b3ed",
       "status": "needs_review",
       "attemptedAt": "2026-12-05T08:00:26.822Z"
+    },
+    "https://mybreakeven.com/blogs/wacc/|facebook": {
+      "revision": "9fb37ceaac70fe5c6483d7e027f55d42d7c15f59937660ff6d7d5e34cf02adfe",
+      "status": "attempting",
+      "attemptedAt": "2026-12-05T08:00:29.122Z"
     }
   }
 }
