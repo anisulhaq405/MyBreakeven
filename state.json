@@ -3463,7 +3463,7 @@
     },
     "https://mybreakeven.com/blogs/payback-period/|facebook": {
       "revision": "03b847515c08ead1eec8d451246f6c29e811a79fa68a3782f17ab69163043db4",
-      "status": "attempting",
+      "status": "needs_review",
       "attemptedAt": "2026-12-05T07:58:36.434Z"
     }
   }
