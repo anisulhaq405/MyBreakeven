@@ -3208,7 +3208,7 @@
     },
     "https://mybreakeven.com/blogs/cost-plus-pricing/|instagram": {
       "revision": "e6b6181609d70ba661b5723dfe7f72f32a688b7ebf66fd20894b7d6284de99db",
-      "status": "attempting",
+      "status": "needs_review",
       "attemptedAt": "2026-12-05T07:56:39.236Z"
     }
   }
