@@ -3223,7 +3223,7 @@
     },
     "https://mybreakeven.com/blogs/current-assets/|facebook": {
       "revision": "389b65dcb989dd0d76a5405a98011af541bc1498effcdcc7fa343f2bb73c6786",
-      "status": "attempting",
+      "status": "needs_review",
       "attemptedAt": "2026-12-05T07:56:46.245Z"
     }
   }
