@@ -3043,7 +3043,7 @@
     },
     "https://mybreakeven.com/blogs/business-growth-strategies/|facebook": {
       "revision": "2949c122685dc16ed568a2b2bfec9c548469c78f3c931899cc0cc02bd1888e8a",
-      "status": "attempting",
+      "status": "needs_review",
       "attemptedAt": "2026-12-05T07:55:23.336Z"
     }
   }
