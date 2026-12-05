@@ -1,4 +1,4 @@
-import {batchThreeDate, batchThreeReviews} from './batchThreeReviews.js';
+import {batchThreeDate, batchThreeBlogSlugs} from './batchThreeDate.js';
 import {batchTwoDate,batchTwoEditedGuideSlugs} from "./batchTwoDate.js";
 import {batchOneDate} from "./batchOneResources.js";
 import {batchOneRevisions} from "./batchOneRevisions.js";
@@ -205,4 +205,4 @@ export const growthUpdates = {
   },
 };
 
-export const expectedGrowthDate = (slug, currentDate) => (batchThreeReviews[`blogs/${slug}`] && batchThreeDate) || (batchTwoEditedGuideSlugs.has(slug) && batchTwoDate) || (batchOneRevisions[slug] && batchOneDate) || growthUpdates[slug]?.updated || (growthUpdates[slug] ? growthUpdateDate : currentDate);
+export const expectedGrowthDate = (slug, currentDate) => (batchThreeBlogSlugs.has(slug) && batchThreeDate) || (batchTwoEditedGuideSlugs.has(slug) && batchTwoDate) || (batchOneRevisions[slug] && batchOneDate) || growthUpdates[slug]?.updated || (growthUpdates[slug] ? growthUpdateDate : currentDate);

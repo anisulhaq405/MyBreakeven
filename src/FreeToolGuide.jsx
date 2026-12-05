@@ -1,3 +1,4 @@
+import {calculatorWorkedReviews} from './calculatorWorkedReviews.js';
 import WorkedPageReview from './WorkedPageReview.jsx';
 import React from 'react';
 import GscCalculatorReview from './GscCalculatorReview.jsx';
@@ -6,7 +7,7 @@ import { calculatorDirectory } from './calculatorDirectoryData.js';
 export default function FreeToolGuide({tool,slug,nextStep}){
  const sibling=calculatorDirectory.find(([key, candidate])=>key!==slug && ['discount','increase'].includes(tool.mode) && ['discount','increase'].includes(candidate.mode));
  return <article className="tool-method" id="tool-guide" aria-label={`${tool.name} guide`}>
- <WorkedPageReview route={`calculators/${slug}`}/>
+ <WorkedPageReview review={calculatorWorkedReviews[`calculators/${slug}`]}/>
  {slug==='break-even-roas-calculator'&&<GscCalculatorReview kind="roas"/>}
  <section id="features"><h2>What this calculator includes</h2><ul>{tool.features.map(feature=><li key={feature}>{feature}</li>)}</ul></section>
  {tool.sections.map(section=><section key={section.id} id={section.id}><h2>{section.title}</h2>{section.paragraphs?.map(p=><p key={p}>{p}</p>)}{section.steps&&<ol>{section.steps.map(step=><li key={step}>{step}</li>)}</ol>}{section.table&&<div className="tool-table-wrap"><table><caption>{section.table.caption || 'Illustrative scenarios using unrounded contribution values'}</caption><thead><tr>{section.table.headers.map(h=><th scope="col" key={h}>{h}</th>)}</tr></thead><tbody>{section.table.rows.map(row=><tr key={row[0]}>{row.map((cell,i)=>i===0?<th scope="row" key={i}>{cell}</th>:<td key={i} {...(['price-increase-calculator','discount-break-even-calculator'].includes(slug)?{'data-label':section.table.headers[i]}:{})}>{cell}</td>)}</tr>)}</tbody></table></div>}{section.links&&<ul>{section.links.map(link=><li key={link.href}><a href={link.href}>{link.label}</a></li>)}</ul>}{section.after?.map(p=><p key={p}>{p}</p>)}</section>)}

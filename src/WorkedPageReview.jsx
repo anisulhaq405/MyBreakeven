@@ -1,8 +1,7 @@
 import React from 'react';
-import {batchThreeDate, batchThreeReviews} from './batchThreeReviews.js';
+import {batchThreeDate} from './batchThreeDate.js';
 
-export default function WorkedPageReview({route, showDate = true}) {
-  const review = batchThreeReviews[route];
+export default function WorkedPageReview({review, showDate = true}) {
   if (!review) return null;
 
   return <section className="worked-page-review" aria-labelledby="worked-planning-example">
