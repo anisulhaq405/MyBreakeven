@@ -3313,7 +3313,7 @@
     },
     "https://mybreakeven.com/blogs/general-ledger-template/|facebook": {
       "revision": "0b3e55c8597ce77afec7e61be6d4d6509894b11cc941bde3cc3f1b5a7b7ee8ad",
-      "status": "attempting",
+      "status": "needs_review",
       "attemptedAt": "2026-12-05T07:57:28.145Z"
     }
   }
