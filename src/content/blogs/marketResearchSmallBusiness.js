@@ -2,7 +2,7 @@ const description = 'Learn how to do market research for a small business. Use c
 export const marketResearchSmallBusiness = {
   id:'market-research-for-small-business', slug:'market-research-for-small-business',
   title:'How to Do Market Research for a Small Business',
-  seoTitle:'Market Research for Small Business: 5 Steps + Example',
+  seoTitle:'Market Research for Small Business: 5 Steps',
   description, metaDescription:description, primaryKeyword:'market research for small business',
   tag:'Break-Even Concepts', tags:['Market research','Customer interviews','Demand validation'], cluster:'concepts',
   published:'2026-12-05', modified:'2026-12-05', editorialStatus:'published',
