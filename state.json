@@ -3485,6 +3485,11 @@
       "revision": "e2702b28274900529a45a8e60ec0e28284c37e714a9af6386e5c49fe4b9cfb5c",
       "status": "needs_review",
       "attemptedAt": "2026-12-05T07:58:45.269Z"
+    },
+    "https://mybreakeven.com/blogs/penetration-pricing/|instagram": {
+      "revision": "e2702b28274900529a45a8e60ec0e28284c37e714a9af6386e5c49fe4b9cfb5c",
+      "status": "attempting",
+      "attemptedAt": "2026-12-05T07:58:47.530Z"
     }
   }
 }
