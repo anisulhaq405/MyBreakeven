@@ -378,3 +378,27 @@
 .blog-card-image:has(img[src^="/images/title-covers/"]){flex-shrink:0;aspect-ratio:16/9}
 .blog-card-image img[src^="/images/title-covers/"]{height:100%;object-fit:contain;background:#081c2e}
 .blog-grid article:hover img[src^="/images/title-covers/"]{transform:none}
+
+.capital-budgeting-layout #methods + .article-table-scroll table {
+  min-width: 0;
+  table-layout: fixed;
+}
+.capital-budgeting-layout #methods + .article-table-scroll thead th:first-child {
+  width: 23%;
+}
+.capital-budgeting-layout #methods + .article-table-scroll thead th:nth-child(2) {
+  width: 37%;
+}
+.capital-budgeting-layout #methods + .article-table-scroll :is(th, td),
+.capital-budgeting-layout #methods + .article-table-scroll td:last-child {
+  text-align: left;
+  vertical-align: top;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+@media (max-width: 600px) {
+  .capital-budgeting-layout #methods + .article-table-scroll :is(th, td) {
+    padding: 9px 8px;
+    line-height: 1.45;
+  }
+}
