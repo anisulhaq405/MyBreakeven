@@ -3130,6 +3130,11 @@
       "revision": "63a121326004b9c8eb74cf136ed8aecaaec0a38c38176d81f41537e0f0bee5bd",
       "status": "needs_review",
       "attemptedAt": "2026-12-05T07:56:03.095Z"
+    },
+    "https://mybreakeven.com/blogs/cash-flow-analysis/|facebook": {
+      "revision": "4eb84849a4753f2097ca105eaa03994f7b7e995ab08181a4653a17c944e658e4",
+      "status": "attempting",
+      "attemptedAt": "2026-12-05T07:56:05.308Z"
     }
   }
 }
