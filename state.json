@@ -2880,6 +2880,11 @@
       "revision": "8c916e05b07b65f1199d4bb481d46b29b3a6b4392c197ff167a247385027ffb4",
       "status": "needs_review",
       "attemptedAt": "2026-12-05T07:54:05.533Z"
+    },
+    "https://mybreakeven.com/blogs/accounts-receivable-process/|facebook": {
+      "revision": "88218c3ceab0d9136887a8853bd2390e81e1accb5d1d1ef6454f096b4949de59",
+      "status": "attempting",
+      "attemptedAt": "2026-12-05T07:54:07.877Z"
     }
   }
 }
