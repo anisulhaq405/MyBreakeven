@@ -3300,6 +3300,11 @@
       "revision": "a13c251d39998a54fa9a4fb3c69674b350b3acff901e17306a28840828349a56",
       "status": "needs_review",
       "attemptedAt": "2026-12-05T07:57:21.211Z"
+    },
+    "https://mybreakeven.com/blogs/financial-reporting/|facebook": {
+      "revision": "62a3cee29e0d6c554ff67c6af5ca6f3a0b3cc8fe5f7a5baab78be1ccfb830eb3",
+      "status": "attempting",
+      "attemptedAt": "2026-12-05T07:57:23.552Z"
     }
   }
 }
