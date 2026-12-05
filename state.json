@@ -3450,6 +3450,11 @@
       "revision": "5c06df207c2573eba3aa4992a16ae24b169a8876e0302cfb0cb1cdc583bb7c52",
       "status": "needs_review",
       "attemptedAt": "2026-12-05T07:58:29.709Z"
+    },
+    "https://mybreakeven.com/blogs/other-comprehensive-income/|facebook": {
+      "revision": "08404ea4766e0dafd18c8d7ff9c44ee31988bbef86567daea58cce5ca4843708",
+      "status": "attempting",
+      "attemptedAt": "2026-12-05T07:58:32.057Z"
     }
   }
 }
