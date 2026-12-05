@@ -2950,6 +2950,11 @@
       "revision": "0475a3318dd32d2bfab805b3472906c191e1cb21bbbb5d592a7ed1a2e0f05990",
       "status": "needs_review",
       "attemptedAt": "2026-12-05T07:54:38.747Z"
+    },
+    "https://mybreakeven.com/blogs/assets-liabilities-equity/|facebook": {
+      "revision": "be9a20ef6827ee2417a75e016e9c36b0ee4099e4a4e5d221d053b7c90f2f444c",
+      "status": "attempting",
+      "attemptedAt": "2026-12-05T07:54:41.227Z"
     }
   }
 }
