@@ -2978,7 +2978,7 @@
     },
     "https://mybreakeven.com/blogs/bad-debt-expense/|instagram": {
       "revision": "8a605ba2ed732441ba9f9e81dcd5ade3d2a36ffa48eddd6ccd3a181c2c87f1b4",
-      "status": "attempting",
+      "status": "needs_review",
       "attemptedAt": "2026-12-05T07:54:52.573Z"
     }
   }
