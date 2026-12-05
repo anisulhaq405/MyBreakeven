@@ -2963,7 +2963,7 @@
     },
     "https://mybreakeven.com/blogs/average-cost-per-unit/|facebook": {
       "revision": "aab8510fb2cae2f1d0e245356960fe26d1e2d3f115264191db02cc18b74888ff",
-      "status": "attempting",
+      "status": "needs_review",
       "attemptedAt": "2026-12-05T07:54:45.802Z"
     }
   }
