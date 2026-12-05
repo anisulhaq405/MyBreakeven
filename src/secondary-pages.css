@@ -434,3 +434,25 @@
     font-size: 0.875rem;
   }
 }
+
+.worked-page-review {
+  box-sizing: border-box;
+  max-width: 52rem;
+  margin: 1.5rem auto;
+  padding: clamp(1rem, 3vw, 1.5rem);
+  border: 1px solid #dfe2ef;
+  border-radius: 12px;
+  background: #fff;
+  color: #172337;
+  overflow-wrap: anywhere;
+}
+.worked-page-review h2 {
+  margin-top: 0;
+}
+.worked-page-review ol,
+.worked-page-review ul {
+  padding-inline-start: 1.4rem;
+}
+.worked-page-review li + li {
+  margin-top: 0.5rem;
+}
