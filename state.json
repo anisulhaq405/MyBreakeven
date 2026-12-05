@@ -3250,6 +3250,11 @@
       "revision": "32720e39205716157f5346c3a687799d545ca572c35f2e94ebc70ad8b4fb68bd",
       "status": "needs_review",
       "attemptedAt": "2026-12-05T07:56:57.954Z"
+    },
+    "https://mybreakeven.com/blogs/customer-profitability-analysis/|facebook": {
+      "revision": "c866bc89578744887e7f3033061373146a8f8ca54f7b95c877e637a8e3179669",
+      "status": "attempting",
+      "attemptedAt": "2026-12-05T07:57:00.302Z"
     }
   }
 }
