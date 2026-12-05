@@ -3160,6 +3160,11 @@
       "revision": "a33d567fae26048037a731c7d17acd58d3ea62245eea103c4f706628cff24ac6",
       "status": "needs_review",
       "attemptedAt": "2026-12-05T07:56:16.661Z"
+    },
+    "https://mybreakeven.com/blogs/cost-control/|facebook": {
+      "revision": "df313298a89b137af197f749e2241251cddbe0ca0ee4a31177311f99a9c2e203",
+      "status": "attempting",
+      "attemptedAt": "2026-12-05T07:56:19.059Z"
     }
   }
 }
