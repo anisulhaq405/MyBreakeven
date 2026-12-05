@@ -3673,7 +3673,7 @@
     },
     "https://mybreakeven.com/blogs/startup-business-loans/|facebook": {
       "revision": "b8f16a99f8db90ed98e8e42115d93e1f85b368f1c728e71fac81be22adc83690",
-      "status": "attempting",
+      "status": "needs_review",
       "attemptedAt": "2026-12-05T08:00:14.874Z"
     }
   }
