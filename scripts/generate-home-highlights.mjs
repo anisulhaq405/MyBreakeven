@@ -19,7 +19,6 @@ import { calculatorDirectory } from '../src/calculatorDirectory.js';
 import { generateClusterLinkStyles } from './generate-cluster-link-styles.mjs';
 import { mkdir, readdir, unlink, writeFile } from "node:fs/promises";
 import { blogCollections, blogLibrarySummary, blogPosts } from "../src/content/blogs/index.js";
-import { cafePosts } from "../src/content/blogs/cafe.js";
 
 const latest = collection => [...collection].sort((a, b) => b.published.localeCompare(a.published))[0];
 await generateClusterLinkStyles();
@@ -43,37 +42,8 @@ const highlights = {
 await writeFile(new URL("../src/homeBlogData.js", import.meta.url),
   `// Generated from the blog registry before dev and build.\nexport const homeBlogData = ${JSON.stringify(highlights)};\n`);
 
-const groupFor = slug => {
-  if (slug === 'business-plan-for-business-loan') return 'businessPlanForLoan';
-  if (slug === 'market-analysis-example') return 'marketAnalysisExample';
-  if (slug === 'market-research-for-small-business') return 'marketResearchSmallBusiness';
-  if (slug === 'salon-booth-renter-break-even') return 'salonBoothRenter';
-  if(['warehouse-automation-roi','ebay-store-subscription-break-even','printify-etsy-profit-per-sale'].includes(slug))return 'sellerAndWarehouseGuides';
-  if(slug==='other-comprehensive-income')return 'pendingCloseOCI';
-  if(blogCollections.combinedDay3.some(post=>post.slug===slug))return 'combinedDay3';
-  if(blogCollections.combinedDay2.some(post=>post.slug===slug))return 'combinedDay2';
-  if(blogCollections.combinedDay1.some(post=>post.slug===slug))return 'combinedDay1';
-  if (blogCollections.twelveDayDay7.some(post=>post.slug===slug)) return 'twelveDayDay7';
-  if (blogCollections.twelveDayDay6.some(post=>post.slug===slug)) return 'twelveDayDay6';
-  if (blogCollections.twelveDayDay5.some(post=>post.slug===slug)) return 'twelveDayDay5';
-  if (blogCollections.twelveDayDay4.some(post=>post.slug===slug)) return 'twelveDayDay4';
-  if (blogCollections.twelveDayDay3.some(post=>post.slug===slug)) return 'twelveDayDay3';
-  if (blogCollections.twelveDayDay2.some(post=>post.slug===slug)) return 'twelveDayDay2';
-  if (blogCollections.twelveDayDay1.some(post=>post.slug===slug)) return 'twelveDayDay1';
-  if (blogCollections.foundation.some(post => post.slug === slug)) return "core";
-  if (blogCollections.pricing.some(post => post.slug === slug)) return "pricing";
-  if (blogCollections.startup.some(post => post.slug === slug)) {
-    return cafePosts.some(post => post.slug === slug) ? "cafe" : "startup";
-  }
-  for (const [key, name] of [["malaysiaReview", "malaysiaReview"], ["financeCompletion", "financeCompletion"], ["financeDay1", "financeDay1"], ["day5Cash", "day5Cash"], ["day4Draft", "day4Draft"], ["newPlanDay1", "newPlanDay1"], ["october21Draft", "october21Draft"], ["october20Draft", "october20Draft"], ["october19Keyword", "october19Keyword"], ["october18Restaurant", "october18Restaurant"], ["october13Finance", "october13Finance"], ["october09Detailing", "october09Detailing"], ["october09Landscaping", "october09Landscaping"], ["october09Cleaning", "october09Cleaning"], ["october07", "october07"], ["profitability", "profitability"], ["volume", "volume"], ["concepts", "concepts"], ["financialPlanning", "financeExpansion"], ["unitEconomics", "unitEconomics"], ["september28", "september28"], ["september29", "september29"], ["september30", "september30"], ["october01", "october01"], ["october02", "october02"], ["october03", "october03"], ["october04", "october04"], ["october05", "october05"], ["october06", "october06"], ["october06Supplement", "october06Supplement"]]) {
-    if (blogCollections[key].some(post => post.slug === slug)) return name;
-  }
-  throw new Error(`No content module for ${slug}`);
-};
-
 const listing = blogPosts.map(post => ({
-  ...Object.fromEntries(["slug", "title", "description", "opening", "tag", "tags", "image", "published", "modified", "seoTitle", "metaDescription"].map(key => [key, post[key]])),
-  group: groupFor(post.slug),
+  ...Object.fromEntries(["slug", "title", "description", "opening", "tag", "tags", "image", "published", "modified"].map(key => [key, post[key]])),
 }));
 await writeFile(new URL("../src/blogListingData.js", import.meta.url),
   `// Generated from the blog registry before dev and build.\nexport const blogListingData = ${JSON.stringify({posts:listing,modelCount:blogLibrarySummary.modelCount})};\n`);
