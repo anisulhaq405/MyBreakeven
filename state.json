@@ -3875,6 +3875,11 @@
       "revision": "4c69072b0101a0c1ad05cfdc4793c7e3f5e0f2404ea7d4912f46e19cd8d05062",
       "status": "needs_review",
       "attemptedAt": "2026-12-05T08:01:57.805Z"
+    },
+    "https://mybreakeven.com/resources/business-expense-tracker-template/|instagram": {
+      "revision": "4c69072b0101a0c1ad05cfdc4793c7e3f5e0f2404ea7d4912f46e19cd8d05062",
+      "status": "attempting",
+      "attemptedAt": "2026-12-05T08:02:00.052Z"
     }
   }
 }
