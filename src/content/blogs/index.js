@@ -302,7 +302,8 @@ import {sellerAndWarehouseGuides} from './sellerAndWarehouseGuides.js';
 import {salonBoothRenterGuide} from './salonBoothRenter.js';
 import {marketAnalysisExample} from './marketAnalysisExample.js';
 import {businessPlanForLoan} from './businessPlanForLoan.js';
-export const blogPosts = [businessPlanForLoan,marketAnalysisExample,salonBoothRenterGuide,...sellerAndWarehouseGuides,pendingOCIPost,...beforePendingBlogPosts.map(applyPendingClose)];
+import {marketResearchSmallBusiness} from './marketResearchSmallBusiness.js';
+export const blogPosts = [marketResearchSmallBusiness,businessPlanForLoan,marketAnalysisExample,salonBoothRenterGuide,...sellerAndWarehouseGuides,pendingOCIPost,...beforePendingBlogPosts.map(applyPendingClose)];
 
 export const blogModels = Object.freeze(
   [...new Set(blogPosts.map(post => post.tag).filter(tag => tag && tag !== "Break-Even Concepts"))],

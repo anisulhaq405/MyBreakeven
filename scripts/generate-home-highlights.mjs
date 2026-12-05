@@ -46,6 +46,7 @@ await writeFile(new URL("../src/homeBlogData.js", import.meta.url),
 const groupFor = slug => {
   if (slug === 'business-plan-for-business-loan') return 'businessPlanForLoan';
   if (slug === 'market-analysis-example') return 'marketAnalysisExample';
+  if (slug === 'market-research-for-small-business') return 'marketResearchSmallBusiness';
   if (slug === 'salon-booth-renter-break-even') return 'salonBoothRenter';
   if(['warehouse-automation-roi','ebay-store-subscription-break-even','printify-etsy-profit-per-sale'].includes(slug))return 'sellerAndWarehouseGuides';
   if(slug==='other-comprehensive-income')return 'pendingCloseOCI';

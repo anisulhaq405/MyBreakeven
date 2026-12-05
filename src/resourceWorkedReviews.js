@@ -19,7 +19,7 @@ export const resourceWorkedReviews = {
       'If each job needs three billable hours, the plan requires 60 delivery hours. At a capacity of 45 hours, only 15 jobs fit. Contribution then equals $2,700, exactly covering the same fixed costs.',
       'Use the linked formats below for a short internal plan or an industry-specific forecast. For an external funding plan, match the requested amount to dated uses and show when customers are expected to pay.',
     ],
-    links: [['Use the one-page business plan template','/resources/one-page-business-plan-template/'],['Model an agency retainer plan','/resources/agency-business-plan-template/'],['Model ecommerce order economics','/resources/ecommerce-business-plan-template/'],['Review traditional and lean formats with the SBA','https://www.sba.gov/business-guide/plan-your-business/write-your-business-plan']],
+    links: [['Use the one-page business plan template','/resources/one-page-business-plan-template/'],['Model an agency retainer plan','/resources/agency-business-plan-template/'],['Model ecommerce order economics','/resources/ecommerce-business-plan-template/'],['Build a retail store forecast','/resources/retail-business-plan-template/'],['Build a trucking cost and revenue plan','/resources/trucking-business-plan-template/'],['Review traditional and lean formats with the SBA','https://www.sba.gov/business-guide/plan-your-business/write-your-business-plan']],
   },
   'resources/ecommerce-business-plan-template': {
     heading: 'Reconcile order contribution and the next inventory payment',
