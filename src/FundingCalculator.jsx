@@ -72,7 +72,7 @@ export default function FundingCalculator({tool,slug}) {
         </tr>)}</tbody>
       </table></div>
     </details>}
-    <figure className="tool-feature"><img src={tool.image} {...responsiveFeatureProps(tool.image)} alt={tool.alt} width="1200" height="675" loading="lazy" decoding="async"/><figcaption>Illustrative business planning desk.</figcaption></figure>
+    <figure className="tool-feature"><img src={tool.image} {...responsiveFeatureProps(tool.image)} alt={tool.alt} width="1200" height="675" loading="lazy" decoding="async"/><figcaption>{tool.caption}</figcaption></figure>
     <FreeToolGuide tool={tool} slug={slug}/>
   </article>;
 }
