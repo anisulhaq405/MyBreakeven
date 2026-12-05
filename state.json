@@ -3900,6 +3900,11 @@
       "revision": "6c045b44f688ceacd9f49ce2e9f8094d39da0b5539d8784beb882413652cfc54",
       "status": "needs_review",
       "attemptedAt": "2026-12-05T08:02:08.809Z"
+    },
+    "https://mybreakeven.com/resources/income-statement-template/|facebook": {
+      "revision": "c0d40713aa1687c58fe853f38265a8e53c398ade699c978db6fc4dee9010c9dc",
+      "status": "attempting",
+      "attemptedAt": "2026-12-05T08:02:11.004Z"
     }
   }
 }
