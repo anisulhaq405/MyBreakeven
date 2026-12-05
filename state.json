@@ -3903,7 +3903,7 @@
     },
     "https://mybreakeven.com/resources/income-statement-template/|facebook": {
       "revision": "c0d40713aa1687c58fe853f38265a8e53c398ade699c978db6fc4dee9010c9dc",
-      "status": "attempting",
+      "status": "needs_review",
       "attemptedAt": "2026-12-05T08:02:11.004Z"
     }
   }
