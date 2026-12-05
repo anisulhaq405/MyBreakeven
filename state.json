@@ -3103,7 +3103,7 @@
     },
     "https://mybreakeven.com/blogs/capacity-planning/|facebook": {
       "revision": "2124c8f55e0f53512f46988d6509cc4168382a6a58ee9313c34387218376fb82",
-      "status": "attempting",
+      "status": "needs_review",
       "attemptedAt": "2026-12-05T07:55:51.691Z"
     }
   }
