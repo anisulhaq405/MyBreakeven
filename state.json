@@ -3640,6 +3640,11 @@
       "revision": "7a17cf52f408b1ceb5bdec65b2686aa891a760d59a14ee039ac585514f1cd95f",
       "status": "needs_review",
       "attemptedAt": "2026-12-05T07:59:57.986Z"
+    },
+    "https://mybreakeven.com/blogs/small-business-strategic-planning/|facebook": {
+      "revision": "4987c0e475fbed0735ad6b4347c9c312c0a2fe73d0e7035d664e52ca2e7cfaca",
+      "status": "attempting",
+      "attemptedAt": "2026-12-05T08:00:00.424Z"
     }
   }
 }
