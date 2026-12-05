@@ -3288,7 +3288,7 @@
     },
     "https://mybreakeven.com/blogs/ebay-store-subscription-break-even/|instagram": {
       "revision": "cb45e9c2aab50525e5e9725beffca062636988584e3c8817c92713695e4c899c",
-      "status": "attempting",
+      "status": "needs_review",
       "attemptedAt": "2026-12-05T07:57:16.666Z"
     }
   }
