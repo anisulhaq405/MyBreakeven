@@ -3193,7 +3193,7 @@
     },
     "https://mybreakeven.com/blogs/cost-performance-index/|facebook": {
       "revision": "1d48d297dc7cda5d2936d6b69fe0c5dd45051ea363ca0115584e2181fdda0fb1",
-      "status": "attempting",
+      "status": "needs_review",
       "attemptedAt": "2026-12-05T07:56:32.577Z"
     }
   }
