@@ -3420,6 +3420,11 @@
       "revision": "89a8f806758c29cea93f7384e2749399533e78bede9bd0efb585e4924d8ad03a",
       "status": "needs_review",
       "attemptedAt": "2026-12-05T07:58:16.143Z"
+    },
+    "https://mybreakeven.com/blogs/net-income/|facebook": {
+      "revision": "682172781cf7c0c4a6670da80ebc21acc67325d092d9b02a8e70000a932c48c6",
+      "status": "attempting",
+      "attemptedAt": "2026-12-05T07:58:18.471Z"
     }
   }
 }
