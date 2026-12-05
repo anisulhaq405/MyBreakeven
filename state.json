@@ -2920,6 +2920,11 @@
       "revision": "161706305302ed817392d9779c0102ea8cc3cbd45ee56cf33fc970705170e88d",
       "status": "needs_review",
       "attemptedAt": "2026-12-05T07:54:24.947Z"
+    },
+    "https://mybreakeven.com/blogs/accumulated-depreciation/|facebook": {
+      "revision": "d02c25757b70c8386937a0c79b0748b9530f31e50a020aa970be92403cc2f83d",
+      "status": "attempting",
+      "attemptedAt": "2026-12-05T07:54:27.279Z"
     }
   }
 }
