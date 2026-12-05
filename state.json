@@ -3530,6 +3530,11 @@
       "revision": "74c32ef6724e2049385b2757cfa39193804d1b6bbced910cb720b3ab29444647",
       "status": "needs_review",
       "attemptedAt": "2026-12-05T07:59:05.873Z"
+    },
+    "https://mybreakeven.com/blogs/profitability-index/|facebook": {
+      "revision": "f363305ce29bf98ad6d88736ee03e46f9da222b744abf6180bdd2defd80020fd",
+      "status": "attempting",
+      "attemptedAt": "2026-12-05T07:59:08.170Z"
     }
   }
 }
