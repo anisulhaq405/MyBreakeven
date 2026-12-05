@@ -3060,6 +3060,11 @@
       "revision": "56ed8e865e56c82c04f38533f901a7f52d7c10045278c71d7137aa4436d05b71",
       "status": "needs_review",
       "attemptedAt": "2026-12-05T07:55:30.383Z"
+    },
+    "https://mybreakeven.com/blogs/business-model-canvas/|facebook": {
+      "revision": "bc81de9d3063571b82d4d0cde0597f024f3a272206dab5861d9ba965cb039b80",
+      "status": "attempting",
+      "attemptedAt": "2026-12-05T07:55:32.775Z"
     }
   }
 }
