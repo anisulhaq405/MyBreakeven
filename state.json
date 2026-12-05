@@ -2953,7 +2953,7 @@
     },
     "https://mybreakeven.com/blogs/assets-liabilities-equity/|facebook": {
       "revision": "be9a20ef6827ee2417a75e016e9c36b0ee4099e4a4e5d221d053b7c90f2f444c",
-      "status": "attempting",
+      "status": "needs_review",
       "attemptedAt": "2026-12-05T07:54:41.227Z"
     }
   }
