@@ -3200,6 +3200,11 @@
       "revision": "1d48d297dc7cda5d2936d6b69fe0c5dd45051ea363ca0115584e2181fdda0fb1",
       "status": "needs_review",
       "attemptedAt": "2026-12-05T07:56:34.668Z"
+    },
+    "https://mybreakeven.com/blogs/cost-plus-pricing/|facebook": {
+      "revision": "e6b6181609d70ba661b5723dfe7f72f32a688b7ebf66fd20894b7d6284de99db",
+      "status": "attempting",
+      "attemptedAt": "2026-12-05T07:56:36.836Z"
     }
   }
 }
