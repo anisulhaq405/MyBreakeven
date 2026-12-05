@@ -3178,7 +3178,7 @@
     },
     "https://mybreakeven.com/blogs/cost-of-equity/|instagram": {
       "revision": "9d3d3afa066d0e2d70095c970808a55e1d611b5f3af9c3af4dcbda0dff7562db",
-      "status": "attempting",
+      "status": "needs_review",
       "attemptedAt": "2026-12-05T07:56:25.745Z"
     }
   }
