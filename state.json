@@ -3818,7 +3818,7 @@
     },
     "https://mybreakeven.com/calculators/ebay-fee-calculator/|instagram": {
       "revision": "7737be0ea123277efc20d03cb82706070cef8ed1a7d5fe7dc6c7484426b5e01a",
-      "status": "attempting",
+      "status": "needs_review",
       "attemptedAt": "2026-12-05T08:01:23.439Z"
     }
   }
