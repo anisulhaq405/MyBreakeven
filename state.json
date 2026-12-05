@@ -3340,6 +3340,11 @@
       "revision": "09160d5a26f54ed2434d669d9ef6951179606b497659c2bf38236404126534a0",
       "status": "needs_review",
       "attemptedAt": "2026-12-05T07:57:39.516Z"
+    },
+    "https://mybreakeven.com/blogs/how-to-start-online-business/|facebook": {
+      "revision": "cdd4f195e29522a0e966076265cf00983cf48c1b87eb7699629dd8db0e76dfb1",
+      "status": "attempting",
+      "attemptedAt": "2026-12-05T07:57:41.782Z"
     }
   }
 }
