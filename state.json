@@ -3653,7 +3653,7 @@
     },
     "https://mybreakeven.com/blogs/small-business-valuation/|facebook": {
       "revision": "2140b69652fd771cc0300f4af60aea8f3ed7854ba7763280b52f5d22d6be292b",
-      "status": "attempting",
+      "status": "needs_review",
       "attemptedAt": "2026-12-05T08:00:05.364Z"
     }
   }
