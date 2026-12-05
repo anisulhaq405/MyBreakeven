@@ -2863,7 +2863,7 @@
     },
     "https://mybreakeven.com/blogs/accounting-cycle/|facebook": {
       "revision": "94f31e6982865527843c1180ccd07eaaa10e0b69267a3d0cbf193e33d92327c6",
-      "status": "attempting",
+      "status": "needs_review",
       "attemptedAt": "2026-12-05T07:53:58.038Z"
     }
   }
