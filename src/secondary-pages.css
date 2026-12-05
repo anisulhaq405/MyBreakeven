@@ -402,3 +402,35 @@
     line-height: 1.45;
   }
 }
+
+.working-capital-layout .article-table-scroll table {
+  min-width: 0;
+  table-layout: fixed;
+}
+.working-capital-layout .article-table-scroll :is(th, td) {
+  text-align: left;
+  vertical-align: top;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.working-capital-layout .article-table-scroll thead th:first-child {
+  width: 27%;
+}
+.working-capital-layout .article-table-scroll[aria-label="Choose the working-capital calculation"] thead th:nth-child(2) {
+  width: 38%;
+}
+.working-capital-layout .article-table-scroll table:has(thead th:nth-child(5)) thead th {
+  width: 15%;
+}
+.working-capital-layout .article-table-scroll table:has(thead th:nth-child(5)) thead th:first-child {
+  width: 23%;
+}
+.working-capital-layout .article-table-scroll table:has(thead th:nth-child(5)) thead th:last-child {
+  width: auto;
+}
+@media (max-width: 600px) {
+  .working-capital-layout .article-table-scroll :is(th, td, caption) {
+    padding: 8px 6px;
+    font-size: 0.875rem;
+  }
+}
