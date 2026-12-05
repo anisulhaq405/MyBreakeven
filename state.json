@@ -3110,6 +3110,11 @@
       "revision": "2124c8f55e0f53512f46988d6509cc4168382a6a58ee9313c34387218376fb82",
       "status": "needs_review",
       "attemptedAt": "2026-12-05T07:55:53.995Z"
+    },
+    "https://mybreakeven.com/blogs/capital-budgeting/|facebook": {
+      "revision": "547c02cda929e4551259818a41acfc77d821c1a4c6e5b6abe2e2ddc865ce316f",
+      "status": "attempting",
+      "attemptedAt": "2026-12-05T07:55:56.301Z"
     }
   }
 }
