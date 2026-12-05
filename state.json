@@ -3733,7 +3733,7 @@
     },
     "https://mybreakeven.com/calculators/apy-calculator/|facebook": {
       "revision": "dbf5011e369f52f9b1f75564adc9c6e4a5929631c881aceac8e3a95f98a147a1",
-      "status": "attempting",
+      "status": "needs_review",
       "attemptedAt": "2026-12-05T08:00:42.928Z"
     }
   }
