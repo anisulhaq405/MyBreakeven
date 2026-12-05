@@ -2900,6 +2900,11 @@
       "revision": "8b3d809b4e0ae999ec9b204a348aebd6b6b5ab422f96cc60a1a2cdbbba804845",
       "status": "needs_review",
       "attemptedAt": "2026-12-05T07:54:15.114Z"
+    },
+    "https://mybreakeven.com/blogs/accrual-accounting/|facebook": {
+      "revision": "621d027ca15e7d2edc4bf7df64edd6a821e382f45592c0844bfacf993f4a7460",
+      "status": "attempting",
+      "attemptedAt": "2026-12-05T07:54:17.661Z"
     }
   }
 }
