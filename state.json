@@ -3518,7 +3518,7 @@
     },
     "https://mybreakeven.com/blogs/product-costs-vs-period-costs/|instagram": {
       "revision": "9b4a115ad57ceb26486dbbbbd86039dd572518ba53c05d31b75e42192cf74086",
-      "status": "attempting",
+      "status": "needs_review",
       "attemptedAt": "2026-12-05T07:59:01.214Z"
     }
   }
