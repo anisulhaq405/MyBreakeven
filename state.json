@@ -3590,6 +3590,11 @@
       "revision": "0c3454cdfc16da64777f64473d8643b15db755590e953ce6f20f91801cd807c8",
       "status": "needs_review",
       "attemptedAt": "2026-12-05T07:59:33.774Z"
+    },
+    "https://mybreakeven.com/blogs/salon-booth-renter-break-even/|facebook": {
+      "revision": "b438ac4c5bc1a5e1a07529d9bd23bae50b1f3665da4c6d2ca540db576eaa5a78",
+      "status": "attempting",
+      "attemptedAt": "2026-12-05T07:59:36.235Z"
     }
   }
 }
