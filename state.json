@@ -1677,10 +1677,9 @@
       "attemptedAt": "2026-12-05T08:01:53.377Z"
     },
     "https://mybreakeven.com/refund-policy/|instagram": {
-      "revision": "3d93cd2fbeeef0ba550a43a0938f247308a805c4d82870271b7335f5dd4bb093",
-      "status": "published",
-      "postId": "18102079439027729",
-      "publishedAt": "2026-10-06T18:46:41.106Z"
+      "revision": "b875cc5a5421f326170ee45cf926b4a10046902dad8885265bef936fd6565b59",
+      "status": "attempting",
+      "attemptedAt": "2026-12-05T08:01:55.650Z"
     },
     "https://mybreakeven.com/refund-policy/|pinterest": {
       "revision": "f734a9485477e4703d2c9b3fb82f9384a151b54dd5aca483b3de5420f8679e95",
