@@ -3260,6 +3260,11 @@
       "revision": "c866bc89578744887e7f3033061373146a8f8ca54f7b95c877e637a8e3179669",
       "status": "needs_review",
       "attemptedAt": "2026-12-05T07:57:02.564Z"
+    },
+    "https://mybreakeven.com/blogs/depreciation-methods/|facebook": {
+      "revision": "f4b295fe49dffffa57102a881e3fc1c3f063b02b08ba654727df92807338bf86",
+      "status": "attempting",
+      "attemptedAt": "2026-12-05T07:57:05.136Z"
     }
   }
 }
