@@ -43,7 +43,7 @@ export function presentStartupCostTool(tool) {
   title: 'Business Startup Cost Calculator & Funding Gap',
   description: 'Estimate startup costs, your lowest cash balance and how much more funding you need. Compare delayed receipts and download your budget as a CSV.',
   intro: 'Calculate how much cash you need to launch and cover early shortfalls. Enter unpaid startup bills, monthly collections and your cash floor, then subtract the cash you can use now.',
-  reviewed: '2026-12-04',
+  reviewed: '2026-12-05',
   sections: tool.sections.flatMap(section => section.id==='worked-examples' ? [section, delayedReceipt, timeline] : [section]),
  };
 }
