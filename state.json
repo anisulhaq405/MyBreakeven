@@ -3413,7 +3413,7 @@
     },
     "https://mybreakeven.com/blogs/market-analysis-example/|facebook": {
       "revision": "89a8f806758c29cea93f7384e2749399533e78bede9bd0efb585e4924d8ad03a",
-      "status": "attempting",
+      "status": "needs_review",
       "attemptedAt": "2026-12-05T07:58:14.005Z"
     }
   }
