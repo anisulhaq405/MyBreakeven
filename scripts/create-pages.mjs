@@ -1,7 +1,8 @@
+import {batchTwoRevisions} from "../src/batchTwoRevisions.js";
 import {batchTwoDate, batchTwoResources} from "../src/batchTwoResources.js";
 import {batchOneRevisions} from "../src/batchOneRevisions.js";
 import {batchOneDate,batchOneResources} from "../src/batchOneResources.js";
-import {growthUpdates, growthUpdateDate, expectedGrowthDate} from "../src/organicGrowthUpdates.js";
+import {growthUpdates, expectedGrowthDate} from "../src/organicGrowthUpdates.js";
 import {editorialTeamAuthor, latestBlogCredit} from "../src/editorialCredits.js";
 import {thaiCaseRoute,thaiCaseDate,thaiCaseUpdated,thaiCaseImage,thaiCaseAlt,thaiCaseFaq} from '../src/thaiCaseData.js';
 import{statementResource,statementFaq}from '../src/incomeStatementContent.js';
@@ -116,7 +117,7 @@ for (const [route, [title, description, heading, privatePage = false]] of Object
     const page = pageSchema["@graph"].find(entity => entity["@type"] === "WebPage");
     page.datePublished = batchTwoResources[route] ? batchTwoDate : batchOneResources[route] ? batchOneDate : route === "resources/budget-vs-actual-template" ? day1PlanningRelease.date : route === "resources/cleaning-business-budget-template" ? "2026-10-11" : "2026-10-10";
     page.dateModified = authorityReviewDates[route] || (route === "resources/cleaning-job-cost-worksheet" ? "2026-10-14" : ["resources", "resources/cleaning-business-budget-template"].includes(route) ? "2026-10-11" : "2026-10-10");
-    if(detailedPlanResources[route]) {const p=detailedPlanResources[route];page.datePublished=detailedPlanDate;page.dateModified=detailedPlanDate;page.primaryImageOfPage={"@type":"ImageObject",url:`https://mybreakeven.com/images/resources/${p.preview}`,width:850,height:1100};pageSchema["@graph"].push({"@type":"FAQPage",mainEntity:(p.kind==='fiveYear'?fiveYearPlanFaq:generalPlanFaq).map(([q,a])=>({"@type":"Question",name:q,acceptedAnswer:{"@type":"Answer",text:a}}))});}
+    if(detailedPlanResources[route]) {const p=detailedPlanResources[route];page.datePublished=detailedPlanDate;page.dateModified=p.kind==='fiveYear'?batchTwoDate:detailedPlanDate;page.primaryImageOfPage={"@type":"ImageObject",url:`https://mybreakeven.com/images/resources/${p.preview}`,width:850,height:1100};pageSchema["@graph"].push({"@type":"FAQPage",mainEntity:(p.kind==='fiveYear'?fiveYearPlanFaq:generalPlanFaq).map(([q,a])=>({"@type":"Question",name:q,acceptedAnswer:{"@type":"Answer",text:a}}))});}
     if(businessPlanKey(route)) {page.datePublished=businessPlanDate;page.dateModified=businessPlanDate;page.primaryImageOfPage={"@type":"ImageObject",url:`https://mybreakeven.com/images/resources/${businessPlanKey(route)}-business-plan-example.webp`,width:850,height:1100};}
     if(route==='resources/income-statement-template'){page.datePublished=statementResource.date;page.dateModified=statementResource.updated;page.primaryImageOfPage={'@type':'ImageObject',url:'https://mybreakeven.com'+statementResource.image,width:1200,height:675};pageSchema['@graph'].push({'@type':'FAQPage',mainEntity:statementFaq.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))});}
     page.publisher = { "@id": "https://mybreakeven.com/#organization" };
@@ -272,7 +273,8 @@ for (const [route, [title, description, heading, privatePage = false]] of Object
 }
 for (const originalArticle of allArticles) {
   const growth = growthUpdates[originalArticle.slug];
-  const article = growth ? {...originalArticle, seoTitle: growth.title || originalArticle.seoTitle, metaDescription: growth.description, modified: expectedGrowthDate(originalArticle.slug,originalArticle.modified)} : batchOneRevisions[originalArticle.slug] ? {...originalArticle,modified:batchOneDate} : originalArticle;
+  const currentArticle = growth ? {...originalArticle, seoTitle: growth.title || originalArticle.seoTitle, metaDescription: growth.description, modified: expectedGrowthDate(originalArticle.slug,originalArticle.modified)} : batchOneRevisions[originalArticle.slug] ? {...originalArticle,modified:batchOneDate} : originalArticle;
+  const article = batchTwoRevisions[currentArticle.slug] ? {...currentArticle,modified:batchTwoDate,batchTwoRevision:batchTwoRevisions[currentArticle.slug]} : currentArticle;
   const route = `blogs/${article.slug}`;
   const canonical = `https://mybreakeven.com/${route}/`;
   const title = `${article.seoTitle} | MyBreakeven`;
@@ -348,7 +350,7 @@ for (const [slug, [title, description]] of Object.entries(calculators)) {
   const pageImage = titledFeatureImage(slug,tool?.image || `/images/tools/${industryImageKeys[slug]}-break-even-feature-20261016.webp`,'calculator');
   const pageImageAlt = tool?.alt || `${title.replace(" | MyBreakeven", "")} planning model: direct costs, contribution, monthly target and capacity.`;
   const schema = { "@context": "https://schema.org", "@graph": [
-    { "@type": "WebPage", "@id": `${canonical}#webpage`, url: canonical, name: title, description, ...(tool ? {primaryImageOfPage: {"@type": "ImageObject", url: `https://mybreakeven.com${tool.image}`, width: 1200, height: 675}, dateModified: slug === "business-roi-calculator" ? growthUpdateDate : slug === "net-cash-flow-calculator" ? "2026-11-18" : tool.reviewed || "2026-10-06", publisher: {"@id": "https://mybreakeven.com/#organization"}} : {dateModified:slug === "agency-break-even-calculator" ? "2026-11-16" : ["ecommerce-break-even-calculator","cleaning-business-break-even-calculator","landscaping-break-even-calculator"].includes(slug) ? "2026-11-12" : slug === "landscaping-break-even-calculator" ? "2026-10-24" : "2026-10-13",publisher:{"@id":"https://mybreakeven.com/#organization"},primaryImageOfPage:{"@type":"ImageObject",url:`https://mybreakeven.com${pageImage}`,width:1200,height:675}}), inLanguage: "en-US", isPartOf: { "@id": "https://mybreakeven.com/#website" } },
+    { "@type": "WebPage", "@id": `${canonical}#webpage`, url: canonical, name: title, description, ...(tool ? {primaryImageOfPage: {"@type": "ImageObject", url: `https://mybreakeven.com${tool.image}`, width: 1200, height: 675}, dateModified: ["business-roi-calculator","business-startup-cost-calculator","financial-ratios-calculator"].includes(slug) ? batchTwoDate : slug === "net-cash-flow-calculator" ? "2026-11-18" : tool.reviewed || "2026-10-06", publisher: {"@id": "https://mybreakeven.com/#organization"}} : {dateModified:slug === "agency-break-even-calculator" ? "2026-11-16" : ["ecommerce-break-even-calculator","cleaning-business-break-even-calculator","landscaping-break-even-calculator"].includes(slug) ? "2026-11-12" : slug === "landscaping-break-even-calculator" ? "2026-10-24" : "2026-10-13",publisher:{"@id":"https://mybreakeven.com/#organization"},primaryImageOfPage:{"@type":"ImageObject",url:`https://mybreakeven.com${pageImage}`,width:1200,height:675}}), inLanguage: "en-US", isPartOf: { "@id": "https://mybreakeven.com/#website" } },
     { "@type": "WebApplication", "@id": `${canonical}#calculator`, name: title.replace(" | MyBreakeven", ""), url: canonical, applicationCategory: "BusinessApplication", operatingSystem: "Any web browser", isAccessibleForFree: true, description, ...(tool ? {image: `https://mybreakeven.com${tool.image}`, featureList: tool.features, mainEntityOfPage: {"@id": `${canonical}#webpage`}} : {}), offers: { "@type": "Offer", price: "0", priceCurrency: "USD" } },
     { "@type": "BreadcrumbList", itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: "https://mybreakeven.com/" },
@@ -407,8 +409,10 @@ articleModified.set('https://mybreakeven.com/guides/landscaping-business/','2026
 articleModified.set('https://mybreakeven.com/'+thaiCaseRoute+'/',thaiCaseUpdated);
 articleModified.set('https://mybreakeven.com/blogs/'+latestBlogCredit.slug+'/',latestBlogCredit.updated);
 for (const slug of Object.keys(growthUpdates)) articleModified.set(`https://mybreakeven.com/blogs/${slug}/`, expectedGrowthDate(slug));
+for(const slug of Object.keys(batchTwoRevisions)) articleModified.set(`https://mybreakeven.com/blogs/${slug}/`, batchTwoDate);
 for(const slug of Object.keys(batchOneRevisions)) articleModified.set(`https://mybreakeven.com/blogs/${slug}/`, batchOneDate);
-articleModified.set("https://mybreakeven.com/calculators/business-roi-calculator/", growthUpdateDate);
+for (const slug of ["business-roi-calculator","business-startup-cost-calculator","financial-ratios-calculator"]) articleModified.set(`https://mybreakeven.com/calculators/${slug}/`,batchTwoDate);
+articleModified.set("https://mybreakeven.com/resources/five-year-business-plan-template/", batchTwoDate);
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${publicUrls.map(url => `  <url><loc>${escapeHtml(url)}</loc>${articleModified.has(url) ? `<lastmod>${escapeHtml(articleModified.get(url))}</lastmod>` : ""}</url>`).join("\n")}\n</urlset>\n`;
 await writeFile(new URL("../dist/sitemap.xml", import.meta.url), sitemap);
 

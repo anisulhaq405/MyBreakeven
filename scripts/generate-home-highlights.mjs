@@ -1,3 +1,4 @@
+import {batchTwoRevisions} from "../src/batchTwoRevisions.js";
 import './build-pending-close-assets.mjs';
 import './build-combined-day3-assets.mjs';
 import './build-combined-day2-assets.mjs';
@@ -82,7 +83,7 @@ for (const name of await readdir(articleDirectory)) {
   if (name.endsWith(".json") && !articleFiles.has(name)) await unlink(new URL(name, articleDirectory));
 }
 await Promise.all(blogPosts.map(post => writeFile(
-  new URL(`${post.slug}.json`, articleDirectory), JSON.stringify(post),
+  new URL(`${post.slug}.json`, articleDirectory), JSON.stringify(batchTwoRevisions[post.slug] ? {...post, batchTwoRevision:batchTwoRevisions[post.slug]} : post),
 )));
 
 // Directory cards and pricing counts do not need every calculator's worked guide/defaults.

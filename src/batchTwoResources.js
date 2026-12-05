@@ -1,4 +1,4 @@
-export const batchTwoDate='2026-12-05';
+export {batchTwoDate} from './batchTwoDate.js';
 export const batchTwoResources={
   'resources/contractor-business-plan-template':{
     title:'Contractor Business Plan Template',

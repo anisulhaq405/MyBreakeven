@@ -141,7 +141,7 @@ make('G12','refinance-shorter-vs-longer-term','Refinance to a Shorter or Longer 
 ];
 
 export const financialRatiosHub={
- updated:'2026-11-29',
+ updated:'2026-12-05',
  title:'Financial Ratios: Formulas, Types and Examples',description:'Use a printable reference for 19 business financial measures. Understand periods, average balances, liquidity, profitability, leverage and returns with a reconciled example.',
  image:'/images/finance-guides/financial-ratios.svg',
  faq:[['What are financial ratios?','They relate financial-statement amounts to answer a defined liquidity, profitability, leverage or efficiency question. Their usefulness depends on matched periods, definitions and context.'],['What is a good current ratio?','There is no universal threshold that proves financial health. Review collection quality, inventory liquidity, payment dates, industry and financing terms.'],['Are liabilities and interest-bearing debt the same?','No. Total liabilities also include obligations such as trade payables. Label the numerator before comparing leverage.']],
