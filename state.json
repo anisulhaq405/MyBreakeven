@@ -3633,7 +3633,7 @@
     },
     "https://mybreakeven.com/blogs/small-business-inventory-management/|facebook": {
       "revision": "7a17cf52f408b1ceb5bdec65b2686aa891a760d59a14ee039ac585514f1cd95f",
-      "status": "attempting",
+      "status": "needs_review",
       "attemptedAt": "2026-12-05T07:59:55.655Z"
     }
   }
