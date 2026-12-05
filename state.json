@@ -3520,6 +3520,11 @@
       "revision": "9b4a115ad57ceb26486dbbbbd86039dd572518ba53c05d31b75e42192cf74086",
       "status": "needs_review",
       "attemptedAt": "2026-12-05T07:59:01.214Z"
+    },
+    "https://mybreakeven.com/blogs/product-lifecycle-management/|facebook": {
+      "revision": "74c32ef6724e2049385b2757cfa39193804d1b6bbced910cb720b3ab29444647",
+      "status": "attempting",
+      "attemptedAt": "2026-12-05T07:59:03.470Z"
     }
   }
 }
