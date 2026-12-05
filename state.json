@@ -3490,6 +3490,11 @@
       "revision": "e2702b28274900529a45a8e60ec0e28284c37e714a9af6386e5c49fe4b9cfb5c",
       "status": "needs_review",
       "attemptedAt": "2026-12-05T07:58:47.530Z"
+    },
+    "https://mybreakeven.com/blogs/pricing-strategies/|facebook": {
+      "revision": "abb0120019f053b7abc0249a2b0209ed0e454e8ca11bcc694b4734b858cb8705",
+      "status": "attempting",
+      "attemptedAt": "2026-12-05T07:58:49.974Z"
     }
   }
 }
