@@ -3120,6 +3120,11 @@
       "revision": "547c02cda929e4551259818a41acfc77d821c1a4c6e5b6abe2e2ddc865ce316f",
       "status": "needs_review",
       "attemptedAt": "2026-12-05T07:55:58.548Z"
+    },
+    "https://mybreakeven.com/blogs/capital-expenditure/|facebook": {
+      "revision": "63a121326004b9c8eb74cf136ed8aecaaec0a38c38176d81f41537e0f0bee5bd",
+      "status": "attempting",
+      "attemptedAt": "2026-12-05T07:56:00.823Z"
     }
   }
 }
