@@ -3600,6 +3600,11 @@
       "revision": "b438ac4c5bc1a5e1a07529d9bd23bae50b1f3665da4c6d2ca540db576eaa5a78",
       "status": "needs_review",
       "attemptedAt": "2026-12-05T07:59:38.937Z"
+    },
+    "https://mybreakeven.com/blogs/small-business-grants/|facebook": {
+      "revision": "18f892f68fbbe297b707fe43c863362023758ba825d772c07105608801412529",
+      "status": "attempting",
+      "attemptedAt": "2026-12-05T07:59:41.358Z"
     }
   }
 }
