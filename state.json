@@ -2893,7 +2893,7 @@
     },
     "https://mybreakeven.com/blogs/accounts-receivable-vs-accounts-payable/|facebook": {
       "revision": "8b3d809b4e0ae999ec9b204a348aebd6b6b5ab422f96cc60a1a2cdbbba804845",
-      "status": "attempting",
+      "status": "needs_review",
       "attemptedAt": "2026-12-05T07:54:12.754Z"
     }
   }
