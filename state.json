@@ -2980,6 +2980,11 @@
       "revision": "8a605ba2ed732441ba9f9e81dcd5ade3d2a36ffa48eddd6ccd3a181c2c87f1b4",
       "status": "needs_review",
       "attemptedAt": "2026-12-05T07:54:52.573Z"
+    },
+    "https://mybreakeven.com/blogs/bookkeeping-small-business/|facebook": {
+      "revision": "fc54f1017c7d94d2ecd07f97729e9d17daee1c76a30842ee150160a13ed6ce75",
+      "status": "attempting",
+      "attemptedAt": "2026-12-05T07:54:54.804Z"
     }
   }
 }
