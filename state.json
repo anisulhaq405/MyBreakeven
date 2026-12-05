@@ -3650,6 +3650,11 @@
       "revision": "4987c0e475fbed0735ad6b4347c9c312c0a2fe73d0e7035d664e52ca2e7cfaca",
       "status": "needs_review",
       "attemptedAt": "2026-12-05T08:00:02.950Z"
+    },
+    "https://mybreakeven.com/blogs/small-business-valuation/|facebook": {
+      "revision": "2140b69652fd771cc0300f4af60aea8f3ed7854ba7763280b52f5d22d6be292b",
+      "status": "attempting",
+      "attemptedAt": "2026-12-05T08:00:05.364Z"
     }
   }
 }
