@@ -3373,7 +3373,7 @@
     },
     "https://mybreakeven.com/blogs/invoice-financing-vs-factoring/|facebook": {
       "revision": "96546b970e857cf43cfef65e544b14e88900d0aec0c6720d110ed06bffd3efa6",
-      "status": "attempting",
+      "status": "needs_review",
       "attemptedAt": "2026-12-05T07:57:55.644Z"
     }
   }
