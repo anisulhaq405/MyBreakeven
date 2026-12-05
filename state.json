@@ -3840,6 +3840,11 @@
       "revision": "caf4fcddb09ba936fe63a0c710f087b801940afdcd945df1fe1670713c3e9817",
       "status": "needs_review",
       "attemptedAt": "2026-12-05T08:01:32.803Z"
+    },
+    "https://mybreakeven.com/calculators/mortgage-calculator/|facebook": {
+      "revision": "cdc4a36fae8213e2e62708b81bdc139652787b83dfe3c7db548e9faeaba33cd5",
+      "status": "attempting",
+      "attemptedAt": "2026-12-05T08:01:35.049Z"
     }
   }
 }
