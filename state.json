@@ -2993,7 +2993,7 @@
     },
     "https://mybreakeven.com/blogs/business-continuity-plan/|facebook": {
       "revision": "0bf0ceb772265b3ac5ba8de5454ea039e5937338800433a42be6b6b3bdbcdae7",
-      "status": "attempting",
+      "status": "needs_review",
       "attemptedAt": "2026-12-05T07:54:59.431Z"
     }
   }
