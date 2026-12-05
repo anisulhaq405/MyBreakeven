@@ -3353,7 +3353,7 @@
     },
     "https://mybreakeven.com/blogs/how-to-start-small-business/|facebook": {
       "revision": "a80da18151327d25c6f5ff86893b1a158d9de92720daf2f77361bfc3f6cbebd8",
-      "status": "attempting",
+      "status": "needs_review",
       "attemptedAt": "2026-12-05T07:57:46.477Z"
     }
   }
