@@ -1,3 +1,5 @@
+import {articleWorkedReviews} from '../src/articleWorkedReviews.js';
+import {batchThreeDate} from '../src/batchThreeDate.js';
 import {batchTwoRevisions} from "../src/batchTwoRevisions.js";
 import './build-pending-close-assets.mjs';
 import './build-combined-day3-assets.mjs';
@@ -82,9 +84,12 @@ const articleFiles = new Set(blogPosts.map(post => `${post.slug}.json`));
 for (const name of await readdir(articleDirectory)) {
   if (name.endsWith(".json") && !articleFiles.has(name)) await unlink(new URL(name, articleDirectory));
 }
-await Promise.all(blogPosts.map(post => writeFile(
-  new URL(`${post.slug}.json`, articleDirectory), JSON.stringify(batchTwoRevisions[post.slug] ? {...post, batchTwoRevision:batchTwoRevisions[post.slug]} : post),
-)));
+await Promise.all(blogPosts.map(post => {
+  const review = articleWorkedReviews[`blogs/${post.slug}`];
+  const article = review ? {...post, modified:batchThreeDate, workedReview:review}
+    : batchTwoRevisions[post.slug] ? {...post, batchTwoRevision:batchTwoRevisions[post.slug]} : post;
+  return writeFile(new URL(`${post.slug}.json`, articleDirectory), JSON.stringify(article));
+}));
 
 // Directory cards and pricing counts do not need every calculator's worked guide/defaults.
 const directoryCards = calculatorDirectory.map(([slug, page]) => [slug, Object.fromEntries(

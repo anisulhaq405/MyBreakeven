@@ -1,3 +1,4 @@
+import {batchThreeDate, batchThreeReviews} from '../src/batchThreeReviews.js';
 import {batchTwoRevisions} from "../src/batchTwoRevisions.js";
 import {batchTwoDate, batchTwoResources} from "../src/batchTwoResources.js";
 import {batchOneRevisions} from "../src/batchOneRevisions.js";
@@ -99,7 +100,8 @@ const renderPublicPage = (path, initialArticle) => {
 };
 base = base.replace(/<div id="root"[^>]*>[\s\S]*?<\/div>\s*<\/body>/, `<div id="root" data-prerendered="true">${renderToString(React.createElement(HomeContent))}</div></body>`);
 await writeFile(homeFile, base);
-for (const [route, [title, description, heading, privatePage = false]] of Object.entries(staticPages)) {
+for (const [route, [title, originalDescription, heading, privatePage = false]] of Object.entries(staticPages)) {
+  const description = batchThreeReviews[route]?.description || originalDescription;
   const canonical = `https://mybreakeven.com/${route}/`;
   const homeSchema = JSON.parse(base.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);
   const pageSchema = { "@context": "https://schema.org", "@graph": [
@@ -141,6 +143,7 @@ for (const [route, [title, description, heading, privatePage = false]] of Object
     page.primaryImageOfPage={'@type':'ImageObject',url:'https://mybreakeven.com/images/resources/one-page-plan-editorial-20261024.webp',width:1200,height:675};
     pageSchema['@graph'].push({'@type':'FAQPage',mainEntity:onePagePlanFaq.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))});
   }
+  if (batchThreeReviews[route]) pageSchema['@graph'].find(entity => entity['@type'] === 'WebPage').dateModified = batchThreeDate;
   if(route===thaiCaseRoute){const page=pageSchema['@graph'].find(e=>e['@type']==='WebPage');Object.assign(page,{datePublished:thaiCaseDate,dateModified:thaiCaseUpdated,primaryImageOfPage:{'@type':'ImageObject',url:'https://mybreakeven.com'+thaiCaseImage,width:1200,height:675},mainEntity:{'@id':canonical+'#article'}});pageSchema['@graph'].push({'@type':'Article','@id':canonical+'#article',headline:heading,description,datePublished:thaiCaseDate,dateModified:thaiCaseUpdated,image:'https://mybreakeven.com'+thaiCaseImage,author:editorialTeamAuthor,publisher:{'@id':'https://mybreakeven.com/#organization'},mainEntityOfPage:{'@id':canonical+'#webpage'},inLanguage:'en-US'},{'@type':'FAQPage',mainEntity:thaiCaseFaq.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))},{'@type':'BreadcrumbList',itemListElement:[{'@type':'ListItem',position:1,name:'Home',item:'https://mybreakeven.com/'},{'@type':'ListItem',position:2,name:'Resources',item:'https://mybreakeven.com/resources/'},{'@type':'ListItem',position:3,name:'Thai Foods case study',item:canonical}]});}
   if (route === founderCaseRoute) {
     const page=pageSchema['@graph'].find(entity=>entity['@type']==='WebPage');
@@ -274,7 +277,8 @@ for (const [route, [title, description, heading, privatePage = false]] of Object
 for (const originalArticle of allArticles) {
   const growth = growthUpdates[originalArticle.slug];
   const currentArticle = growth ? {...originalArticle, seoTitle: growth.title || originalArticle.seoTitle, metaDescription: growth.description, modified: expectedGrowthDate(originalArticle.slug,originalArticle.modified)} : batchOneRevisions[originalArticle.slug] ? {...originalArticle,modified:batchOneDate} : originalArticle;
-  const article = batchTwoRevisions[currentArticle.slug] ? {...currentArticle,modified:batchTwoDate,batchTwoRevision:batchTwoRevisions[currentArticle.slug]} : currentArticle;
+  const review = batchThreeReviews[`blogs/${currentArticle.slug}`];
+  const article = review ? {...currentArticle, modified:batchThreeDate, metaDescription:review.description, workedReview:review} : batchTwoRevisions[currentArticle.slug] ? {...currentArticle,modified:batchTwoDate,batchTwoRevision:batchTwoRevisions[currentArticle.slug]} : currentArticle;
   const route = `blogs/${article.slug}`;
   const canonical = `https://mybreakeven.com/${route}/`;
   const title = `${article.seoTitle} | MyBreakeven`;
@@ -342,8 +346,10 @@ for (const originalArticle of allArticles) {
   await writeFile(new URL(`../dist/${route}/index.html`, import.meta.url), html);
 }
 
-for (const [slug, [title, description]] of Object.entries(calculators)) {
+for (const [slug, [title, originalDescription]] of Object.entries(calculators)) {
   const route = `calculators/${slug}`;
+  const review = batchThreeReviews[route];
+  const description = review?.description || originalDescription;
   const canonical = `https://mybreakeven.com/${route}/`;
   const tool = freeTools[slug];
   const industryImageKeys = {"cleaning-business-break-even-calculator":"cleaning", "landscaping-break-even-calculator":"landscaping", "photography-business-break-even-calculator":"photography", "agency-break-even-calculator":"agency", "mobile-detailing-break-even-calculator":"detailing", "ecommerce-break-even-calculator":"ecommerce", "restaurant-break-even-calculator":"restaurant", "salon-break-even-calculator":"salon"};
@@ -358,6 +364,7 @@ for (const [slug, [title, description]] of Object.entries(calculators)) {
       { "@type": "ListItem", position: 3, name: title.replace(" | MyBreakeven", ""), item: canonical }
     ] }
   ] };
+  if (review) schema["@graph"][0].dateModified = batchThreeDate;
   if (tool) schema["@graph"].push({"@type": "FAQPage", mainEntity: tool.faq.map(([q,a]) => ({"@type": "Question", name:q, acceptedAnswer:{"@type":"Answer", text:a}}))});
   else schema["@graph"].push({"@type":"FAQPage",mainEntity:industryCalculatorFaq(calculatorIndustries[slug]).map(([q,a])=>({"@type":"Question",name:q,acceptedAnswer:{"@type":"Answer",text:a}}))});
   let html = base
@@ -413,6 +420,7 @@ for(const slug of Object.keys(batchTwoRevisions)) articleModified.set(`https://m
 for(const slug of Object.keys(batchOneRevisions)) articleModified.set(`https://mybreakeven.com/blogs/${slug}/`, batchOneDate);
 for (const slug of ["business-roi-calculator","business-startup-cost-calculator","financial-ratios-calculator"]) articleModified.set(`https://mybreakeven.com/calculators/${slug}/`,batchTwoDate);
 articleModified.set("https://mybreakeven.com/resources/five-year-business-plan-template/", batchTwoDate);
+for (const route of Object.keys(batchThreeReviews)) articleModified.set(`https://mybreakeven.com/${route}/`, batchThreeDate);
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${publicUrls.map(url => `  <url><loc>${escapeHtml(url)}</loc>${articleModified.has(url) ? `<lastmod>${escapeHtml(articleModified.get(url))}</lastmod>` : ""}</url>`).join("\n")}\n</urlset>\n`;
 await writeFile(new URL("../dist/sitemap.xml", import.meta.url), sitemap);
 

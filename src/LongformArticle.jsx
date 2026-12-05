@@ -1,3 +1,4 @@
+import WorkedPageReview from './WorkedPageReview.jsx';
 import {batchTwoDate} from "./batchTwoDate.js";
 import {batchOneRevisions} from "./batchOneRevisions.js";
 import BatchOneRevision from "./BatchOneRevision.jsx";
@@ -59,7 +60,7 @@ export default function LongformArticle({ article: a }) {
   useEffect(() => {
     if (!a) return;
     document.title = `${growthUpdate?.title || a.seoTitle} | MyBreakeven`;
-    document.querySelector('meta[name="description"]')?.setAttribute("content", growthUpdate?.description || a.metaDescription);
+    document.querySelector('meta[name="description"]')?.setAttribute("content", a.workedReview?.description || growthUpdate?.description || a.metaDescription);
     document.querySelector('link[rel="canonical"]')?.setAttribute("href", `https://mybreakeven.com/blogs/${slug}/`);
   }, [a, slug, growthUpdate]);
   if (!a) return <section className="page-hero"><h1>Guide not found</h1><a href="/blogs/">Return to blogs</a></section>;
@@ -69,7 +70,7 @@ export default function LongformArticle({ article: a }) {
     {a.tag === "Agency" && <AgencyClusterLink />}{a.tag === "E-commerce" && <EcommerceClusterLink />}{a.tag === "Photography" && <PhotographyClusterLink />}{a.tag === "Restaurant" && <RestaurantClusterLink />}{a.tag === "Salon" && <SalonClusterLink />}{a.tag === "Cleaning" && <CleaningClusterLink />}{a.tag === "Landscaping" && <LandscapingClusterLink />}{a.tag === "Mobile Detailing" && <MobileDetailingClusterLink />}
     {a.editorialStatus==='draft'&&<p className="article-note" role="status">Unpublished draft for review</p>}
     <span>{a.tag} {guideType}</span><h1>{a.title}</h1>
-    <div className="article-meta"><time dateTime={a.published}>{a.editorialStatus==='draft'?'Draft prepared':'Published'} {dateLabel(a.published)}</time>{a.batchTwoRevision ? <time dateTime={batchTwoDate}>Updated {dateLabel(batchTwoDate)}</time> : (growthUpdate || batchOneRevisions[slug]) ? <time dateTime={expectedGrowthDate(slug,a.modified)}>Updated {dateLabel(expectedGrowthDate(slug,a.modified))}</time> : editorialExample ? <time dateTime={latestBlogCredit.updated}>Updated {dateLabel(latestBlogCredit.updated)}</time> : <span>Updated {dateLabel(a.modified)}</span>}</div>
+    <div className="article-meta"><time dateTime={a.published}>{a.editorialStatus==='draft'?'Draft prepared':'Published'} {dateLabel(a.published)}</time>{a.workedReview ? <time dateTime={a.modified}>Updated {dateLabel(a.modified)}</time> : a.batchTwoRevision ? <time dateTime={batchTwoDate}>Updated {dateLabel(batchTwoDate)}</time> : (growthUpdate || batchOneRevisions[slug]) ? <time dateTime={expectedGrowthDate(slug,a.modified)}>Updated {dateLabel(expectedGrowthDate(slug,a.modified))}</time> : editorialExample ? <time dateTime={latestBlogCredit.updated}>Updated {dateLabel(latestBlogCredit.updated)}</time> : <span>Updated {dateLabel(a.modified)}</span>}</div>
     <p className="article-note">{editorialExample ? <>By <a href={editorialTeam.path} rel="author">{editorialTeam.name}</a>.</> : <>Published by <a href="/about-us/">MyBreakeven</a>.</>} <a href="/editorial-policy/">Editorial standards and corrections</a>. Report a calculation or content issue to <a href="mailto:mybreakeven1@gmail.com">mybreakeven1@gmail.com</a>.</p>
     <p className="article-lead">{a.description}</p>
     {growthUpdate?.heading && slug!=='calculate-contribution-margin' && slug!=='working-capital-loans' && <GrowthArticleUpdate slug={slug} update={growthUpdate}/>}
@@ -98,6 +99,7 @@ export default function LongformArticle({ article: a }) {
     {slug==='make-or-buy-decision'&&<MakeOrBuyWidget/>}
     {slug==='break-even-analysis-example'&&<BreakEvenChartWidget/>}
     <figure className="article-featured"><img src={a.image} {...responsiveFeatureProps(a.image)} alt={a.alt} width={blogImageDimensions[a.image]?.width || 1200} height={blogImageDimensions[a.image]?.height || 675} fetchPriority={hasIntroWidget?undefined:'high'} loading={hasIntroWidget?'lazy':undefined} decoding="async"/><figcaption>{a.imageCaption}</figcaption></figure>
+    <WorkedPageReview review={a.workedReview} showDate={false}/>
     <div className="day1-markdown" dangerouslySetInnerHTML={{ __html: bodyHtml.replaceAll('support@mybreakeven.com','mybreakeven1@gmail.com') }} />
     <BatchOneRevision slug={slug} addition={a.batchTwoRevision}/>
     <DiscoveryNextStep article={a}/>
