@@ -3620,6 +3620,11 @@
       "revision": "2f13c646789d317c71a7cc549c21e77c55b8097516f0a6ff27d94010a3b01d5c",
       "status": "needs_review",
       "attemptedAt": "2026-12-05T07:59:48.467Z"
+    },
+    "https://mybreakeven.com/blogs/small-business-ideas/|facebook": {
+      "revision": "d86b48626238151105979c576ca5d5094f54e6a0ea033db0c80d1aa353e643d3",
+      "status": "attempting",
+      "attemptedAt": "2026-12-05T07:59:50.900Z"
     }
   }
 }
