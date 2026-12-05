@@ -3220,6 +3220,11 @@
       "revision": "5382ab3660a0f80989859552962387ded05926602573b5758f6346052e6499ce",
       "status": "needs_review",
       "attemptedAt": "2026-12-05T07:56:44.111Z"
+    },
+    "https://mybreakeven.com/blogs/current-assets/|facebook": {
+      "revision": "389b65dcb989dd0d76a5405a98011af541bc1498effcdcc7fa343f2bb73c6786",
+      "status": "attempting",
+      "attemptedAt": "2026-12-05T07:56:46.245Z"
     }
   }
 }
