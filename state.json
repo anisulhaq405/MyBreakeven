@@ -3705,6 +3705,11 @@
       "revision": "9fb37ceaac70fe5c6483d7e027f55d42d7c15f59937660ff6d7d5e34cf02adfe",
       "status": "needs_review",
       "attemptedAt": "2026-12-05T08:00:29.122Z"
+    },
+    "https://mybreakeven.com/blogs/wacc/|instagram": {
+      "revision": "9fb37ceaac70fe5c6483d7e027f55d42d7c15f59937660ff6d7d5e34cf02adfe",
+      "status": "attempting",
+      "attemptedAt": "2026-12-05T08:00:31.376Z"
     }
   }
 }
