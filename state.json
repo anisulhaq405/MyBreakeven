@@ -3168,7 +3168,7 @@
     },
     "https://mybreakeven.com/blogs/cost-control/|instagram": {
       "revision": "df313298a89b137af197f749e2241251cddbe0ca0ee4a31177311f99a9c2e203",
-      "status": "attempting",
+      "status": "needs_review",
       "attemptedAt": "2026-12-05T07:56:21.206Z"
     }
   }
