@@ -3495,6 +3495,11 @@
       "revision": "abb0120019f053b7abc0249a2b0209ed0e454e8ca11bcc694b4734b858cb8705",
       "status": "needs_review",
       "attemptedAt": "2026-12-05T07:58:49.974Z"
+    },
+    "https://mybreakeven.com/blogs/pricing-strategies/|instagram": {
+      "revision": "abb0120019f053b7abc0249a2b0209ed0e454e8ca11bcc694b4734b858cb8705",
+      "status": "attempting",
+      "attemptedAt": "2026-12-05T07:58:52.196Z"
     }
   }
 }
