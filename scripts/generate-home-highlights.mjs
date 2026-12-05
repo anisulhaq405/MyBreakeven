@@ -41,6 +41,7 @@ await writeFile(new URL("../src/homeBlogData.js", import.meta.url),
   `// Generated from the blog registry before dev and build.\nexport const homeBlogData = ${JSON.stringify(highlights)};\n`);
 
 const groupFor = slug => {
+  if (slug === 'business-plan-for-business-loan') return 'businessPlanForLoan';
   if (slug === 'market-analysis-example') return 'marketAnalysisExample';
   if (slug === 'salon-booth-renter-break-even') return 'salonBoothRenter';
   if(['warehouse-automation-roi','ebay-store-subscription-break-even','printify-etsy-profit-per-sale'].includes(slug))return 'sellerAndWarehouseGuides';

@@ -1,3 +1,4 @@
+import {batchTwoResources} from "./batchTwoResources.js";
 import {batchOneResources} from "./batchOneResources.js";
 // Route entry points shared by browser loading and build-time asset preloading.
 const clusters = {
@@ -47,6 +48,9 @@ const tools = {
   "/calculators/mobile-detailing-travel-profit-calculator": "src/routes/BusinessToolRoute.jsx",
   "/calculators/food-truck-break-even-calculator": "src/routes/FoodTruckRoute.jsx",
   "/calculators/business-expense-calculator": "src/routes/BusinessExpenseRoute.jsx",
+  "/calculators/business-loan-calculator": "src/routes/FundingRoute.jsx",
+  "/calculators/business-line-of-credit-calculator": "src/routes/FundingRoute.jsx",
+  "/calculators/commercial-real-estate-loan-calculator": "src/routes/FundingRoute.jsx",
   "/calculators/recipe-cost-calculator": "src/routes/FoodToolRoute.jsx",
   "/calculators/food-cost-calculator": "src/routes/FoodToolRoute.jsx",
   "/calculators/menu-pricing-calculator": "src/routes/FoodToolRoute.jsx",
@@ -54,7 +58,7 @@ const tools = {
   "/calculators/cash-flow-forecast-template": "src/routes/PlanningToolRoute.jsx"
 };
 const industries = new Set(["/calculators/cleaning-business-break-even-calculator","/calculators/landscaping-break-even-calculator","/calculators/photography-business-break-even-calculator","/calculators/agency-break-even-calculator","/calculators/mobile-detailing-break-even-calculator","/calculators/ecommerce-break-even-calculator","/calculators/restaurant-break-even-calculator","/calculators/salon-break-even-calculator"]);
-const authority = new Set([...Object.keys(batchOneResources).map(route=>"/"+route),"/resources/income-statement-template","/resources/business-plan-template","/resources/five-year-business-plan-template","/resources/landscaping-business-plan-template","/resources/agency-business-plan-template","/resources/ecommerce-business-plan-template","/resources/one-page-business-plan-template","/resources/budget-vs-actual-template","/calculation-methodology","/editorial-policy","/founder","/resources","/resources/cleaning-business-budget-template","/resources/cleaning-job-cost-worksheet","/calculator-walkthroughs"]);
+const authority = new Set([...Object.keys({...batchOneResources,...batchTwoResources}).map(route=>"/"+route),"/resources/income-statement-template","/resources/business-plan-template","/resources/five-year-business-plan-template","/resources/landscaping-business-plan-template","/resources/agency-business-plan-template","/resources/ecommerce-business-plan-template","/resources/one-page-business-plan-template","/resources/budget-vs-actual-template","/calculation-methodology","/editorial-policy","/founder","/resources","/resources/cleaning-business-budget-template","/resources/cleaning-job-cost-worksheet","/calculator-walkthroughs"]);
 export function routeEntryForPath(path) {
   path = path.replace(/\/$/, '') || '/';
   if (path === '/resources/thai-foods-restaurant-break-even-case-study') return 'src/routes/ThaiCaseRoute.jsx';
