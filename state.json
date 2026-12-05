@@ -3523,7 +3523,7 @@
     },
     "https://mybreakeven.com/blogs/product-lifecycle-management/|facebook": {
       "revision": "74c32ef6724e2049385b2757cfa39193804d1b6bbced910cb720b3ab29444647",
-      "status": "attempting",
+      "status": "needs_review",
       "attemptedAt": "2026-12-05T07:59:03.470Z"
     }
   }
