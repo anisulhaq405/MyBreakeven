@@ -1,3 +1,4 @@
+import {batchTwoDate, batchTwoResources} from "../src/batchTwoResources.js";
 import {batchOneRevisions} from "../src/batchOneRevisions.js";
 import {batchOneDate,batchOneResources} from "../src/batchOneResources.js";
 import {growthUpdates, growthUpdateDate, expectedGrowthDate} from "../src/organicGrowthUpdates.js";
@@ -113,7 +114,7 @@ for (const [route, [title, description, heading, privatePage = false]] of Object
   }
   if (authorityPages[route]) {
     const page = pageSchema["@graph"].find(entity => entity["@type"] === "WebPage");
-    page.datePublished = batchOneResources[route] ? batchOneDate : route === "resources/budget-vs-actual-template" ? day1PlanningRelease.date : route === "resources/cleaning-business-budget-template" ? "2026-10-11" : "2026-10-10";
+    page.datePublished = batchTwoResources[route] ? batchTwoDate : batchOneResources[route] ? batchOneDate : route === "resources/budget-vs-actual-template" ? day1PlanningRelease.date : route === "resources/cleaning-business-budget-template" ? "2026-10-11" : "2026-10-10";
     page.dateModified = authorityReviewDates[route] || (route === "resources/cleaning-job-cost-worksheet" ? "2026-10-14" : ["resources", "resources/cleaning-business-budget-template"].includes(route) ? "2026-10-11" : "2026-10-10");
     if(detailedPlanResources[route]) {const p=detailedPlanResources[route];page.datePublished=detailedPlanDate;page.dateModified=detailedPlanDate;page.primaryImageOfPage={"@type":"ImageObject",url:`https://mybreakeven.com/images/resources/${p.preview}`,width:850,height:1100};pageSchema["@graph"].push({"@type":"FAQPage",mainEntity:(p.kind==='fiveYear'?fiveYearPlanFaq:generalPlanFaq).map(([q,a])=>({"@type":"Question",name:q,acceptedAnswer:{"@type":"Answer",text:a}}))});}
     if(businessPlanKey(route)) {page.datePublished=businessPlanDate;page.dateModified=businessPlanDate;page.primaryImageOfPage={"@type":"ImageObject",url:`https://mybreakeven.com/images/resources/${businessPlanKey(route)}-business-plan-example.webp`,width:850,height:1100};}
@@ -390,7 +391,7 @@ const publicUrls = ["https://mybreakeven.com/",
 const articleModified = new Map(allArticles.map(article => [`https://mybreakeven.com/blogs/${article.slug}/`, article.modified]));
 articleModified.set("https://mybreakeven.com/", batchOneDate);
 for (const slug of Object.keys(calculators)) articleModified.set(`https://mybreakeven.com/calculators/${slug}/`, (slug === "net-cash-flow-calculator" ? "2026-11-18" : freeTools[slug]?.reviewed) || (slug === "landscaping-break-even-calculator" ? "2026-10-24" : "2026-10-13"));
-for (const route of Object.keys(authorityPages)) articleModified.set(`https://mybreakeven.com/${route}/`, batchOneResources[route] ? batchOneDate : route === "resources/budget-vs-actual-template" ? day1PlanningRelease.date : route === "resources/cleaning-job-cost-worksheet" ? "2026-10-14" : ["founder", "resources", "resources/cleaning-business-budget-template"].includes(route) ? "2026-10-11" : "2026-10-10");
+for (const route of Object.keys(authorityPages)) articleModified.set(`https://mybreakeven.com/${route}/`, batchTwoResources[route] ? batchTwoDate : batchOneResources[route] ? batchOneDate : route === "resources/budget-vs-actual-template" ? day1PlanningRelease.date : route === "resources/cleaning-job-cost-worksheet" ? "2026-10-14" : ["founder", "resources", "resources/cleaning-business-budget-template"].includes(route) ? "2026-10-11" : "2026-10-10");
 for (const industry of ["restaurant", "cleaning", "ecommerce", "agency", "salon", "photography", "mobile-detailing", "landscaping"]) articleModified.set(`https://mybreakeven.com/guides/${industry}-business/`, "2026-10-14");
 articleModified.set(`https://mybreakeven.com/${founderCaseRoute}/`,founderCaseDate);
 for(const [route,date] of Object.entries(authorityReviewDates))articleModified.set(`https://mybreakeven.com/${route}/`,date);

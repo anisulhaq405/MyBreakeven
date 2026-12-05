@@ -1,11 +1,10 @@
 import React from 'react';
 import {batchOneDate, batchOneResources} from './batchOneResources.js';
 
-export default function BatchOneResource({route}) {
-  const resource = batchOneResources[route];
+export default function BatchOneResource({route, resource = batchOneResources[route], published = batchOneDate}) {
   return <article className="authority-page">
     <nav aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/resources/">Resources</a> / {resource.title}</nav>
-    <header><h1>{resource.title}</h1><p>{resource.description}</p><p>Published <time dateTime={batchOneDate}>December 4, 2026</time></p></header>
+    <header><h1>{resource.title}</h1><p>{resource.description}</p><p>Published <time dateTime={published}>{new Date(published+'T12:00:00Z').toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'})}</time></p></header>
     <p><strong>{resource.answer}</strong></p>
     <p><a className="page-button" href={'/downloads/'+resource.file+'.xlsx'} download>Download the free Excel template</a></p>
     <section><h2>Worked example</h2><p>{resource.example}</p><p>The download contains a filled example and a separate blank version.</p></section>
