@@ -3800,6 +3800,11 @@
       "revision": "07b92cf375d9df5295e73c200543fc2569cf3f474ef3de25d967370421ca68fc",
       "status": "needs_review",
       "attemptedAt": "2026-12-05T08:01:13.835Z"
+    },
+    "https://mybreakeven.com/calculators/debt-to-income-calculator/|facebook": {
+      "revision": "49643a7260f424ff627229ec77bddb3830380d39c709bf970b76691d42575ffb",
+      "status": "attempting",
+      "attemptedAt": "2026-12-05T08:01:16.373Z"
     }
   }
 }
