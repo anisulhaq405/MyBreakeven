@@ -3433,7 +3433,7 @@
     },
     "https://mybreakeven.com/blogs/net-revenue/|facebook": {
       "revision": "a0414d3180e02d40bdf13a9633eea8a178a41f6029aee1d977dcac9e6c015d96",
-      "status": "attempting",
+      "status": "needs_review",
       "attemptedAt": "2026-12-05T07:58:22.913Z"
     }
   }
