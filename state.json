@@ -3580,6 +3580,11 @@
       "revision": "380c4eed6c070555e1dc798e56cce8fa141ef8a9fbe292f6f1311a675f008d89",
       "status": "needs_review",
       "attemptedAt": "2026-12-05T07:59:28.901Z"
+    },
+    "https://mybreakeven.com/blogs/sales-forecast-small-business/|facebook": {
+      "revision": "0c3454cdfc16da64777f64473d8643b15db755590e953ce6f20f91801cd807c8",
+      "status": "attempting",
+      "attemptedAt": "2026-12-05T07:59:31.334Z"
     }
   }
 }
