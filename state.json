@@ -3098,7 +3098,7 @@
     },
     "https://mybreakeven.com/blogs/business-risk-assessment/|instagram": {
       "revision": "5ee0deaff98d7041c00a3528f108776d3a95cbc30cdf5bacb212f0a086491c93",
-      "status": "attempting",
+      "status": "needs_review",
       "attemptedAt": "2026-12-05T07:55:49.389Z"
     }
   }
