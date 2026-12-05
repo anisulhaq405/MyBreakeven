@@ -1602,8 +1602,9 @@
       "status": "baseline"
     },
     "https://mybreakeven.com/contact-us/|facebook": {
-      "revision": "605a8a56a0173aff6565e4e04610b52b9ab5eb5429debc98ee60301d63f6165a",
-      "status": "baseline"
+      "revision": "863f9d878b5a5c23dd0320d15d6138ca5d513b2bb355a283fabe2597ac105046",
+      "status": "attempting",
+      "attemptedAt": "2026-12-05T08:01:48.997Z"
     },
     "https://mybreakeven.com/contact-us/|instagram": {
       "revision": "605a8a56a0173aff6565e4e04610b52b9ab5eb5429debc98ee60301d63f6165a",
