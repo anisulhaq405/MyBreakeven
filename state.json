@@ -3000,6 +3000,11 @@
       "revision": "0bf0ceb772265b3ac5ba8de5454ea039e5937338800433a42be6b6b3bdbcdae7",
       "status": "needs_review",
       "attemptedAt": "2026-12-05T07:55:01.758Z"
+    },
+    "https://mybreakeven.com/blogs/business-expansion/|facebook": {
+      "revision": "96c1b4a4b9b13b490df50d8a75a4ada137dd4d6e4dc0ba19f5c66cc227b39e14",
+      "status": "attempting",
+      "attemptedAt": "2026-12-05T07:55:04.051Z"
     }
   }
 }
