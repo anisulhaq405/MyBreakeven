@@ -3853,7 +3853,7 @@
     },
     "https://mybreakeven.com/calculators/paypal-fee-calculator/|facebook": {
       "revision": "7e7b4af373a742409d6728e80f4b64d38056cd94c8dcc560f67b597d75cf5ffd",
-      "status": "attempting",
+      "status": "needs_review",
       "attemptedAt": "2026-12-05T08:01:39.695Z"
     }
   }
