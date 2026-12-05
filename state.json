@@ -3180,6 +3180,11 @@
       "revision": "9d3d3afa066d0e2d70095c970808a55e1d611b5f3af9c3af4dcbda0dff7562db",
       "status": "needs_review",
       "attemptedAt": "2026-12-05T07:56:25.745Z"
+    },
+    "https://mybreakeven.com/blogs/cost-per-hire-vs-employee-cost/|facebook": {
+      "revision": "11611536faecf13e1db4f9b7a487471d257b2d770b99b6a8c803d177192b2c5f",
+      "status": "attempting",
+      "attemptedAt": "2026-12-05T07:56:28.017Z"
     }
   }
 }
