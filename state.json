@@ -3100,6 +3100,11 @@
       "revision": "5ee0deaff98d7041c00a3528f108776d3a95cbc30cdf5bacb212f0a086491c93",
       "status": "needs_review",
       "attemptedAt": "2026-12-05T07:55:49.389Z"
+    },
+    "https://mybreakeven.com/blogs/capacity-planning/|facebook": {
+      "revision": "2124c8f55e0f53512f46988d6509cc4168382a6a58ee9313c34387218376fb82",
+      "status": "attempting",
+      "attemptedAt": "2026-12-05T07:55:51.691Z"
     }
   }
 }
