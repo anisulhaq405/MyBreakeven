@@ -3718,7 +3718,7 @@
     },
     "https://mybreakeven.com/blogs/warehouse-automation-roi/|instagram": {
       "revision": "1c4c73fe2d6294bff7a03ae82f7c93353026def5bc7f8be3fba51374095a1f67",
-      "status": "attempting",
+      "status": "needs_review",
       "attemptedAt": "2026-12-05T08:00:36.004Z"
     }
   }
