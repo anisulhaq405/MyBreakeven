@@ -2,12 +2,12 @@ export const batchTwoRevisions = {
   'capital-budgeting': {
     heading:'Accounting rate of return: check the investment denominator',
     copy:'A $12,000 machine has a three-year life and no residual value. Assume straight-line depreciation of $4,000 per year and a $6,000 annual operating benefit before depreciation and tax. Average annual pre-tax accounting profit is $2,000. Average book investment is ($12,000 + $0) ÷ 2 = $6,000, so ARR is 33.33%. An initial-investment convention gives 16.67%. State the denominator before comparing projects. For dated cash flows, also check NPV or payback.',
-    links:[['Calculate cash recovery separately','/blogs/payback-period/'],['Model the investment and its running costs','/calculators/business-roi-calculator/']],
+    links:[['Calculate cash recovery separately','/blogs/payback-period/'],['Model the investment and its running costs','/calculators/business-roi-calculator/'],['Review ARR conventions in the ACCA technical article','https://www.accaglobal.com/sg/en/student/exam-support-resources/foundation-level-study-resources/ffm/ffm-technical-articles/rate-return.html']],
   },
   'how-to-analyze-financial-statements': {
     heading:'Explain why positive net income can come with negative operating cash',
     copy:'A company reports $20,000 net income. Depreciation adds back $5,000 in an indirect cash reconciliation. Trade receivables rise by $18,000 and inventory by $12,000, while trade payables rise by $3,000. With no other adjustments, operating cash flow is $20,000 + $5,000 − $18,000 − $12,000 + $3,000 = negative $2,000. Compare matching opening and closing balances and verify that the working-capital movements are operating in nature.',
-    links:[['Interpret ratios from the same statements','/guides/financial-ratios/'],['Identify operating working-capital pressure','/blogs/how-to-calculate-working-capital/']],
+    links:[['Interpret ratios from the same statements','/guides/financial-ratios/'],['Identify operating working-capital pressure','/blogs/how-to-calculate-working-capital/'],['Review the SEC financial-statement guide','https://www.sec.gov/about/reports-publications/beginners-guide-financial-statements']],
   },
   'how-to-calculate-working-capital': {
     heading:'Compare working capital with revenue, then check cash timing',
