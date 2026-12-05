@@ -3270,6 +3270,11 @@
       "revision": "f4b295fe49dffffa57102a881e3fc1c3f063b02b08ba654727df92807338bf86",
       "status": "needs_review",
       "attemptedAt": "2026-12-05T07:57:07.529Z"
+    },
+    "https://mybreakeven.com/blogs/differential-cost/|facebook": {
+      "revision": "f5bd59147443c7e703e0da526dcc26114ce57baa2b7a5ff7d852b56a8f535e3b",
+      "status": "attempting",
+      "attemptedAt": "2026-12-05T07:57:09.835Z"
     }
   }
 }
