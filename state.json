@@ -3310,6 +3310,11 @@
       "revision": "62a3cee29e0d6c554ff67c6af5ca6f3a0b3cc8fe5f7a5baab78be1ccfb830eb3",
       "status": "needs_review",
       "attemptedAt": "2026-12-05T07:57:25.932Z"
+    },
+    "https://mybreakeven.com/blogs/general-ledger-template/|facebook": {
+      "revision": "0b3e55c8597ce77afec7e61be6d4d6509894b11cc941bde3cc3f1b5a7b7ee8ad",
+      "status": "attempting",
+      "attemptedAt": "2026-12-05T07:57:28.145Z"
     }
   }
 }
