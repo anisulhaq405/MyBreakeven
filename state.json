@@ -3090,6 +3090,11 @@
       "revision": "aa4a48a22586a920f71a2d3e0b6aa9233b5a43d65e5c2b03f0454a239d677e73",
       "status": "needs_review",
       "attemptedAt": "2026-12-05T07:55:44.801Z"
+    },
+    "https://mybreakeven.com/blogs/business-risk-assessment/|facebook": {
+      "revision": "5ee0deaff98d7041c00a3528f108776d3a95cbc30cdf5bacb212f0a086491c93",
+      "status": "attempting",
+      "attemptedAt": "2026-12-05T07:55:47.072Z"
     }
   }
 }
