@@ -1,11 +1,14 @@
+import {calculatorFeatureCovers} from './calculatorFeatureCovers.js';
 import React, {useState} from 'react';
 import {calculateYoy, yoySlug, yoyTools} from './yoyTool.js';
+import {responsiveFeatureProps} from './responsiveFeatureImages.js';
 import './free-tools.css';
 import './routes/yoy.css';
 
 const number = new Intl.NumberFormat('en-US',{maximumFractionDigits:6});
 const percent = new Intl.NumberFormat('en-US',{maximumFractionDigits:2});
 const tool = yoyTools[yoySlug];
+const cover = calculatorFeatureCovers[yoySlug];
 
 export default function YoyCalculator() {
   const [previous, setPrevious] = useState('80000');
@@ -26,6 +29,7 @@ export default function YoyCalculator() {
         {result?.base < 0 && <p>The negative baseline reverses the sign of a standard growth rate. Use absolute change to describe the movement.</p>}
       </div>
     </section>
+    <figure className="tool-feature"><img src={cover.image} {...responsiveFeatureProps(cover.image)} alt={cover.alt} width="1200" height="675" loading="lazy" decoding="async"/></figure>
     <article className="tool-method">
       <section><h2>Year-over-year growth formula</h2><p><strong>YoY growth (%) = (current-period value − prior-year period value) ÷ prior-year period value × 100.</strong> Use a positive prior-year value for the standard interpretation. Absolute change is current minus prior in the original units.</p></section>
       <section><h2>Worked example</h2><p>Revenue in Q2 rose from $80,000 to $92,000. The change is $12,000, and $12,000 ÷ $80,000 × 100 = 15%. A drop from $80,000 to $72,000 is −$8,000, or −10%. A loss narrowing from −$20,000 to −$5,000 is a $15,000 improvement.</p></section>

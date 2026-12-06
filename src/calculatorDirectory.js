@@ -1,3 +1,4 @@
+import {calculatorFeatureCovers} from './calculatorFeatureCovers.js';
 import {titledFeatureImage} from './featureTitleCovers.js';
 import { freeTools } from './freeTools.js';
 import { industryPages } from './industryCalculatorContent.js';
@@ -12,7 +13,7 @@ export const calculatorDirectory = [
     mode: 'industry', image: titledFeatureImage(slug,`/images/tools/${page.key}-break-even-feature-20261016.webp`,'calculator'),
     alt: `${industries[page.key].short} break-even planning`, theme: toolThemes[page.key],
   }]),
-  ...Object.entries(freeTools),
+  ...Object.entries(freeTools).map(([slug, tool]) => [slug, {...tool, ...calculatorFeatureCovers[slug]}]),
 ].reverse();
 
 export { matchesCalculatorSearch } from './calculatorSearch.js';
