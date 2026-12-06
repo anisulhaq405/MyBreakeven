@@ -50,6 +50,8 @@ describe('Complete existing calculator directory', () => {
     const restaurant = calculatorDirectory.find(([slug]) => slug === 'restaurant-break-even-calculator')[1];
     for (const query of ['break even', 'break-even', 'breakeven', 'Restaurant']) expect(matchesCalculatorSearch(restaurant, query)).toBe(true);
     expect(matchesCalculatorSearch(restaurant, 'unknown product')).toBe(false);
+    const yoy = calculatorDirectory.find(([slug])=>slug==='year-over-year-growth-calculator')[1];
+    for (const query of ['YoY', 'YoY calculator', 'year over year growth']) expect(matchesCalculatorSearch(yoy, query)).toBe(true);
   });
 });
 

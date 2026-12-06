@@ -19,6 +19,7 @@ optimized.add('flexible-budget-variance-analysis-editorial-20261020.webp');
 optimized.add('make-or-buy-decision-editorial-20261020.webp');
 optimized.add('restaurant-budgeting-editorial.webp');
 optimized.add("food-truck-break-even-20261204.webp");
+for (const cover of ['market-research-interview', 'business-loan-plan-review', 'market-analysis-forecast-review']) optimized.add(cover+'.webp');
 const financeCalculatorCovers = new Set(["business-expense-feature.webp","business-expense-run-rate-feature.webp","business-loan-feature.webp","business-credit-line-feature.webp","commercial-property-loan-feature.webp"]);
 for (const cover of financeCalculatorCovers) optimized.add(cover);
 optimized.add("salon-booth-renter-break-even-20261204.webp");
