@@ -6,10 +6,10 @@ export const marketAnalysisExample = {
   description, metaDescription:description,
   primaryKeyword:'market analysis example', tag:'Break-Even Concepts',
   tags:['Market analysis','Business plan','Sales forecast'], cluster:'concepts',
-  published:'2026-12-04', modified:'2026-12-04', editorialStatus:'published',
-  image:'/images/blog/market-analysis-example.webp',
-  alt:'Illustrative workspace for reviewing a small-business sales forecast',
-  imageCaption:'Illustrative planning worksheet. The numbers on this page are fictional.',
+  published:'2026-12-04', modified:'2026-12-06', editorialStatus:'published',
+  image:'/images/blog/market-analysis-forecast-review.webp',
+  alt:'Overhead view of a desk with market research charts and forecast documents',
+  imageCaption:'Illustration of a market analysis and sales forecast. The worked figures are fictional.',
   sectionLinks:[['example','Worked example'],['evidence','Evidence to collect'],['scenario','Downside and capacity'],['writing','Write the plan section']],
   faq:[
     {q:'What does a market analysis include?',a:'Define the buyer, geography, time period, competitors, demand evidence and the assumptions translating reachable prospects into paid sales.'},
@@ -36,6 +36,8 @@ export const marketAnalysisExample = {
 <h2 id="scenario">Test lower demand, capacity and margin</h2>
 <p>At a 5% active-buyer rate, 600 prospects produce 30 active buyers and 45 monthly orders. Monthly contribution is $3,375 and the operating shortfall is $2,025. At 72 orders, an average of 1.25 crew-hours per order requires 90 productive crew-hours. If the team has 80, capacity is 64 orders and the shortfall at capacity is $600. A demand forecast above 64 does not fix the crew bottleneck.</p>
 <p>If direct cost rises from $65 to $75, contribution falls to $65 and the target becomes 84 whole orders. Use the <a href="/">break-even calculator</a> to test both a conversion change and a cost change. Use <a href="/blogs/break-even-formula-units-dollars/">the units and dollars guide</a> for the calculation and rounding rules.</p>
+<h3>Separate evidence from forecast assumptions</h3>
+<p>Mark each input as a dated source, a measured result or a planning assumption. For example, the 2,400-site count has a geography and a source date, while 25% reach and 8% active buyers need support from a measured campaign or paid pilot. Show the latest evidence next to the number you would replace if the test comes in below plan.</p>
 <h2 id="writing">Write the market-analysis section of your plan</h2>
 <p>State the geography, buyer and alternatives in one paragraph. Add a table identifying the count source, date, reach assumptions, paid conversion and delivery limit. Show downside, base and upside before asking the reader to rely on the budget. Carry the result into the <a href="/resources/business-plan-template/">business plan</a> and the <a href="/resources/small-business-budget-template/">monthly operating budget</a>. Keep invoice collection timing in a separate cash forecast.</p>`,
 };
