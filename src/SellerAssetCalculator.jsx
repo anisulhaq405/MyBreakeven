@@ -1,3 +1,4 @@
+import {calculatorFeatureCovers} from './calculatorFeatureCovers.js';
 import React, {useState} from 'react';
 import {dateLabel} from './authorityResources.js';
 import FreeToolGuide from './FreeToolGuide.jsx';
@@ -93,6 +94,7 @@ function DepreciationForm() {
 }
 
 export default function SellerAssetCalculator({tool, slug}) {
+ const cover = calculatorFeatureCovers[slug] ?? tool;
   return <div className="free-tools marketplace-tool" style={tool.theme}>
     <nav className="tool-breadcrumb" aria-label="Breadcrumb"><a href="/tools/">Free business calculators</a></nav>
     <section className="tool-hero">
@@ -101,7 +103,7 @@ export default function SellerAssetCalculator({tool, slug}) {
       <p>{tool.intro}</p>
     </section>
     {tool.mode === 'paypalFee' ? <PayPalForm/> : <DepreciationForm/>}
-    <figure className="tool-image"><img {...responsiveFeatureProps(tool.image)} src={tool.image} alt={tool.alt} width="1200" height="675" loading="lazy"/></figure>
+    <figure className="tool-image"><img {...responsiveFeatureProps(cover.image)} src={cover.image} alt={cover.alt} width="1200" height="675" loading="lazy"/></figure>
     <FreeToolGuide tool={tool} slug={slug}/>
   </div>;
 }

@@ -1,3 +1,4 @@
+import {calculatorFeatureCovers} from './calculatorFeatureCovers.js';
 import {financeFeatureAssets} from './financeFeatureAssets.js';
 // Responsive editorial covers for the Day 3 release.
 import { featureDeliveryAssets } from './featureDeliveryAssets.js';
@@ -21,6 +22,7 @@ optimized.add('restaurant-budgeting-editorial.webp');
 optimized.add("food-truck-break-even-20261204.webp");
 for (const cover of ['market-research-interview', 'business-loan-plan-review', 'market-analysis-forecast-review']) optimized.add(cover+'.webp');
 const financeCalculatorCovers = new Set(["business-expense-feature.webp","business-expense-run-rate-feature.webp","business-loan-feature.webp","business-credit-line-feature.webp","commercial-property-loan-feature.webp"]);
+for (const {image} of Object.values(calculatorFeatureCovers)) financeCalculatorCovers.add(image.split('/').pop());
 for (const cover of financeCalculatorCovers) optimized.add(cover);
 optimized.add("salon-booth-renter-break-even-20261204.webp");
 optimized.add('startup-cost-cash-bridge-20261025.webp');

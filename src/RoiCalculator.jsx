@@ -1,3 +1,4 @@
+import {calculatorFeatureCovers} from './calculatorFeatureCovers.js';
 import {CostReviewWidget} from './CombinedDay1Widgets.jsx';
 import {batchTwoDate} from "./batchTwoDate.js";
 import {dateLabel} from './authorityResources.js';
@@ -12,6 +13,7 @@ const commonFields=[['setup','One-time investment','Incremental cash for setup, 
 const businessFields=[['contribution','Extra collected contribution / month','Additional sales less incremental variable delivery costs. Do not enter gross revenue.']];
 const aiFields=[['tasks','Eligible tasks / month','Average monthly workflow volume before the adoption percentage.'],['adoption','Tasks actually using AI (%)','0–100%. Exclude tasks not suitable for this workflow.'],['before','Manual minutes / task','Current complete handling time for the same task.'],['after','AI + human minutes / task','Include prompting, review, correction, failures and rework.'],['hourlyCost','Loaded hourly labor cost','Actual cash cost of hours added or removed, including applicable employer costs.'],['paidShare','Paid-hours conversion (%)','Share of net saved/added hours that actually changes paid hours. Zero models unchanged salary cash.'],['sellShare','Sell-through of remaining capacity (%)','Only the remaining positive hours. Zero when no extra work is expected to be sold.'],['contributionPerHour','Contribution / extra sold hour','Collected extra revenue less additional delivery costs. Exclude benefits already counted as payroll savings.'],['unitCost','AI usage cost / adopted task','Variable API or other per-task cash cost; exclude fixed subscription already entered.']];
 export default function RoiCalculator({tool,slug}){
+ const cover = calculatorFeatureCovers[slug] ?? tool;
  const [mode,setMode]=useState('business'),[states,setStates]=useState(()=>structuredClone(roiDefaults)),[currency,setCurrency]=useState('USD'),[low,setLow]=useState(75),[high,setHigh]=useState(125);
  const input=states[mode],r=useMemo(()=>calculateRoi(input,mode),[input,mode]),comparison=useMemo(()=>compareRoi(input,mode,low,high),[input,mode,low,high]);
  const money=v=>new Intl.NumberFormat('en-US',{style:'currency',currency,minimumFractionDigits:2,maximumFractionDigits:2}).format(v);
@@ -51,5 +53,5 @@ export default function RoiCalculator({tool,slug}){
  <p>Put setup cost of $6,000 in B2, monthly cash benefit of $1,200 in B3, monthly running cost of $200 in B4 and 12 months in B5. Assuming the benefit starts in month 1, total benefits are $14,400 and total costs are $8,400.</p>
  <p>Copy <code>=(B3*B5-(B2+B4*B5))/(B2+B4*B5)</code> and format as a percentage. The result is 71.43%. With $1,000 net cash benefit each month, setup cost recovers in 6 months. This undiscounted example assumes even monthly payments and benefits. Total cost must be positive.</p>
  <p><a href="/blogs/payback-period/">Check payback when cash arrives unevenly</a> or review <a href="/blogs/capital-budgeting/">accounting return and NPV</a> separately.</p></section>
- <figure className="tool-feature"><img src={tool.image} {...responsiveFeatureProps(tool.image)} alt={tool.alt} width="1200" height="675" loading="lazy" decoding="async"/><figcaption>{tool.caption}</figcaption></figure><section className="tool-quick-answer"><h2>Quick formula check</h2><p>{tool.quick}</p></section><FreeToolGuide tool={tool} slug={slug}/></div>;
+ <figure className="tool-feature"><img src={cover.image} {...responsiveFeatureProps(cover.image)} alt={cover.alt} width="1200" height="675" loading="lazy" decoding="async"/><figcaption>{tool.caption}</figcaption></figure><section className="tool-quick-answer"><h2>Quick formula check</h2><p>{tool.quick}</p></section><FreeToolGuide tool={tool} slug={slug}/></div>;
 }
