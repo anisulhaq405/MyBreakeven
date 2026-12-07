@@ -1,3 +1,4 @@
+import {articleWorkedReviews} from '../src/articleWorkedReviews.js';
 import {expectedGrowthDate as expectedDate} from '../src/organicGrowthUpdates.js';
 import fs from 'node:fs/promises';
 import assert from 'node:assert/strict';
@@ -13,7 +14,7 @@ for(const p of blogPosts){
  const path=`/blogs/${p.slug}/`,h=await fs.readFile('dist'+path+'index.html','utf8');
  assert.equal((h.match(/<h1\b/g)||[]).length,1);
  assert(h.includes(`rel="canonical" href="https://mybreakeven.com${path}"`));
- const modified=expectedDate(p.slug,'2026-11-24');
+ const modified=articleWorkedReviews[`blogs/${p.slug}`]?.updated || expectedDate(p.slug,'2026-11-24');
  assert(h.includes(`"dateModified":"${modified}"`));
  assert(sitemap.includes(`<loc>https://mybreakeven.com${path}</loc><lastmod>${modified}</lastmod>`));
  assert(search.documents.some(d=>d.url===path));

@@ -1,3 +1,4 @@
+import {articleWorkedReviews} from '../src/articleWorkedReviews.js';
 import fs from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import {clickAnswerVersions} from '../src/clickAnswerPresentation.js';
@@ -9,7 +10,7 @@ for(const p of baseline.pages){
  const growth=growthUpdates[p.slug];
  const h=await fs.readFile(`dist/blogs/${p.slug}/index.html`,'utf8');
  assert(h.includes(`<title>${escape(growth?.title || p.seoTitle)} | MyBreakeven</title>`),p.slug+' title');
- assert(h.includes(`name="description" content="${escape(growth?.description || p.metaDescription)}"`),p.slug+' description');
+ assert(h.includes(`name="description" content="${escape(articleWorkedReviews[`blogs/${p.slug}`]?.description || growth?.description || p.metaDescription)}"`),p.slug+' description');
  assert(h.includes(`rel="canonical" href="${p.url}"`),p.slug+' canonical');assert(sitemap.includes(p.url));
  assert(!/name="(?:robots|googlebot)" content="[^"]*noindex/.test(h));
  assert.equal((h.match(/<h1\b/g)||[]).length,1,p.slug);
