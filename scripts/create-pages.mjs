@@ -283,7 +283,7 @@ for (const originalArticle of allArticles) {
   const growth = growthUpdates[originalArticle.slug];
   const currentArticle = growth ? {...originalArticle, seoTitle: growth.title || originalArticle.seoTitle, metaDescription: growth.description, modified: expectedGrowthDate(originalArticle.slug,originalArticle.modified)} : batchOneRevisions[originalArticle.slug] ? {...originalArticle,modified:batchOneDate} : originalArticle;
   const review = batchThreeReviews[`blogs/${currentArticle.slug}`];
-  const article = review ? {...currentArticle, modified:batchThreeDate, metaDescription:review.description, workedReview:review} : batchTwoRevisions[currentArticle.slug] ? {...currentArticle,modified:batchTwoDate,batchTwoRevision:batchTwoRevisions[currentArticle.slug]} : currentArticle;
+  const article = review ? {...currentArticle, modified:review.updated || batchThreeDate, metaDescription:review.description, workedReview:review} : batchTwoRevisions[currentArticle.slug] ? {...currentArticle,modified:batchTwoDate,batchTwoRevision:batchTwoRevisions[currentArticle.slug]} : currentArticle;
   const route = `blogs/${article.slug}`;
   const canonical = `https://mybreakeven.com/${route}/`;
   const title = `${article.seoTitle} | MyBreakeven`;
@@ -426,7 +426,7 @@ for(const slug of Object.keys(batchTwoRevisions)) articleModified.set(`https://m
 for(const slug of Object.keys(batchOneRevisions)) articleModified.set(`https://mybreakeven.com/blogs/${slug}/`, batchOneDate);
 for (const slug of ["business-roi-calculator","business-startup-cost-calculator","financial-ratios-calculator"]) articleModified.set(`https://mybreakeven.com/calculators/${slug}/`,batchTwoDate);
 articleModified.set("https://mybreakeven.com/resources/five-year-business-plan-template/", batchTwoDate);
-for (const route of Object.keys(batchThreeReviews)) articleModified.set(`https://mybreakeven.com/${route}/`, batchThreeDate);
+for (const [route, review] of Object.entries(batchThreeReviews)) articleModified.set(`https://mybreakeven.com/${route}/`, review.updated || batchThreeDate);
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${publicUrls.map(url => `  <url><loc>${escapeHtml(url)}</loc>${articleModified.has(url) ? `<lastmod>${escapeHtml(articleModified.get(url))}</lastmod>` : ""}</url>`).join("\n")}\n</urlset>\n`;
 await writeFile(new URL("../dist/sitemap.xml", import.meta.url), sitemap);
 

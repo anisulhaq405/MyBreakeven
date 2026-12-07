@@ -1,4 +1,40 @@
 export const articleWorkedReviews = {
+  'blogs/restaurant-budgeting': {
+    updated: '2026-12-07',
+    heading: 'Restaurant budget example with actuals and a cash check',
+    description: 'See a $60,000 monthly restaurant budget example, compare budget versus actual results, and download the editable 12-month Excel workbook.',
+    answer: 'In the monthly example, $60,000 in sales less $18,000 of cost of goods sold and $30,200 of commitments leaves $11,800 after the stated owner allocation. The actual month leaves $7,200, a $4,600 shortfall against budget.',
+    steps: [
+      'Adjust the budget to actual sales of $57,000 using the planned 30% cost of goods rate. The adjusted allowance is $17,100. Actual cost was $18,700, so investigate the $1,600 gap using food usage, purchase prices, waste and sale mix.',
+      'Make a separate cash check. Suppose the actual month collects $54,000, pays all $49,800 of modeled costs and commitments, and also pays $6,500 for equipment. Cash falls $2,300. With $5,000 opening cash, the month ends at $2,700 despite the positive planning remainder.',
+      'In the workbook, enter your monthly sales and variable costs before entering payroll, rent and owner allocation. Track equipment payments and delayed receipts on their actual dates in a cash forecast.',
+    ],
+    links: [['Download the editable 12-month restaurant budget workbook','/downloads/restaurant-12-month-budget-template.xlsx'],['Review the budget-to-actual reconciliation','#restaurant-budget-exact-variance'],['Forecast cash by payment date','/calculators/cash-flow-forecast-template/']],
+  },
+  'blogs/break-even-analysis-example': {
+    updated: '2026-12-07',
+    heading: 'Break-even analysis example before and after a cost increase',
+    description: 'Follow a worked break-even analysis example with a graph, editable Excel template and scenarios for sales below target and rising unit costs.',
+    answer: 'At a $40 selling price, $16 variable cost per sale and $12,000 monthly fixed costs, the business breaks even at 500 sales or $20,000 in revenue. Each sale contributes $24 toward fixed costs.',
+    steps: [
+      'At 450 sales, $10,800 of contribution leaves a $1,200 loss after fixed costs. At 550 sales, $13,200 of contribution leaves a $1,200 profit. Use the chart to see where revenue and total cost cross at 500 sales.',
+      'If variable cost rises from $16 to $18, contribution drops to $22. The exact threshold becomes 545.45 sales, so the practical target is 546 whole sales or $21,840 in revenue.',
+      'If capacity is 520 sales per month, those sales leave $11,440 of contribution and a $560 shortfall after the cost increase. At that capacity, a whole-cent price of at least $41.08 covers the entered costs, assuming the variable cost stays at $18.',
+    ],
+    links: [['Open the interactive break-even graph','#break-even-chart-maker'],['Download the free Excel example','/downloads/break-even-analysis-example.xlsx'],['Check the units and revenue formulas','/blogs/break-even-formula-units-dollars/']],
+  },
+  'blogs/break-even-formula-units-dollars': {
+    updated: '2026-12-07',
+    heading: 'Break-even formula in units and sales dollars',
+    description: 'Use the break-even point formula in units and sales dollars. Follow a worked example that shows contribution margin, fractional units and when to round up.',
+    answer: 'Break-even units equal fixed costs divided by contribution per unit. Break-even sales revenue equals fixed costs divided by the contribution margin ratio. Both formulas require a positive contribution margin.',
+    steps: [
+      'With $1,000 monthly fixed costs, a $25 sale price and $11.50 variable cost per unit, contribution is $13.50 or 54% of sales. Enter 0.54 as the ratio when dividing fixed costs.',
+      'The exact threshold is $1,000 ÷ $13.50 = 74.074… units, or $1,000 ÷ 0.54 = $1,851.85 in modeled revenue. Round units up to 75, resulting in a practical sales target of $1,875.',
+      'At 74 sales, the business is $1 short. At 75 sales, it is $12.50 above break-even. With zero or negative contribution and positive fixed costs, increasing sales cannot cover the fixed costs under the same assumptions.',
+    ],
+    links: [['Follow the full break-even analysis example and graph','/blogs/break-even-analysis-example/'],['Calculate break-even for your own numbers','/#calculator'],['Check the small-business formula reference','https://legacy.sba.gov/business-guide/plan-your-business/calculate-your-startup-costs/break-even-point']],
+  },
   'blogs/business-growth-strategies': {
     heading: 'Compare two growth strategies before committing cash',
     description: 'Compare small business growth strategies using incremental contribution, marketing cost and spare capacity. Follow two worked scenarios and see when each breaks even.',

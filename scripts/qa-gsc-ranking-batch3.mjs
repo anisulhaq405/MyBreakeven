@@ -1,3 +1,4 @@
+import {articleWorkedReviews} from '../src/articleWorkedReviews.js';
 import fs from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import {growthUpdates} from '../src/organicGrowthUpdates.js';
@@ -8,7 +9,7 @@ for(const p of review.pages){
  const growth=growthUpdates[p.slug];
  const title=growth?.title ? growth.title.replaceAll('&','&amp;')+' | MyBreakeven' : p.title;
  assert(h.includes('<title>'+title+'</title>'),p.slug+' expected title');
- assert(h.includes('name="description" content="'+(growth?.description || p.description)+'"'),p.slug+' expected description');
+ assert(h.includes('name="description" content="'+(articleWorkedReviews[`blogs/${p.slug}`]?.description || growth?.description || p.description)+'"'),p.slug+' expected description');
  assert(h.includes('rel="canonical" href="'+p.canonical+'"'),p.slug+' canonical');
  assert(sitemap.includes(p.canonical));assert(!/name="(?:robots|googlebot)" content="[^"]*noindex/.test(h),p.slug);
  assert.equal((h.match(/<h1\b/g)||[]).length,1,p.slug);
