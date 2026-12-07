@@ -68,17 +68,27 @@ export const marketplaceTools = {
     related:[['Compare selling on eBay','/calculators/ebay-fee-calculator/'],...related],
   },
   'ebay-fee-calculator': {
-    mode:'marketplace', marketplace:'ebay', category:'Marketplace fees', reviewed:'2026-11-28',
+    mode:'marketplace', marketplace:'ebay', category:'Marketplace fees', reviewed:'2026-12-07',
     name:'eBay Fee & Profit Calculator',
     title:'eBay Fee Calculator: Final Value Fees & Seller Profit',
     description:'Estimate eBay profit and break-even price for physical products or eligible digital sales. Use selected US category rates or manually enter verified digital fees.',
-    intro:'Estimate eBay US final value fees, ad costs and seller contribution. Choose a supported category or use a verified flat rate.',
+    intro:'Calculate eBay US selling fees, estimated payout and what you keep after postage, product costs and attributed ads. Compare your break-even and target-profit item prices.',
     image:'/images/tools/ecommerce-break-even-feature-20261016.webp',
     alt:'Ecommerce seller workspace with parcels and order-planning materials',
     theme:{'--tool-accent':'#1d4ed8','--tool-dark':'#172554','--tool-soft':'#eef4ff'},
     guide:ecommerceGuide, guideLabel:'Calculate ecommerce profit margins after fees',
     features:['Selected US basic category schedules and a verified custom flat-rate mode','$0.30 or $0.40 order charge based on checkout total','Itemized final value, insertion and attributed General campaign fees','Break-even and target item prices that account for the per-order fee cutoff'],
     sections:[
+      {id:'ebay-fee-quick-example',title:'How much does eBay take from a $100 sale?',paragraphs:[
+        'On a $100 total sale amount, eBay’s 13.6% basic rate for most US categories plus the $0.40 order charge gives a $14.00 fee. Estimated payout before seller costs is $86.00. This baseline assumes no separate shipping charge, buyer tax, listing upgrade or attributed advertising charge.',
+        'If your seller costs total $63, the same order leaves $23 in contribution. With the same assumptions, the minimum item price to break even is $73.38 and the minimum price to leave $25 contribution is $102.32. At $102.31 the modeled contribution is below $25 before rounding.',
+        'If the buyer pays shipping or eBay collects sales tax, enter those amounts in the fee calculation. Use the detailed example below to see how checkout total, payout and contribution differ.',
+      ]},
+      {id:'ebay-check-your-statement',title:'Which eBay numbers should I enter?',steps:[
+        'Use the item price and shipping charged to the buyer. Enter an effective sales-tax percentage for the example order. Enter the amount you paid the carrier separately under postage.',
+        'Match the eBay site, category and Store status against the published schedule. If your category uses a tier not represented in the calculator, reconcile with the order statement before using the estimate to price a listing.',
+        'Use attributed advertising fees and listing upgrades from the order details. Compare Estimated proceeds with the order payout before subtracting any seller costs that you already entered.',
+      ]},
       {id:'marketplace-formula',title:'How eBay final value fees are calculated',paragraphs:[
         'For the supported basic schedules, the percentage applies to the item price, modeled buyer shipping and sales tax. Apply the selected category rate to the first $7,500 per item, then 2.35% to the portion above it. The custom option uses a single flat rate and does not apply a tier.',
         'The model adds $0.30 per order at a checkout total of $10 or less and $0.40 above $10. Sales tax can move a sale above that cutoff even if the item price alone stays below it. Seller revenue excludes buyer tax.',
@@ -113,7 +123,7 @@ export const marketplaceTools = {
     ],
     assumptions:'One item and one order on eBay US in USD. Physical orders use standard domestic shipping. For an eligible digital sale, only entered fees apply. Rates cover the selected basic category schedules only. The model excludes Store-specific tiered rates, special categories, international fees, account surcharges, multi-item checkouts and exact refund credits. Contribution is before overhead and income tax.',
     faq:[
-      ['How much does eBay take from a $100 sale?','The worked example uses $8 buyer-paid shipping, 6% tax, a 13.6% category fee and an attributed 4% ad. The modeled eBay fees are $20.55 before seller costs. Changing category, shipping, tax or advertising changes the answer.'],
+      ['How much does eBay take from a $100 sale?','For a $100 checkout at the 13.6% basic rate with no other charges, modeled fees are $14.00. The detailed example adds $8 buyer-paid shipping, 6% tax and an attributed 4% ad, bringing modeled fees to $20.55.'],
       ['Does eBay charge final value fees on sales tax?','The US basic fee schedule uses a total sale amount including applicable sales tax and other covered amounts. The tax is excluded from seller revenue in the profit calculation.'],
       ['Is the eBay order fee $0.30 or $0.40?','Under the modeled basic schedule it is $0.30 at a total sale amount of $10 or less and $0.40 above $10. Some special category rules differ.'],
       ['Can I estimate fees for an eBay digital product?','Yes, for an eligible listing. Switch to Digital product and enter verified fees for its listing and payment format. The digital estimate excludes shipping and does not use the physical category fee schedule.'],
