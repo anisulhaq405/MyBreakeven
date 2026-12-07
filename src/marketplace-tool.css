@@ -84,3 +84,18 @@
 @media (max-width: 480px) {
   .marketplace-tool .tool-inputs { grid-template-columns: minmax(0, 1fr); }
 }
+
+.marketplace-tool .tool-workspace:has(+ .tool-method) {
+  margin-bottom: 0;
+}
+.marketplace-tool .tool-workspace + .tool-method {
+  margin-top: 20px;
+}
+.marketplace-tool .tool-workspace + .tool-method > section:first-of-type,
+.marketplace-tool .tool-workspace + .tool-method > section:first-of-type h2 {
+  margin-top: 0;
+}
+.marketplace-tool .tool-method + .tool-image {
+  max-width: 820px;
+  margin-inline: auto;
+}
