@@ -102,6 +102,7 @@ const socialProfiles = [
   ["Pinterest", "https://www.pinterest.com/MyBreakEven1/", "pinterest"],
   ["Facebook", "https://www.facebook.com/mybreakevenapp", "facebook"],
   ["Instagram", "https://www.instagram.com/mybreakevenapp/", "instagram"],
+  ["X", "https://x.com/MyBreakEvenTool", "x"],
 ];
 
 export function SiteFooter() {
