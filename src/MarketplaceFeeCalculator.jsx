@@ -32,6 +32,8 @@ export default function MarketplaceFeeCalculator({tool, slug}) {
     </label>
   );
 
+  const cover = <figure className="tool-image"><img {...responsiveFeatureProps(tool.image)} src={tool.image} width="1200" height="675" loading="lazy" alt={tool.alt}/></figure>;
+
   return <div className="free-tool-page marketplace-tool" style={tool.theme}>
     <div className="tool-wrap">
       <nav className="tool-breadcrumb" aria-label="Breadcrumb"><a href="/tools/">Free business calculators</a></nav>
@@ -115,8 +117,9 @@ export default function MarketplaceFeeCalculator({tool, slug}) {
           </>}
         </section>
       </div>
-      <figure className="tool-image"><img {...responsiveFeatureProps(tool.image)} src={tool.image} width="1200" height="675" loading="lazy" alt={tool.alt}/></figure>
+      {etsy && cover}
       <FreeToolGuide tool={tool} slug={slug} nextStep={{title:'Check your monthly order target', description:'Use the contribution left per order to estimate how many orders cover your overhead and profit goal.', href:'/calculators/ecommerce-break-even-calculator/', label:'Calculate ecommerce break-even'}}/>
+      {!etsy && cover}
     </div>
   </div>;
 }
