@@ -66,3 +66,55 @@ export function reviewToolTitle(slug, tool) {
   originals.set(reviewed, tool);
   return reviewed;
 }
+
+// December 9, 2026 Priority 1 review. Search Console (30 days): 270 impressions at position 40,
+// with "paypal goods and services fee calculator" and "paypal fees calculator" queries.
+// Rates re-checked against https://www.paypal.com/us/business/paypal-business-fees on 2026-12-09.
+// Amounts below come from paypalEstimate() with the same presets the calculator uses.
+const paypalFeeTable = {
+  id: 'paypal-fees-2026',
+  title: 'PayPal fees in the US: rates and examples',
+  paragraphs: [
+    'PayPal charges a percentage of the payment, and for most business payments a small fixed fee too. The fee depends on how you were paid, so check the transaction type in your PayPal activity first.',
+  ],
+  table: {
+    caption: 'PayPal US fees for domestic business payments, checked December 9, 2026',
+    headers: ['How you are paid', 'PayPal fee', 'Fee on $10', 'Fee on $50', 'Fee on $100', 'Fee on $500'],
+    rows: [
+      ['PayPal Checkout (website or online store)', '3.49% + $0.49', '$0.84', '$2.24', '$3.98', '$17.94'],
+      ['Goods and Services (buyer pays you in the PayPal app)', '2.99%', '$0.30', '$1.50', '$2.99', '$14.95'],
+      ['PayPal QR code (in person)', '2.29% + $0.09', '$0.32', '$1.24', '$2.38', '$11.54'],
+    ],
+  },
+  after: [
+    'Formula: fee = payment × percentage + fixed fee. You receive the payment minus the fee. Example: a $100 PayPal Checkout payment costs $3.49 + $0.49 = $3.98, so you receive $96.02.',
+    'The fixed fee makes small payments more expensive. On a $10 Checkout payment the $0.84 fee is 8.4% of the sale; on $500 it is about 3.6%.',
+  ],
+};
+
+const paypalGoodsServices = {
+  id: 'paypal-goods-and-services-fee',
+  title: 'PayPal Goods and Services fee: what to charge to receive a set amount',
+  paragraphs: [
+    'For Goods and Services payments, PayPal lists a 2.99% fee with no fixed fee. A $100 payment costs $2.99 and you receive $97.01.',
+    'To receive an exact amount after fees, add any fixed fee to the amount you want, then divide by (1 − fee rate). To receive $100 with Goods and Services: $100 ÷ 0.9701 = about $103.08. With PayPal Checkout: ($100 + $0.49) ÷ 0.9651 = about $104.12. Choose "Find the charge for a target net" in the calculator to get the exact cent for any amount.',
+  ],
+};
+
+const paypalFaq = [
+  ['How much is the PayPal fee on $100?', 'For a US PayPal Checkout payment it is $3.98 (3.49% + $0.49), leaving $96.02. For Goods and Services it is $2.99 (2.99%), leaving $97.01.'],
+  ['How do I calculate PayPal fees?', 'Multiply the payment by the percentage rate and add the fixed fee. Example: $50 × 3.49% + $0.49 = $2.24 for PayPal Checkout.'],
+];
+
+export function reviewPayPalCtr(tool) {
+  const reviewed = {
+    ...tool,
+    title: 'PayPal Fee Calculator 2026: Goods & Services + Checkout',
+    description: 'Free PayPal fee calculator for US payments. Goods and Services: 2.99% ($2.99 on $100). Checkout: 3.49% + $0.49 ($3.98). See what you receive or what to charge.',
+    reviewed: netCashFlowCtrDate,
+    sections: [paypalFeeTable, paypalGoodsServices, ...tool.sections],
+    faq: [...paypalFaq, ...tool.faq],
+  };
+  originals.set(reviewed, tool);
+  return reviewed;
+}
