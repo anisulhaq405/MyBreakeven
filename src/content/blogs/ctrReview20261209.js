@@ -28,6 +28,15 @@ export const ctrReview = {
     modified: ctrReviewDate,
     answerHtml: '<h2 id="answer-summary">What is the difference between cash break-even and profit break-even?</h2><p><strong>Profit break-even</strong> is the sales level where earned revenue covers the period\'s expenses: fixed costs ÷ contribution per unit. <strong>Cash break-even</strong> asks whether money collected covers money paid out in the same period.</p><p>In the example, projects sell for $1,000 with $300 contractor cost, and fixed costs are $4,200. Profit break-even is $4,200 ÷ $700 = <strong>6 projects</strong>. Ten projects earn $2,800 of operating profit, but if only $6,000 of invoices is collected this month, cash falls by <strong>$1,200</strong>.</p><p>Check both: profit tells you the business model works, and cash tells you whether you can pay this month\'s bills.</p>',
   },
+  // Part B: query-level data showed these pages ranking 8-35 for formula and how-to queries.
+  'calculate-break-even-point': {
+    seoTitle: 'How to Calculate Your Break-Even Point',
+    metaDescription: 'Total fixed costs, subtract variable cost from price, then divide. Example: $9,000 ÷ ($80 − $50) = 300 sales, or $24,000 revenue. Free calculator included.',
+  },
+  'other-comprehensive-income': {
+    seoTitle: 'OCI vs AOCI: Other Comprehensive Income',
+    metaDescription: 'OCI: gains and losses outside net income. AOCI: their running total in equity. Example: $9,800 net income + $800 OCI = $10,600 comprehensive income.',
+  },
 };
 
 // Titles for guides that already carry an organic-growth update are changed in that record.
@@ -36,6 +45,18 @@ export const ctrGrowthTitles = {
     title: 'Target Profit Formula: Sales Needed + Examples',
     description: 'Units needed = (fixed costs + target profit) ÷ contribution per unit. Example: ($7,500 + $3,000) ÷ $150 = 70 jobs and $16,800 sales. Free calculator included.',
   },
+  'break-even-formula-units-dollars': {
+    title: 'Break-Even Formula: Units, Dollars + Examples',
+    description: 'Units = fixed costs ÷ (price − variable cost). Sales dollars = fixed costs ÷ contribution margin ratio. Example: $12,000 ÷ $20 = 600 units, or ÷ 0.40 = $30,000.',
+  },
+  'fixed-vs-variable-costs': {
+    title: 'Fixed vs Variable Costs: Formulas + Examples',
+    description: 'Variable cost per unit = total variable cost ÷ units. Fixed cost = total cost − variable cost. Example: $6,480 ÷ 80 = $81 per unit; $9,680 − $6,480 = $3,200.',
+  },
+  'average-cost-per-unit': {
+    title: 'Average Cost per Unit Formula + Calculator',
+    description: 'Average cost per unit = total cost ÷ units produced. Example: $6,000 fixed + $12 × 1,000 units = $18,000, or $18 per unit. Includes a free calculator.',
+  },
   'margin-of-safety-business': {
     title: 'Margin of Safety Formula, Calculator & Example',
     description: 'Margin of safety = actual sales − break-even sales; divide by actual sales for the %. Example: $18,000 vs $12,000 break-even = $6,000 or 33.33%.',
@@ -43,6 +64,11 @@ export const ctrGrowthTitles = {
 };
 
 const originals = new WeakMap();
+
+// The worked-review layer sets the final meta description for these guides.
+export const ctrWorkedReviewDescriptions = {
+  'blogs/break-even-formula-units-dollars': ctrGrowthTitles['break-even-formula-units-dollars'].description,
+};
 
 export function applyCtrReview(post) {
   const review = ctrReview[post.slug];
