@@ -2,7 +2,7 @@ import WorkedPageReview from './WorkedPageReview.jsx';
 import {batchTwoDate} from "./batchTwoDate.js";
 import {batchOneRevisions} from "./batchOneRevisions.js";
 import BatchOneRevision from "./BatchOneRevision.jsx";
-import {editorialTeam, latestBlogCredit} from './editorialCredits.js';
+import {founderAuthor, latestBlogCredit} from './editorialCredits.js';
 import {growthUpdates, expectedGrowthDate} from './organicGrowthUpdates.js';
 import GrowthArticleUpdate from './GrowthArticleUpdate.jsx';
 import DiscoveryNextStep from './DiscoveryNextStep.jsx';
@@ -71,7 +71,7 @@ export default function LongformArticle({ article: a }) {
     {a.editorialStatus==='draft'&&<p className="article-note" role="status">Unpublished draft for review</p>}
     <span>{a.tag} {guideType}</span><h1>{a.title}</h1>
     <div className="article-meta"><time dateTime={a.published}>{a.editorialStatus==='draft'?'Draft prepared':'Published'} {dateLabel(a.published)}</time>{a.workedReview ? <time dateTime={a.modified}>Updated {dateLabel(a.modified)}</time> : a.batchTwoRevision ? <time dateTime={batchTwoDate}>Updated {dateLabel(batchTwoDate)}</time> : (growthUpdate || batchOneRevisions[slug]) ? <time dateTime={expectedGrowthDate(slug,a.modified)}>Updated {dateLabel(expectedGrowthDate(slug,a.modified))}</time> : editorialExample ? <time dateTime={latestBlogCredit.updated}>Updated {dateLabel(latestBlogCredit.updated)}</time> : <span>Updated {dateLabel(a.modified)}</span>}</div>
-    <p className="article-note">{editorialExample ? <>By <a href={editorialTeam.path} rel="author">{editorialTeam.name}</a>.</> : <>Published by <a href="/about-us/">MyBreakeven</a>.</>} <a href="/editorial-policy/">Editorial standards and corrections</a>. Report a calculation or content issue to <a href="mailto:mybreakeven1@gmail.com">mybreakeven1@gmail.com</a>.</p>
+    <p className="article-note">By <a href={founderAuthor.path} rel="author">{founderAuthor.name}</a>, founder of <a href="/about-us/">MyBreakeven</a>. <a href="/editorial-policy/">Editorial standards and corrections</a>. Report a calculation or content issue to <a href="mailto:mybreakeven1@gmail.com">mybreakeven1@gmail.com</a>.</p>
     <p className="article-lead">{a.description}</p>
     {growthUpdate?.heading && slug!=='calculate-contribution-margin' && slug!=='working-capital-loans' && <GrowthArticleUpdate slug={slug} update={growthUpdate}/>}
     <GuideCalculatorLink slug={a.slug} />

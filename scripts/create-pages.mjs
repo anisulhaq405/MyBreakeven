@@ -6,7 +6,7 @@ import {batchTwoDate, batchTwoResources} from "../src/batchTwoResources.js";
 import {batchOneRevisions} from "../src/batchOneRevisions.js";
 import {batchOneDate,batchOneResources} from "../src/batchOneResources.js";
 import {growthUpdates, expectedGrowthDate} from "../src/organicGrowthUpdates.js";
-import {editorialTeamAuthor, latestBlogCredit} from "../src/editorialCredits.js";
+import {editorialTeamAuthor, founderAuthorSchema, latestBlogCredit} from "../src/editorialCredits.js";
 import {thaiCaseRoute,thaiCaseDate,thaiCaseUpdated,thaiCaseImage,thaiCaseAlt,thaiCaseFaq} from '../src/thaiCaseData.js';
 import{statementResource,statementFaq}from '../src/incomeStatementContent.js';
 import {titledFeatureImage} from '../src/featureTitleCovers.js';
@@ -289,7 +289,7 @@ for (const originalArticle of allArticles) {
   const title = `${article.seoTitle} | MyBreakeven`;
   const resolvedFaq = articleFaq(article);
   const schema = { "@context": "https://schema.org", "@graph": [
-    { "@type": "BlogPosting", "@id": `${canonical}#article`, headline: article.title, description: article.metaDescription, image: { "@type": "ImageObject", url: `https://mybreakeven.com${article.image}`, ...(blogImageDimensions[article.image] || { width: 1200, height: 675 }) }, datePublished: article.published, dateModified: article.slug===latestBlogCredit.slug ? latestBlogCredit.updated : article.modified, keywords: article.tags.join(", "), mainEntityOfPage: { "@id": `${canonical}#webpage` }, author: article.slug===latestBlogCredit.slug ? editorialTeamAuthor : { "@type": "Organization", name: "MyBreakeven", url: "https://mybreakeven.com/" }, publisher: { "@id": "https://mybreakeven.com/#organization" }, about: article.about || `${article.tag} business planning`, inLanguage: "en-US" },
+    { "@type": "BlogPosting", "@id": `${canonical}#article`, headline: article.title, description: article.metaDescription, image: { "@type": "ImageObject", url: `https://mybreakeven.com${article.image}`, ...(blogImageDimensions[article.image] || { width: 1200, height: 675 }) }, datePublished: article.published, dateModified: article.slug===latestBlogCredit.slug ? latestBlogCredit.updated : article.modified, keywords: article.tags.join(", "), mainEntityOfPage: { "@id": `${canonical}#webpage` }, author: founderAuthorSchema, publisher: { "@id": "https://mybreakeven.com/#organization" }, about: article.about || `${article.tag} business planning`, inLanguage: "en-US" },
     { "@type": "WebPage", "@id": `${canonical}#webpage`, url: canonical, name: title, description: article.metaDescription, isPartOf: { "@id": "https://mybreakeven.com/#website" } },
     { "@type": "FAQPage", mainEntity: resolvedFaq.items.map(item => ({ "@type": "Question", name: item.q, acceptedAnswer: { "@type": "Answer", text: item.a } })) },
     { "@type": "BreadcrumbList", itemListElement: [
