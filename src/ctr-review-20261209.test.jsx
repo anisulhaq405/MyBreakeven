@@ -30,6 +30,15 @@ describe('December 9 CTR review', () => {
     expect(Math.ceil((4200 + 2800) / 19.8)).toBe(354);
     expect(18000 - 7200 - 540 - 4000 - 3000).toBe(3260); expect(Math.round(3260 / 18000 * 10000) / 100).toBe(18.11);
     expect(6000 - 3000 - 4200).toBe(-1200);
+    expect(body('calculate-break-even-point')).toContain('$9,000 fixed costs ÷ ($80');
+    expect(9000 / (80 - 50)).toBe(300); expect(300 * 80).toBe(24000);
+    expect(body('other-comprehensive-income')).toContain('$10,600');
+    expect(body('break-even-formula-units-dollars')).toContain('600 units');
+    expect(12000 / 20).toBe(600); expect(12000 / 0.4).toBe(30000);
+    expect(body('fixed-vs-variable-costs')).toContain('$6,480 ÷ 80');
+    expect(9680 - 6480).toBe(3200);
+    expect(body('average-cost-per-unit')).toContain('$18 per completed unit');
+    expect(6000 + 12 * 1000).toBe(18000);
   });
   it('renders one answer box with unique ids on the two new answer pages', () => {
     for (const slug of ['landscaping-business-profit-margin', 'cash-flow-break-even-vs-profit-break-even']) {
