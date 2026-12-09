@@ -40,8 +40,20 @@ export function presentStartupCostTool(tool) {
  };
  return {
   ...tool,
-  title: 'Business Startup Cost Calculator & Funding Gap',
-  description: 'Estimate startup costs, your lowest cash balance and how much more funding you need. Compare delayed receipts and download your budget as a CSV.',
+  // December 9, 2026 Priority 1 review: "business startup calculator" (position 45) and
+  // "how to calculate startup costs" (60). The page now opens with the simple formula.
+  title: 'Business Startup Cost Calculator: Cash Needed to Start',
+  description: 'Startup cash needed = one-time costs + early monthly shortfall + cash cushion. Example: $5,800 needed, $3,000 on hand, so a $2,800 gap. Free calculator.',
+  quickAnswer: {
+   formula: 'Startup cash needed = unpaid one-time costs + contingency + the deepest early monthly shortfall + your cash cushion.',
+   steps: [
+    'List one-time costs to open: equipment, deposits, website, permits and first stock.',
+    'List monthly costs, and the cash you expect from customers in the first months.',
+    'Add up how far cash falls below zero before sales cover costs.',
+    'Add a cash cushion, then subtract the cash you already have. The rest is your funding gap.',
+   ],
+   example: 'Example (service business): $2,000 unpaid one-time costs + $200 contingency + $2,600 early shortfall + $1,000 cushion = $5,800. With $3,000 already in the bank, you need $2,800 more.',
+  },
   intro: 'Calculate how much cash you need to launch and cover early shortfalls. Enter unpaid startup bills, monthly collections and your cash floor, then subtract the cash you can use now.',
   reviewed: '2026-12-05',
   sections: tool.sections.flatMap(section => section.id==='worked-examples' ? [section, delayedReceipt, timeline] : [section]),
