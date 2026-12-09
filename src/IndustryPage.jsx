@@ -1,4 +1,5 @@
 import GscCalculatorReview from './GscCalculatorReview.jsx';
+import {industryQuickAnswers} from './industryQuickAnswers.js';
 import AgencyDetailedCalculator from './AgencyDetailedCalculator.jsx';
 import AgencyDetailedMethod from './AgencyDetailedMethod.jsx';
 import LandscapingDetailedCalculator from './LandscapingDetailedCalculator.jsx';
@@ -128,6 +129,20 @@ function IndustryQuickCalculator({ industry, industryKey }) {
   </section>;
 }
 
+function IndustryQuickAnswer({industryKey}) {
+  const a = industryQuickAnswers[industryKey];
+  if (!a) return null;
+  return <section className="industry-copy" id="quick-answer" aria-labelledby="industry-quick-answer-title">
+    <h2 id="industry-quick-answer-title">Quick answer: {a.question}</h2>
+    <p>{a.formula}</p>
+    <p><strong>Worked example with this page's starting inputs (USD):</strong></p>
+    <ul>{a.rows.map(([label, value]) => <li key={label}>{label}: <strong>{value}</strong></li>)}</ul>
+    <p>{a.note}</p>
+    <p><a href={a.source[0]}>Official wage check</a>: {a.source[1]}</p>
+    {a.link && <p>{a.link[2]} <a href={a.link[0]}>{a.link[1]}</a>.</p>}
+  </section>;
+}
+
 export default function IndustryPage({ slug }) {
   const page = industryPages[slug];
   if (!page) return null;
@@ -164,6 +179,7 @@ export default function IndustryPage({ slug }) {
       <figure className="industry-tool-feature"><img src={titledFeatureImage(Object.keys(industryPages).find(key=>industryPages[key].key===page.key),`/images/tools/${page.key}-break-even-feature-20261016.webp`,'calculator')} {...responsiveFeatureProps(titledFeatureImage(Object.keys(industryPages).find(key=>industryPages[key].key===page.key),`/images/tools/${page.key}-break-even-feature-20261016.webp`,'calculator'))} alt={`${industry.short} break-even planning: direct costs, contribution, monthly sales target and working capacity.`} width="1200" height="675" decoding="async"/><figcaption>{page.key === 'agency' ? 'An agency' : `A ${industry.short.toLowerCase()}`} planning model: use your own price, costs and delivery capacity.</figcaption></figure>
 
       <nav className="tool-guide-nav industry-page-nav" aria-label="Calculator page sections"><a href="#industry-calculator">Calculator</a><a href="#input-records">Input records</a>{page.key === 'landscaping' && <a href="#landscaping-target-check">Price and capacity examples</a>}<a href={page.key === 'agency' ? '#agency-detailed-method' : page.key === 'landscaping' ? '#landscaping-detailed-method' : page.key === 'cleaning' ? '#cleaning-detailed-method' : page.key === 'ecommerce' ? '#ecommerce-detailed-method' : '#calculation-method'}>Formula</a><a href="#industry-questions">FAQs</a></nav>
+      <IndustryQuickAnswer industryKey={page.key}/>
       {page.key === 'agency' ? <AgencyDetailedCalculator><IndustryQuickCalculator key={page.key} industry={industry} industryKey={page.key}/></AgencyDetailedCalculator> : page.key === 'landscaping' ? <LandscapingDetailedCalculator><IndustryQuickCalculator key={page.key} industry={industry} industryKey={page.key}/></LandscapingDetailedCalculator> : page.key === 'cleaning' ? <CleaningDetailedCalculator><IndustryQuickCalculator key={page.key} industry={industry} industryKey={page.key}/></CleaningDetailedCalculator> : page.key === 'ecommerce' ? <EcommerceDetailedCalculator><IndustryQuickCalculator key={page.key} industry={industry} industryKey={page.key}/></EcommerceDetailedCalculator> : <IndustryQuickCalculator key={page.key} industry={industry} industryKey={page.key}/>}
       <section className="industry-content">
       {page.key === 'agency' && <AgencyDetailedMethod/>}
@@ -210,7 +226,7 @@ export default function IndustryPage({ slug }) {
           <h2>{industry.short === "Agencies" ? "Agency" : industry.short} break-even questions</h2>
           {industryCalculatorFaq(page.key).map(([question,answer]) => <details key={question}><summary>{question}</summary><p>{answer}</p></details>)}
         </div>
-        {page.key==='restaurant'&&<aside className="tool-related" id="thai-foods-case-entry"><h2>Thai Foods: a restaurant planning case study</h2><p>Explore the $99 average table bill, the 1,476-bill monthly target and the manager’s reported daily planning workflow.</p><a href="/resources/thai-foods-restaurant-break-even-case-study/">Read the Jacksonville restaurant case study</a></aside>}<section className="industry-copy" id="next-step-checklist"><h2>Review the target before changing your plan</h2><ol><li>Record the entered unit, period and cost boundary alongside the result.</li><li>Compare required whole sales with both capacity and evidence of demand.</li><li>Run a downside case using a lower realized price or higher delivery cost. Add new commitments if the operating range changes.</li><li>Check a dated cash forecast before treating a profitable target as available cash.</li></ol>{industryInputGuidance[page.key].links.map(([label,url])=><p key={url}><a href={url}>{label}</a></p>)}<p>Method and example inputs reviewed {page.key === 'agency' ? 'November 16, 2026' : ['ecommerce','cleaning','landscaping'].includes(page.key) ? 'November 12, 2026' : 'October 13, 2026'}. <a href="/calculation-methodology/">Calculation methodology</a> · <a href="/editorial-policy/">Editorial standards and corrections</a>. The <a href={page.key === 'agency' ? 'https://openstax.org/books/principles-managerial-accounting/pages/3-2-calculate-a-break-even-point-in-units-and-dollars' : ['ecommerce','cleaning','landscaping'].includes(page.key) ? 'https://stripe.com/resources/more/how-to-calculate-the-break-even-point' : 'https://legacy.sba.gov/business-guide/plan-your-business/calculate-your-startup-costs/break-even-point'}>{page.key === 'agency' ? 'OpenStax break-even explanation' : ['ecommerce','cleaning','landscaping'].includes(page.key) ? 'Stripe break-even explanation' : 'SBA break-even explanation'}</a> covers the basic fixed-cost/contribution method; owner pay, profit targets and productive-hour checks are explicit additions in this model.</p></section>
+        {page.key==='restaurant'&&<aside className="tool-related" id="thai-foods-case-entry"><h2>Thai Foods: a restaurant planning case study</h2><p>Explore the $99 average table bill, the 1,476-bill monthly target and the manager’s reported daily planning workflow.</p><a href="/resources/thai-foods-restaurant-break-even-case-study/">Read the Jacksonville restaurant case study</a></aside>}<section className="industry-copy" id="next-step-checklist"><h2>Review the target before changing your plan</h2><ol><li>Record the entered unit, period and cost boundary alongside the result.</li><li>Compare required whole sales with both capacity and evidence of demand.</li><li>Run a downside case using a lower realized price or higher delivery cost. Add new commitments if the operating range changes.</li><li>Check a dated cash forecast before treating a profitable target as available cash.</li></ol>{industryInputGuidance[page.key].links.map(([label,url])=><p key={url}><a href={url}>{label}</a></p>)}<p>Method and example inputs reviewed {page.key === 'agency' ? 'November 16, 2026' : ['restaurant','salon','photography'].includes(page.key) ? 'December 9, 2026' : ['ecommerce','cleaning','landscaping'].includes(page.key) ? 'November 12, 2026' : 'October 13, 2026'}. <a href="/calculation-methodology/">Calculation methodology</a> · <a href="/editorial-policy/">Editorial standards and corrections</a>. The <a href={page.key === 'agency' ? 'https://openstax.org/books/principles-managerial-accounting/pages/3-2-calculate-a-break-even-point-in-units-and-dollars' : ['ecommerce','cleaning','landscaping'].includes(page.key) ? 'https://stripe.com/resources/more/how-to-calculate-the-break-even-point' : 'https://legacy.sba.gov/business-guide/plan-your-business/calculate-your-startup-costs/break-even-point'}>{page.key === 'agency' ? 'OpenStax break-even explanation' : ['ecommerce','cleaning','landscaping'].includes(page.key) ? 'Stripe break-even explanation' : 'SBA break-even explanation'}</a> covers the basic fixed-cost/contribution method; owner pay, profit targets and productive-hour checks are explicit additions in this model.</p></section>
       </section>
     </div>
   );
