@@ -10,7 +10,7 @@ import {depositTools} from './depositTools.js';
 import {reviewDiscount} from './discountReview.js';
 import {reviewPriceIncrease} from './priceIncreaseReview.js';
 import {reviewNetCashFlow} from './netCashFlowReview.js';
-import {reviewNetCashFlowCtr} from './netCashFlowCtrReview.js';
+import {reviewNetCashFlowCtr, toolCtrTitles, reviewToolTitle} from './netCashFlowCtrReview.js';
 import {reviewFoodPeriod} from './foodPeriodReview.js';
 import {reviewSalonNoShow} from './salonNoShowContent.js';
 import {applyRoasContentReview} from './roasContentReview.js';
@@ -81,3 +81,4 @@ freeTools['discount-break-even-calculator']=reviewDiscount(freeTools['discount-b
 Object.assign(freeTools,depositTools,householdTools);
 export const beforePendingTools={...freeTools};
 Object.assign(freeTools,mortgageTools,marketplaceTools,sellerAssetTools,foodTruckTools,businessExpenseTools,fundingTools,yoyTools);
+for (const slug of Object.keys(toolCtrTitles)) freeTools[slug]=reviewToolTitle(slug,freeTools[slug]);

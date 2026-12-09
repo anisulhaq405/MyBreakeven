@@ -3,14 +3,16 @@ import fs from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import {growthUpdates} from '../src/organicGrowthUpdates.js';
 import {ctrWorkedReviewDescriptions} from '../src/content/blogs/ctrReview20261209.js';
+import {toolCtrTitles} from '../src/netCashFlowCtrReview.js';
 const review=JSON.parse(await fs.readFile('docs/gsc-batch3-20261127/review.json','utf8'));
 const sitemap=await fs.readFile('dist/sitemap.xml','utf8');
 for(const p of review.pages){
  const h=await fs.readFile('dist/'+p.path+'/index.html','utf8');
  const growth=growthUpdates[p.slug];
- const title=growth?.title ? growth.title.replaceAll('&','&amp;')+' | MyBreakeven' : p.title;
+ const toolCtr=toolCtrTitles[p.slug]?.map(x=>x.replaceAll('&','&amp;'));
+ const title=toolCtr?.[0] || (growth?.title ? growth.title.replaceAll('&','&amp;')+' | MyBreakeven' : p.title);
  assert(h.includes('<title>'+title+'</title>'),p.slug+' expected title');
- assert(h.includes('name="description" content="'+(ctrWorkedReviewDescriptions[`blogs/${p.slug}`] || articleWorkedReviews[`blogs/${p.slug}`]?.description || growth?.description || p.description)+'"'),p.slug+' expected description');
+ assert(h.includes('name="description" content="'+(toolCtr?.[1] || ctrWorkedReviewDescriptions[`blogs/${p.slug}`] || articleWorkedReviews[`blogs/${p.slug}`]?.description || growth?.description || p.description)+'"'),p.slug+' expected description');
  assert(h.includes('rel="canonical" href="'+p.canonical+'"'),p.slug+' canonical');
  assert(sitemap.includes(p.canonical));assert(!/name="(?:robots|googlebot)" content="[^"]*noindex/.test(h),p.slug);
  assert.equal((h.match(/<h1\b/g)||[]).length,1,p.slug);

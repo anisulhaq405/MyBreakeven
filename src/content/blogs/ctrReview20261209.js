@@ -74,6 +74,10 @@ export const ctrGrowthTitles = {
     title: 'Average Cost per Unit Formula + Calculator',
     description: 'Average cost per unit = total cost ÷ units produced. Example: $6,000 fixed + $12 × 1,000 units = $18,000, or $18 per unit. Includes a free calculator.',
   },
+  'straight-line-depreciation': {
+    title: 'Straight-Line Depreciation: Formula + Example',
+    description: 'Straight-line depreciation = (cost − residual value) ÷ useful life. Example: ($14,000 − $2,000) ÷ 5 years = $2,400 a year, or $200 a month. Free calculator.',
+  },
   'margin-of-safety-business': {
     title: 'Margin of Safety Formula, Calculator & Example',
     description: 'Margin of safety = actual sales − break-even sales; divide by actual sales for the %. Example: $18,000 vs $12,000 break-even = $6,000 or 33.33%.',

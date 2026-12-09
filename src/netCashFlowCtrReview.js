@@ -52,3 +52,17 @@ export function reviewNetCashFlowCtr(tool) {
   originals.set(reviewed, tool);
   return reviewed;
 }
+
+// December 9, 2026: titles and descriptions for calculators ranking on pages 3-8
+// for their exact-match queries. Page content is unchanged.
+export const toolCtrTitles = {
+  'ebay-fee-calculator': ['eBay Fee Calculator & Profit Calculator (US)', 'Free eBay fee calculator: on a $100 sale, 13.6% + $0.40 = $14.00 in fees and $86.00 payout. Add your costs to see profit and your break-even price.'],
+  'break-even-roas-calculator': ['Break-Even ROAS Calculator + Formula (Free)', 'Break-even ROAS = 1 ÷ contribution margin. Example: an $80 order with $44 cost and a 3% fee keeps 42%, so break-even ROAS is 2.38×. Free calculator.'],
+};
+
+export function reviewToolTitle(slug, tool) {
+  const [title, description] = toolCtrTitles[slug];
+  const reviewed = {...tool, title, description};
+  originals.set(reviewed, tool);
+  return reviewed;
+}
