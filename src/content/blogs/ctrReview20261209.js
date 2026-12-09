@@ -91,10 +91,21 @@ export const ctrWorkedReviewDescriptions = {
   'blogs/break-even-formula-units-dollars': ctrGrowthTitles['break-even-formula-units-dollars'].description,
 };
 
+// December 9, 2026 technical audit: /calculators/ has no page of its own (it now
+// redirects to /tools/), so point this link straight at the calculator directory.
+export const ctrLinkFixes = {
+  'break-even-analysis-example': [['<a href="/calculators/">business break-even calculator</a>', '<a href="/tools/">business break-even calculator</a>']],
+};
+
 export function applyCtrReview(post) {
   const review = ctrReview[post.slug];
-  if (!review) return post;
+  const linkFixes = ctrLinkFixes[post.slug];
+  if (!review && !linkFixes) return post;
   const reviewed = {...post, ...review};
+  for (const [from, to] of linkFixes || []) {
+    if (!reviewed.html?.includes(from)) throw new Error(`Link fix not found in ${post.slug}`);
+    reviewed.html = reviewed.html.replace(from, to);
+  }
   originals.set(reviewed, post);
   return reviewed;
 }
