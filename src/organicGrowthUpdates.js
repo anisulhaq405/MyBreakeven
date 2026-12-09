@@ -3,6 +3,7 @@ import {batchTwoDate,batchTwoEditedGuideSlugs} from "./batchTwoDate.js";
 import {batchOneDate} from "./batchOneResources.js";
 import {batchOneRevisions} from "./batchOneRevisions.js";
 import {keywordIntentUpdates} from './keywordIntentUpdates.js';
+import {ctrGrowthTitles} from './content/blogs/ctrReview20261209.js';
 export const growthUpdateDate = '2026-11-28';
 
 export const growthUpdates = {
@@ -204,5 +205,6 @@ export const growthUpdates = {
     links: [['Use Amazon’s official fee estimator', 'https://sell.amazon.com/pricing/estimate'], ['Carry order contribution into your ecommerce profit model', '/blogs/ecommerce-profit-margin/']],
   },
 };
+for (const [slug, ctr] of Object.entries(ctrGrowthTitles)) Object.assign(growthUpdates[slug], ctr);
 
 export const expectedGrowthDate = (slug, currentDate) => (batchThreeBlogSlugs.has(slug) && batchThreeDate) || (batchTwoEditedGuideSlugs.has(slug) && batchTwoDate) || (batchOneRevisions[slug] && batchOneDate) || growthUpdates[slug]?.updated || (growthUpdates[slug] ? growthUpdateDate : currentDate);
