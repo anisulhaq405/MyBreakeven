@@ -53,7 +53,7 @@ const freeTools = {...baseFreeTools, [startupSlug]: presentStartupCostTool(baseF
 const calculators = {
   ...Object.fromEntries(Object.entries(freeTools).map(([slug, tool]) => [slug, [tool.title, tool.description]])),
   "cleaning-business-break-even-calculator": ["Cleaning Business Break-Even Calculator | MyBreakeven", "Calculate cleaning break-even visits, recurring clients and minimum prices with paid travel, loaded wages, owner pay and crew capacity."],
-  "landscaping-break-even-calculator": ["Landscaping Break-Even Calculator | MyBreakeven", "Calculate landscaping break-even jobs, equipment and crew costs, owner capacity and seasonal targets. Compare calendar-month and annual recovery plans."],
+  "landscaping-break-even-calculator": ["Landscaping Break-Even Analysis Calculator | MyBreakeven", "Landscaping break-even analysis: job price − job costs = contribution per job. Divide monthly costs by it. Example: $4,000 ÷ $200 = 20 jobs. Free calculator."],
   "photography-business-break-even-calculator": ["Photography Business Break-Even Calculator | MyBreakeven", "Calculate photography sessions, revenue, bookings and delivery capacity needed after editing, travel, labor, studio and marketing costs."],
   "agency-break-even-calculator": ["Agency & Freelancer Break-Even Calculator | MyBreakeven", "Calculate agency break-even clients, owner pay and delivery capacity. Include payroll, contractors, churn and new-client acquisition with worked examples."],
   "mobile-detailing-break-even-calculator": ["Mobile Detailing Break-Even Calculator | MyBreakeven", "Calculate mobile detailing jobs, revenue, bookings and technician capacity after supplies, labor, travel, equipment and marketing costs."],
