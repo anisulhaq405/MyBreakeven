@@ -58,6 +58,16 @@ export const ctrReview = {
 
 // Titles for guides that already carry an organic-growth update are changed in that record.
 export const ctrGrowthTitles = {
+  // December 9, 2026: the new calculator pages own "contribution margin calculator" and
+  // "markup calculator"; these guides keep the how-to and comparison intent.
+  'calculate-contribution-margin': {
+    title: 'Contribution Margin: How to Calculate It',
+    description: 'Calculate contribution margin per unit and as a percentage of sales. See how shipping, sales fees and unit cost change what each sale contributes.',
+  },
+  'margin-vs-markup': {
+    title: 'Margin vs Markup: Formulas and Examples',
+    description: 'Calculate markup, margin and target selling price. See why a 25% markup produces a 20% margin and which calculator inputs to use.',
+  },
   'target-profit-sales-formula': {
     title: 'Target Profit Formula: Sales Needed + Examples',
     description: 'Units needed = (fixed costs + target profit) ÷ contribution per unit. Example: ($7,500 + $3,000) ÷ $150 = 70 jobs and $16,800 sales. Free calculator included.',
@@ -95,6 +105,18 @@ export const ctrWorkedReviewDescriptions = {
 // redirects to /tools/), so point this link straight at the calculator directory.
 export const ctrLinkFixes = {
   'break-even-analysis-example': [['<a href="/calculators/">business break-even calculator</a>', '<a href="/tools/">business break-even calculator</a>']],
+  // December 9, 2026: point each guide to the new calculator that owns the "calculator" intent.
+  'calculate-contribution-margin': [['<h2', '<p class="guide-tool-link"><strong>Free calculator:</strong> Use the free <a href="/calculators/contribution-margin-calculator/">contribution margin calculator</a> to get contribution per unit, the contribution margin ratio and break-even units from your own price and costs.</p><h2']],
+  'contribution-margin-vs-gross-margin': [['<h2', '<p class="guide-tool-link"><strong>Free calculator:</strong> Use the free <a href="/calculators/contribution-margin-calculator/">contribution margin calculator</a> to check contribution per unit and the ratio for one product.</p><h2']],
+  'margin-vs-markup': [['<h2', '<p class="guide-tool-link"><strong>Free calculator:</strong> Use the free <a href="/calculators/markup-calculator/">markup calculator</a> to turn a cost and a markup or target margin into a selling price, with both percentages side by side.</p><h2']],
+  'pricing-strategies': [['<h2', '<p class="guide-tool-link"><strong>Free calculator:</strong> Use the free <a href="/calculators/markup-calculator/">markup calculator</a> to convert markup to margin and find the price for a target margin.</p><h2']],
+  'photography-pricing-packages': [['<h2', '<p class="guide-tool-link"><strong>Free calculator:</strong> Use the free <a href="/calculators/photography-cost-of-doing-business-calculator/">photography cost of doing business calculator</a> to find the minimum price per session before you build packages.</p><h2']],
+  'photography-business-profit-margin': [['<h2', '<p class="guide-tool-link"><strong>Free calculator:</strong> Use the free <a href="/calculators/photography-cost-of-doing-business-calculator/">photography cost of doing business calculator</a> to see what each session must earn to cover yearly costs and your salary.</p><h2']],
+  'ecommerce-profit-margin': [['<h2', '<p class="guide-tool-link"><strong>Free calculator:</strong> Use the free <a href="/calculators/shopify-profit-calculator/">Shopify profit calculator</a> for card fees and profit per order on your own store, or the <a href="/calculators/tiktok-shop-fee-calculator/">TikTok Shop fee calculator</a> for referral fees and creator commission.</p><h2']],
+  'how-to-price-products-for-ecommerce': [['<h2', '<p class="guide-tool-link"><strong>Free calculator:</strong> Use the free <a href="/calculators/shopify-profit-calculator/">Shopify profit calculator</a> to find the break-even product price after card fees, postage and ad cost per order.</p><h2']],
+  'break-even-multiple-products-sales-mix': [['<h2', '<p class="guide-tool-link"><strong>Free calculator:</strong> Use the free <a href="/calculators/sales-mix-break-even-calculator/">sales mix break-even calculator</a> to enter up to five products and get break-even units for each one.</p><h2']],
+  'payback-period': [['<h2', '<p class="guide-tool-link"><strong>Free calculator:</strong> Use the free <a href="/calculators/payback-period-calculator/">payback period calculator</a> for simple and discounted payback with even or uneven yearly cash flows.</p><h2']],
+  'capital-budgeting': [['<h2', '<p class="guide-tool-link"><strong>Free calculator:</strong> Use the free <a href="/calculators/payback-period-calculator/">payback period calculator</a> to see how many years an investment takes to pay back.</p><h2']],
 };
 
 export function applyCtrReview(post) {
