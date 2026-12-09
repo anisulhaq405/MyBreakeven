@@ -19,7 +19,7 @@ describe('scoped download indexing and existing-page discovery',()=>{
    'business-plan-for-business-loan','ebay-store-subscription-break-even','market-analysis-example','market-research-for-small-business','printify-etsy-profit-per-sale','salon-booth-renter-break-even','warehouse-automation-roi',
   ]);
   for(const [slug,digest] of Object.entries(before.tools)) expect(hash(restoreToolCtr(freeTools[slug])),slug).toBe(digest);
-  expect(Object.keys(freeTools).filter(slug=>!Object.hasOwn(before.tools,slug)).sort()).toEqual(['business-depreciation-calculator','business-expense-calculator','business-line-of-credit-calculator','business-loan-calculator','commercial-real-estate-loan-calculator','ebay-fee-calculator','etsy-fee-calculator','food-truck-break-even-calculator','paypal-fee-calculator','year-over-year-growth-calculator']);
+  expect(Object.keys(freeTools).filter(slug=>!Object.hasOwn(before.tools,slug)).sort()).toEqual(['business-depreciation-calculator','business-expense-calculator','business-line-of-credit-calculator','business-loan-calculator','commercial-real-estate-loan-calculator','contribution-margin-calculator','ebay-fee-calculator','etsy-fee-calculator','food-truck-break-even-calculator','markup-calculator','payback-period-calculator','paypal-fee-calculator','photography-cost-of-doing-business-calculator','sales-mix-break-even-calculator','shopify-profit-calculator','tiktok-shop-fee-calculator','year-over-year-growth-calculator']);
  });
  it('renders existing, uniquely owned contextual destinations in normal server HTML',()=>{
   expect(Object.keys(discoveryNextSteps)).toHaveLength(6);

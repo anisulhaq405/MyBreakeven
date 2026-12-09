@@ -13,6 +13,13 @@ const clusters = {
 const tools = {
   "/calculators/paypal-fee-calculator": "src/routes/SellerAssetToolRoute.jsx",
   "/calculators/business-depreciation-calculator": "src/routes/SellerAssetToolRoute.jsx",
+  "/calculators/contribution-margin-calculator": "src/routes/ProfitToolRoute.jsx",
+  "/calculators/markup-calculator": "src/routes/ProfitToolRoute.jsx",
+  "/calculators/photography-cost-of-doing-business-calculator": "src/routes/ProfitToolRoute.jsx",
+  "/calculators/tiktok-shop-fee-calculator": "src/routes/ProfitToolRoute.jsx",
+  "/calculators/shopify-profit-calculator": "src/routes/ProfitToolRoute.jsx",
+  "/calculators/sales-mix-break-even-calculator": "src/routes/ProfitToolRoute.jsx",
+  "/calculators/payback-period-calculator": "src/routes/ProfitToolRoute.jsx",
   "/calculators/etsy-fee-calculator": "src/routes/MarketplaceToolRoute.jsx",
   "/calculators/ebay-fee-calculator": "src/routes/MarketplaceToolRoute.jsx",
   "/calculators/mortgage-calculator":"src/routes/MortgageToolRoute.jsx",

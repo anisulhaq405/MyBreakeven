@@ -35,6 +35,8 @@ optimized.add('rolling-forecast-cover.webp');
 optimized.add('rolling-forecast-planning-20261023.webp');
 optimized.add('business-roi-calculator-editorial.webp');
 optimized.add('etsy-fee-calculator-feature.webp');
+// December 9, 2026 profit and pricing calculators.
+for (const name of ['contribution-margin-calculator','markup-calculator','photography-codb-calculator','tiktok-shop-fee-calculator','shopify-profit-calculator','sales-mix-break-even-calculator','payback-period-calculator']) optimized.add(`${name}-20261209.webp`);
 optimized.add('restaurant-cash-flow-forecast-editorial.webp');
 for(const slug of ['cash-flow-statement','operating-cash-flow','cash-flow-problems']) optimized.add(`${slug}-editorial-20261025.webp`);
 for (const image of Object.values(featureDeliveryAssets)) optimized.add(image.split('/').pop());

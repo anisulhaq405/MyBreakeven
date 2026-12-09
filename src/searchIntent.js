@@ -12,6 +12,13 @@ export const industryIntent = [
 ];
 
 export const decisionIntent = [
+  ["contribution-margin-calculator", "contribution margin calculator per unit and ratio", ["calculate-contribution-margin","contribution-margin-vs-gross-margin"]],
+  ["markup-calculator", "markup calculator and markup to margin conversion", ["margin-vs-markup","pricing-strategies"]],
+  ["photography-cost-of-doing-business-calculator", "photography cost of doing business per session", ["photography-pricing-packages","photography-business-profit-margin"]],
+  ["tiktok-shop-fee-calculator", "US TikTok Shop referral fee, creator commission and profit per order", ["ecommerce-profit-margin"]],
+  ["shopify-profit-calculator", "Shopify payment fees and profit per order", ["how-to-price-products-for-ecommerce","ecommerce-profit-margin"]],
+  ["sales-mix-break-even-calculator", "sales mix break-even for multiple products", ["break-even-multiple-products-sales-mix"]],
+  ["payback-period-calculator", "simple and discounted payback period", ["payback-period","capital-budgeting"]],
   ["business-loan-calculator", "Fixed-rate business term loan payments and costs", ["business-plan-for-business-loan"]],
   ["business-line-of-credit-calculator", "Dated business credit draws and daily interest", ["working-capital-loans"]],
   ["commercial-real-estate-loan-calculator", "Property loan payment, balloon and coverage", ["business-loans"]],

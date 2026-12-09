@@ -35,6 +35,7 @@ export function calculatorCardCopy(slug, tool) {
  if (tool.mode === 'paypalFee') return [tool.intro, 'Estimate PayPal fees'];
  if (tool.mode === 'businessDepreciation') return [tool.intro, 'Build a depreciation schedule'];
  if (tool.mode === 'marketplace') return [tool.intro, 'Calculate seller fees'];
+ if (tool.mode === 'profitTool') return [tool.intro, tool.kind === 'tiktok' || tool.kind === 'shopify' ? 'Calculate fees and profit' : 'Open the calculator'];
  if (slug === 'debt-to-income-calculator') return ['Compare monthly debt payments with gross income, with rent shown separately.', 'Check debt to income'];
  if (slug === 'prorated-rent-calculator') return ['Work out partial-month rent using the selected dates and day-count method.', 'Calculate prorated rent'];
  const [summary, action] = copy[tool.mode] || [tool.intro, 'Build my break-even plan'];
