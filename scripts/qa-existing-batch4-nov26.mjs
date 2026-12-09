@@ -1,3 +1,4 @@
+import {ctrReview} from '../src/content/blogs/ctrReview20261209.js';
 import fs from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import {beforePendingBlogPosts as blogPosts,beforeBatch4BlogPosts} from '../src/content/blogs/index.js';
@@ -11,7 +12,7 @@ for(const [i,p] of blogPosts.entries()){
  const path='/blogs/'+p.slug+'/',html=await fs.readFile('dist'+path+'index.html','utf8');
  for(const k of ['slug','title','seoTitle','published','image','calculatorSlug','tag','cluster'])assert.deepEqual(p[k],old[k]);
  assert.equal(p.modified,'2026-11-26');assert.equal((html.match(/<h1\b/g)||[]).length,1);assert(html.includes(`rel="canonical" href="https://mybreakeven.com${path}"`));
- assert(sitemap.includes(`<loc>https://mybreakeven.com${path}</loc><lastmod>2026-11-26</lastmod>`));assert(index.documents.some(d=>d.url===path&&d.summary===p.metaDescription));
+ assert(sitemap.includes(`<loc>https://mybreakeven.com${path}</loc><lastmod>2026-11-26</lastmod>`));assert(index.documents.some(d=>d.url===path&&d.summary===(ctrReview[p.slug]?.metaDescription||p.metaDescription)));
  const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(ids.length,new Set(ids).size,p.slug);
  for(const [id] of p.sectionLinks)assert(ids.includes(id),id);
  const graph=JSON.parse(html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)[1]);

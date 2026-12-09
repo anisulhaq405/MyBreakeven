@@ -73,57 +73,73 @@ export const ctrReview = {
     modified: ctrReviewDate,
     answerHtml: '<h2 id="review-answer-how-much-does-it-cost-to-start-a-marketing-agency">How much does it cost to start a marketing agency?</h2><p><strong>A solo digital marketing agency working from home can launch with a few thousand dollars. In our example budgets, one-time costs are $2,500 to $6,300.</strong> The bigger number is the monthly cost: software, insurance, bookkeeping and your own pay, which you must cover every month until clients pay enough.</p><div class="article-table-scroll" role="region" aria-label="Marketing agency startup cost examples" tabindex="0"><table><caption>Example budgets (USD); monthly costs include owner pay</caption><thead><tr><th scope="col">Agency type</th><th scope="col">One-time startup cost</th><th scope="col">Monthly costs</th><th scope="col">Monthly sales needed to break even</th></tr></thead><tbody><tr><th scope="row">Solo specialist, home office</th><td>$2,500</td><td>$3,820</td><td>$4,022</td></tr><tr><th scope="row">Solo with coworking desk</th><td>$3,200</td><td>$5,450</td><td>$6,056</td></tr><tr><th scope="row">Remote full-service</th><td>$4,500</td><td>$6,120</td><td>$7,200</td></tr><tr><th scope="row">One employee and workspace</th><td>$6,300</td><td>$14,150</td><td>$17,688</td></tr></tbody></table></div><p>Monthly sales needed = monthly costs ÷ the share of each sale you keep after contractors and other delivery costs (80% to 95% in these examples). Keep 2 to 3 months of costs in cash as well, because clients often pay 30 days after the work.</p><p>These are example budgets, not survey averages; get quotes for your own setup. If you hire, the U.S. Bureau of Labor Statistics lists a <a href="https://www.bls.gov/ooh/business-and-financial/market-research-analysts.htm">median pay of $78,760 a year for market research analysts and marketing specialists</a> (May 2025). The SBA explains how to <a href="https://www.sba.gov/business-guide/plan-your-business/calculate-your-startup-costs">separate one-time and monthly startup costs</a>. To see what the agency keeps once it runs, read the <a href="/blogs/agency-profit-margin/">marketing agency profit margin guide</a>.</p>',
   },
+  // Priority 2 review: Search Console positions 4-15 with 33-128 impressions and no clicks.
+  // Titles lead with the searched phrase; descriptions give the page's own worked answer.
+  'photography-cost-per-session-editing': {
+    seoTitle: 'Photography Cost per Session (With Editing)',
+    metaDescription: 'A $650 photo session with $180 of costs leaves $470, but takes 8 hours with editing. See your real cost per session and how many sessions cover your bills.',
+  },
+  'landscaping-job-costing-estimate-vs-actual': {
+    seoTitle: 'Landscaping Job Costing: Formula + Example',
+    metaDescription: 'Job cost = crew labor + materials + equipment + disposal + travel + overhead. Example: a $2,400 job ran $307 over budget, cutting margin from 22.8% to 10%.',
+  },
+  'operating-leverage-small-business': {
+    seoTitle: 'Operating Leverage Formula (DOL) + Example',
+    metaDescription: 'DOL = contribution ÷ operating profit. Example: $14,400 ÷ $2,400 = 6, so 10% more sales raises profit by 60%, from $2,400 to $3,840. Simple steps and limits.',
+  },
+  'present-value-vs-future-value': {
+    seoTitle: 'Present vs Future Value: Formulas + Example',
+    metaDescription: 'FV = PV × (1 + r)^n and PV = FV ÷ (1 + r)^n. Example: $10,000 today at 5% grows to $11,025 in 2 years, and $11,025 in 2 years is worth $10,000 today.',
+  },
+  'break-even-analysis-example': {
+    seoTitle: 'Break-Even Analysis Example (Step by Step)',
+    metaDescription: 'Simple break-even example: $40 price − $16 variable cost = $24 per unit. $12,000 fixed costs ÷ $24 = 500 units, or $20,000 in sales. Free Excel template.',
+  },
+  'cleaning-business-monthly-expenses': {
+    seoTitle: 'Cleaning Business Monthly Expenses + Template',
+    metaDescription: 'List monthly cleaning business expenses: payroll, supplies, travel, insurance and owner pay. Example: a $180 visit leaves $108, so 40 visits cover the month.',
+  },
+  'restaurant-delivery-app-commission-profit-per-order': {
+    seoTitle: 'Delivery App Fees: Restaurant Profit per Order',
+    metaDescription: 'Example: a $30 delivery app order pays $7.50 commission (25%). After food, packaging, labor, promos and remakes, $6 is left (20%). Check your own orders.',
+  },
+  'how-much-does-it-cost-to-start-a-photography-business': {
+    seoTitle: 'Photography Business Startup Costs + Budget',
+    metaDescription: 'Example portrait budget: $6,550 setup + $1,790 cash cushion = $8,340. Already own a camera, lenses and computer? You need $3,240. See the full cost list.',
+  },
+  'restaurant-covers-per-night-break-even': {
+    seoTitle: 'How Many Covers to Break Even per Night?',
+    metaDescription: 'Covers per night = monthly fixed costs ÷ profit per guest ÷ nights open. Example: $24,000 ÷ $22.80 ÷ 26 nights = 41 covers a night to break even.',
+  },
+  'restaurant-labor-cost-percentage': {
+    seoTitle: 'Restaurant Labor Cost %: Formula + Example',
+    metaDescription: 'Labor cost % = total labor cost ÷ net sales × 100. Example: $16,000 wages + $2,000 payroll taxes and benefits = $18,000 ÷ $60,000 sales = 30%.',
+  },
+  'landscaping-plant-warranty-cost': {
+    seoTitle: 'Landscaping Plant Warranty Cost: How to Budget',
+    metaDescription: 'Plant warranty allowance = expected replacements × full cost per plant + return-visit costs − supplier credits. Includes a claims record you can copy and use.',
+  },
+  'ecommerce-orders-per-day-profitable': {
+    seoTitle: 'How Many Orders per Day to Be Profitable?',
+    metaDescription: 'Orders needed = (fixed costs + owner pay) ÷ profit per order. Example: ($36,000 + $60,000) ÷ $28 = 3,429 orders a year, about 9.4 a day or 14 per shipping day.',
+  },
+  'mobile-detailing-business-startup-cost': {
+    seoTitle: 'Mobile Detailing Startup Cost: 3 Budgets',
+    metaDescription: 'Example budgets: $13,000 with your own vehicle, $15,900 with a financed van and $36,000 for a two-person team. See the cost list and jobs needed each month.',
+  },
+  'how-much-does-it-cost-to-start-an-ecommerce-store': {
+    seoTitle: 'Cost to Start an Online Store: 2 Examples',
+    metaDescription: 'Example: adding online sales to an existing shop needs about $1,515. A new store with its own stock needs $4,600 before a cash reserve. See the full checklist.',
+  },
+  'ebitda-vs-net-income-vs-cash-flow': {
+    seoTitle: 'EBITDA vs Net Income vs Cash Flow: Example',
+    metaDescription: 'EBITDA is earnings before interest, tax, depreciation and amortization. Example: $130,000 EBITDA, $80,000 net income and $70,000 operating cash flow.',
+  },
 };
 
-// Titles for guides that already carry an organic-growth update are changed in that record.
-export const ctrGrowthTitles = {
-  // December 9, 2026: the new calculator pages own "contribution margin calculator" and
-  // "markup calculator"; these guides keep the how-to and comparison intent.
-  'calculate-contribution-margin': {
-    title: 'Contribution Margin: How to Calculate It',
-    description: 'Calculate contribution margin per unit and as a percentage of sales. See how shipping, sales fees and unit cost change what each sale contributes.',
-  },
-  'margin-vs-markup': {
-    title: 'Margin vs Markup: Formulas and Examples',
-    description: 'Calculate markup, margin and target selling price. See why a 25% markup produces a 20% margin and which calculator inputs to use.',
-  },
-  'target-profit-sales-formula': {
-    title: 'Target Profit Formula: Sales Needed + Examples',
-    description: 'Units needed = (fixed costs + target profit) ÷ contribution per unit. Example: ($7,500 + $3,000) ÷ $150 = 70 jobs and $16,800 sales. Free calculator included.',
-  },
-  'break-even-formula-units-dollars': {
-    title: 'Break-Even Formula: Units, Dollars + Examples',
-    description: 'Units = fixed costs ÷ (price − variable cost). Sales dollars = fixed costs ÷ contribution margin ratio. Example: $12,000 ÷ $20 = 600 units, or ÷ 0.40 = $30,000.',
-  },
-  'fixed-vs-variable-costs': {
-    title: 'Fixed vs Variable Costs: Formulas + Examples',
-    description: 'Variable cost per unit = total variable cost ÷ units. Fixed cost = total cost − variable cost. Example: $6,480 ÷ 80 = $81 per unit; $9,680 − $6,480 = $3,200.',
-  },
-  'average-cost-per-unit': {
-    title: 'Average Cost per Unit Formula + Calculator',
-    description: 'Average cost per unit = total cost ÷ units produced. Example: $6,000 fixed + $12 × 1,000 units = $18,000, or $18 per unit. Includes a free calculator.',
-  },
-  'straight-line-depreciation': {
-    title: 'Straight-Line Depreciation: Formula + Example',
-    description: 'Straight-line depreciation = (cost − residual value) ÷ useful life. Example: ($14,000 − $2,000) ÷ 5 years = $2,400 a year, or $200 a month. Free calculator.',
-  },
-  'cafe-opening-costs': {
-    title: 'Cost of Opening a Café + Monthly Expenses',
-    description: 'Example café: $40,000 to open, $50,000 with a cash cushion and $15,000 a month in fixed costs. See the monthly expense list and orders needed to break even.',
-    updated: ctrReviewDate,
-  },
-  'margin-of-safety-business': {
-    title: 'Margin of Safety Formula, Calculator & Example',
-    description: 'Margin of safety = actual sales − break-even sales; divide by actual sales for the %. Example: $18,000 vs $12,000 break-even = $6,000 or 33.33%.',
-  },
-};
+export {ctrGrowthTitles, ctrWorkedReviewDescriptions} from './ctrGrowthTitles20261209.js';
 
 const originals = new WeakMap();
-
-// The worked-review layer sets the final meta description for these guides.
-export const ctrWorkedReviewDescriptions = {
-  'blogs/break-even-formula-units-dollars': ctrGrowthTitles['break-even-formula-units-dollars'].description,
-};
 
 // December 9, 2026 technical audit: /calculators/ has no page of its own (it now
 // redirects to /tools/), so point this link straight at the calculator directory.

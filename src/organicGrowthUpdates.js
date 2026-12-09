@@ -3,7 +3,7 @@ import {batchTwoDate,batchTwoEditedGuideSlugs} from "./batchTwoDate.js";
 import {batchOneDate} from "./batchOneResources.js";
 import {batchOneRevisions} from "./batchOneRevisions.js";
 import {keywordIntentUpdates} from './keywordIntentUpdates.js';
-import {ctrGrowthTitles} from './content/blogs/ctrReview20261209.js';
+import {ctrGrowthTitles} from './content/blogs/ctrGrowthTitles20261209.js';
 export const growthUpdateDate = '2026-11-28';
 
 export const growthUpdates = {

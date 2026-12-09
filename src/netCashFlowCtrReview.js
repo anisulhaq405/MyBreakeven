@@ -56,6 +56,9 @@ export function reviewNetCashFlowCtr(tool) {
 // December 9, 2026: titles and descriptions for calculators ranking on pages 3-8
 // for their exact-match queries. Page content is unchanged.
 export const toolCtrTitles = {
+  // December 9, 2026 Priority 2: page-1 calculators with no clicks.
+  'detailing-chemical-cost-calculator': ['Detailing Chemical Cost per Car Calculator | MyBreakeven', 'Chemical cost per car = bottle cost ÷ usable cars. Example: a $40 bottle mixed 9:1, 500 mL per car with 10% waste = $2.22 per car, or 18 cars per bottle.'],
+  'price-increase-calculator': ['Price Increase Calculator: Sales You Can Lose | MyBreakeven', 'Free price increase calculator. Example: raise a $100 price 10% with $60 costs and a 3% fee, and you can lose 20 of 100 sales and keep the same profit.'],
   'ebay-fee-calculator': ['eBay Fee Calculator & Profit Calculator (US)', 'Free eBay fee calculator: on a $100 sale, 13.6% + $0.40 = $14.00 in fees and $86.00 payout. Add your costs to see profit and your break-even price.'],
   'break-even-roas-calculator': ['Break-Even ROAS Calculator + Formula (Free)', 'Break-even ROAS = 1 ÷ contribution margin. Example: an $80 order with $44 cost and a 3% fee keeps 42%, so break-even ROAS is 2.38×. Free calculator.'],
 };
