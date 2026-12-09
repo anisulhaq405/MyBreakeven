@@ -13,3 +13,16 @@ export const editorialTeamAuthor = {
   name: editorialTeam.name,
   url: 'https://mybreakeven.com' + editorialTeam.path,
 };
+
+// Guides are credited to the founder (decision 2026-12-09). The Person entity is defined on /founder/.
+export const founderAuthor = {
+  name: 'Anis Ul Haq',
+  path: '/founder/',
+};
+
+export const founderAuthorSchema = {
+  '@type': 'Person',
+  '@id': 'https://mybreakeven.com/founder/#person',
+  name: founderAuthor.name,
+  url: 'https://mybreakeven.com' + founderAuthor.path,
+};
