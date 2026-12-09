@@ -9,7 +9,7 @@ const topics = [
   ["Break-even", "break-even"],
   ["Pricing guides", "pricing-profitability"],
   ["Startup costs", "business-launch"],
-  ["Profit margins", "pricing-profitability"],
+  ["Cash flow", "cash-inventory"],
 ];
 
 export default function HomeBlogShowcase() {
