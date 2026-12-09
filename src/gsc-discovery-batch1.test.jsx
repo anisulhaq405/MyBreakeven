@@ -1,4 +1,5 @@
 import React from 'react';
+import {restoreToolCtr} from './netCashFlowCtrReview.js';
 import {describe,it,expect} from 'vitest';
 import {renderToStaticMarkup} from 'react-dom/server';
 import {readFileSync} from 'node:fs';
@@ -17,7 +18,7 @@ describe('scoped download indexing and existing-page discovery',()=>{
   expect(blogPosts.filter(p=>!Object.hasOwn(before.articles,p.slug)).map(p=>p.slug).sort()).toEqual([
    'business-plan-for-business-loan','ebay-store-subscription-break-even','market-analysis-example','market-research-for-small-business','printify-etsy-profit-per-sale','salon-booth-renter-break-even','warehouse-automation-roi',
   ]);
-  for(const [slug,digest] of Object.entries(before.tools)) expect(hash(freeTools[slug]),slug).toBe(digest);
+  for(const [slug,digest] of Object.entries(before.tools)) expect(hash(restoreToolCtr(freeTools[slug])),slug).toBe(digest);
   expect(Object.keys(freeTools).filter(slug=>!Object.hasOwn(before.tools,slug)).sort()).toEqual(['business-depreciation-calculator','business-expense-calculator','business-line-of-credit-calculator','business-loan-calculator','commercial-real-estate-loan-calculator','ebay-fee-calculator','etsy-fee-calculator','food-truck-break-even-calculator','paypal-fee-calculator','year-over-year-growth-calculator']);
  });
  it('renders existing, uniquely owned contextual destinations in normal server HTML',()=>{

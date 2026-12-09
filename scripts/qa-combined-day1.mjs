@@ -1,3 +1,4 @@
+import {restoreToolCtr} from '../src/netCashFlowCtrReview.js';
 import fs from'node:fs/promises';
 import assert from'node:assert/strict';
 import sharp from'sharp';
@@ -7,7 +8,7 @@ import{blogPostMap}from'../src/testSupport/fiveReviewHistoricalView.js';
 import{freeTools}from'../src/freeTools.js';
 const before=JSON.parse(await fs.readFile('docs/combined-day1/baseline.json','utf8')),hash=x=>createHash('sha256').update(JSON.stringify(x)).digest('hex');
 for(const x of before.blogs)assert.equal(hash(blogPostMap[x.slug]),x.hash,x.slug);
-for(const x of before.tools)assert.equal(hash(freeTools[x.slug]),x.hash,x.slug);
+for(const x of before.tools)assert.equal(hash(restoreToolCtr(freeTools[x.slug])),x.hash,x.slug);
 const sitemap=await fs.readFile('dist/sitemap.xml','utf8'),report=[];
 for(const [slug,p,kind]of [...posts.map(p=>[p.slug,p,'blogs']),...['cd-calculator','apy-calculator'].map(s=>[s,freeTools[s],'calculators'])]){
  const url=`https://mybreakeven.com/${kind}/${slug}/`,h=await fs.readFile(`dist/${kind}/${slug}/index.html`,'utf8');
