@@ -4,6 +4,7 @@ import {renderToStaticMarkup} from 'react-dom/server';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {blogPosts,blogPostMap} from './content/blogs/index.js';
+import {restoreCtrReview} from './content/blogs/ctrReview20261209.js';
 import {freeTools} from './freeTools.js';
 import {guideTopic} from './novemberTopics.js';
 import DiscoveryNextStep,{discoveryNextSteps,discoveryNextStep} from './DiscoveryNextStep.jsx';
@@ -12,7 +13,7 @@ const hash=p=>createHash('sha256').update(JSON.stringify(p)).digest('hex');
 describe('scoped download indexing and existing-page discovery',()=>{
  it('preserves every normalized article and tool, including dates, assets, formulas and original examples',()=>{
   const before=JSON.parse(readFileSync('docs/gsc-batch1-20261127/baseline.json','utf8'));
-  for(const [slug,digest] of Object.entries(before.articles)) expect(hash(blogPostMap[slug]),slug).toBe(digest);
+  for(const [slug,digest] of Object.entries(before.articles)) expect(hash(restoreCtrReview(blogPostMap[slug])),slug).toBe(digest);
   expect(blogPosts.filter(p=>!Object.hasOwn(before.articles,p.slug)).map(p=>p.slug).sort()).toEqual([
    'business-plan-for-business-loan','ebay-store-subscription-break-even','market-analysis-example','market-research-for-small-business','printify-etsy-profit-per-sale','salon-booth-renter-break-even','warehouse-automation-roi',
   ]);

@@ -1,4 +1,5 @@
 import {restorePendingClose} from './content/blogs/pendingCloseReview.js';
+import {restoreCtrReview} from './content/blogs/ctrReview20261209.js';
 import {restoreExistingBatch4} from './content/blogs/existingBatch4November26.js';
 import {restoreBreakevenCore} from './content/blogs/breakevenCoreNovember24.js';
 import {restoreExistingBatch2} from './content/blogs/existingBatch2November24.js';
@@ -19,11 +20,11 @@ const baseline=JSON.parse(readFileSync('docs/november-clusters/baseline.json'));
 describe('November topic organization and discovery',()=>{
  it('preserves all 215 article records, including content, dates, metadata, URLs and images',()=>{
   expect(blogPosts).toHaveLength(250);expect(baseline).toHaveLength(215);
-  for(const b of baseline)if(!['restaurant-budgeting','fixed-vs-variable-costs','lower-break-even-point','margin-vs-markup','landscaping-business-profit-margin','agency-profit-margin'].includes(b.slug))expect(createHash('sha256').update(JSON.stringify(restoreFiveReview(restoreGscReview(restoreFourReview(restoreExistingBatch1(restoreExistingBatch2(restoreBreakevenCore(restoreExistingBatch4(restorePendingClose(blogPostMap[b.slug])))))))))).digest('hex'),b.slug).toBe(b.sha256);
+  for(const b of baseline)if(!['restaurant-budgeting','fixed-vs-variable-costs','lower-break-even-point','margin-vs-markup','landscaping-business-profit-margin','agency-profit-margin'].includes(b.slug))expect(createHash('sha256').update(JSON.stringify(restoreFiveReview(restoreGscReview(restoreFourReview(restoreExistingBatch1(restoreExistingBatch2(restoreBreakevenCore(restoreExistingBatch4(restorePendingClose(restoreCtrReview(blogPostMap[b.slug]))))))))))).digest('hex'),b.slug).toBe(b.sha256);
  });
  it('assigns each guide exactly one real subject owner and covers all November publications and updates',()=>{
   const slugs=allGuideTopics.flatMap(t=>t.slugs);expect(slugs).toHaveLength(250);expect(new Set(slugs).size).toBe(250);
-  expect(businessTopics).toHaveLength(15);expect(novemberGuides).toHaveLength(179);
+  expect(businessTopics).toHaveLength(15);expect(novemberGuides).toHaveLength(180); // +1: cash-flow-break-even-vs-profit-break-even updated 2026-12-09
   expect(novemberGuides.filter(p=>p.published.startsWith('2026-11-'))).toHaveLength(81);
   for(const s of slugs)expect(blogPostMap[s],s).toBeDefined();for(const p of novemberGuides)expect(guideTopic(p.slug),p.slug).toBeDefined();
  });
