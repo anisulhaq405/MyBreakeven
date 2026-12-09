@@ -37,6 +37,23 @@ export const ctrReview = {
     seoTitle: 'OCI vs AOCI: Other Comprehensive Income',
     metaDescription: 'OCI: gains and losses outside net income. AOCI: their running total in equity. Example: $9,800 net income + $800 OCI = $10,600 comprehensive income.',
   },
+  // Quick wins (Search Console positions 12-20).
+  'absorption-vs-variable-costing': {
+    seoTitle: 'Absorption vs Variable Costing: Example',
+    metaDescription: 'Absorption costing puts fixed factory overhead into inventory; variable costing expenses it. Example: 200 unsold units × $6 = $1,200 more absorption profit.',
+    modified: ctrReviewDate,
+    answerHtml: '<h2 id="answer-summary">What is the difference between absorption and variable costing?</h2><p><strong>Absorption costing</strong> counts fixed factory overhead as part of each product\'s cost, so some of it stays in unsold inventory. <strong>Variable costing</strong> counts only variable production costs in the product and expenses all fixed factory overhead in the month.</p><p>In the example, fixed overhead is $6,000 for 1,000 units, or $6 per unit. In month 1, 800 units are sold and 200 stay in stock. Absorption profit is $6,600 and variable profit is $5,400. The $1,200 gap is 200 unsold units × $6.</p><p><strong>Simple rule:</strong> if you make more than you sell, absorption profit is higher. If you sell more than you make, variable profit is higher.</p>',
+  },
+  'marginal-cost': {
+    seoTitle: 'How to Calculate Marginal Cost (Formula)',
+    metaDescription: 'Marginal cost = change in total cost ÷ change in output. Example: cost rises from $8,400 to $9,300 when output goes from 200 to 250 units, so $900 ÷ 50 = $18.',
+    modified: ctrReviewDate,
+    answerHtml: '<h2 id="answer-summary">How do you calculate marginal cost?</h2><p><strong>Marginal cost = change in total cost ÷ change in output.</strong></p><ol><li>Write down total cost before and after the change.</li><li>Write down units made before and after.</li><li>Divide the cost change by the unit change.</li></ol><p>Example: total cost rises from $8,400 to $9,300 when output goes from 200 to 250 units. That is $900 ÷ 50 = <strong>$18 per extra unit</strong>.</p><p>Watch for capacity steps. Going from 300 to 320 units needs $1,200 of extra capacity, so cost rises $1,560 and marginal cost jumps to $1,560 ÷ 20 = <strong>$78</strong>.</p>',
+  },
+  'market-analysis-example': {
+    seoTitle: 'Market Analysis Example: Step-by-Step Table',
+    metaDescription: 'A simple market analysis example: 2,400 local businesses, 600 reachable, 48 buyers, 72 orders and $10,080 of monthly sales. Copy the steps for your plan.',
+  },
 };
 
 // Titles for guides that already carry an organic-growth update are changed in that record.
