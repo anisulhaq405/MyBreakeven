@@ -1,6 +1,7 @@
 import React, {useState} from 'react';
 import CurrencySelector from './CurrencySelector.jsx';
 import FreeToolGuide from './FreeToolGuide.jsx';
+import CalculatorQuickAnswer from './CalculatorQuickAnswer.jsx';
 import {fundingDefaults, fundingSlugs} from './fundingTools.js';
 import {amortizeFunding, creditFunding, propertyFunding} from './fundingCalculations.js';
 import {responsiveFeatureProps} from './responsiveFeatureImages.js';
@@ -37,7 +38,7 @@ export default function FundingCalculator({tool,slug}) {
   ];
   return <article className="free-tool-page startup-cost-page" style={tool.theme}>
     <nav className="tool-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/tools/">Business calculators</a> / Funding</nav>
-    <section className="sc-hero" aria-labelledby="funding-title"><h1 id="funding-title">{tool.name}</h1><p>{tool.intro}</p></section>
+    <section className="sc-hero" aria-labelledby="funding-title"><h1 id="funding-title">{tool.name}</h1><p>{tool.intro}</p></section><CalculatorQuickAnswer slug={slug}/>
     <div className="sc-layout"><section><h2>Financing inputs</h2>
       <CurrencySelector value={currency} onChange={setCurrency}/>
       <fieldset><legend>{credit?'Credit line and accrual period':'Loan terms'}</legend>

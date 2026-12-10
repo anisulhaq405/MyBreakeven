@@ -2,6 +2,7 @@ import {calculatorFeatureCovers} from './calculatorFeatureCovers.js';
 import React, {useState} from 'react';
 import {dateLabel} from './authorityResources.js';
 import FreeToolGuide from './FreeToolGuide.jsx';
+import CalculatorQuickAnswer from './CalculatorQuickAnswer.jsx';
 import {paypalRates, paypalEstimate, depreciationSchedule} from './sellerAssetCalculations.js';
 import {responsiveFeatureProps} from './responsiveFeatureImages.js';
 import './marketplace-tool.css';
@@ -102,6 +103,7 @@ export default function SellerAssetCalculator({tool, slug}) {
       <p><time dateTime={tool.reviewed}>Published {dateLabel(tool.reviewed)}</time></p>
       <p>{tool.intro}</p>
     </section>
+    <CalculatorQuickAnswer slug={slug}/>
     {tool.mode === 'paypalFee' ? <PayPalForm/> : <DepreciationForm/>}
     <figure className="tool-image"><img {...responsiveFeatureProps(cover.image)} src={cover.image} alt={cover.alt} width="1200" height="675" loading="lazy"/></figure>
     <FreeToolGuide tool={tool} slug={slug}/>

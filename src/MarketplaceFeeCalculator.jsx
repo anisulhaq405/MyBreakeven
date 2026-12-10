@@ -2,6 +2,7 @@ import React, {useMemo, useState} from 'react';
 import './marketplace-tool.css';
 import {dateLabel} from './authorityResources.js';
 import FreeToolGuide from './FreeToolGuide.jsx';
+import CalculatorQuickAnswer from './CalculatorQuickAnswer.jsx';
 import {calculateMarketplace, digitalMarketplaceDefaults, ebayRates, marketplaceDefaults} from './marketplaceFeeEngine.js';
 import {responsiveFeatureProps} from './responsiveFeatureImages.js';
 
@@ -44,6 +45,7 @@ export default function MarketplaceFeeCalculator({tool, slug}) {
         <p><strong>Scope</strong> US domestic sale · USD · one item per checkout</p>
         <p><a href="#marketplace-inputs">Enter your order</a> · <a href="#marketplace-formula">Fee formula</a> · <a href="#marketplace-example">Worked example</a></p>
       </div>
+      <CalculatorQuickAnswer slug={slug}/>
       <div className="tool-workspace" id="marketplace-inputs">
         <section className="tool-panel">
           <h2>Your sale and seller costs</h2>
