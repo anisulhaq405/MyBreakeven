@@ -61,6 +61,17 @@ export const toolCtrTitles = {
   'price-increase-calculator': ['Price Increase Calculator: Sales You Can Lose | MyBreakeven', 'Free price increase calculator. Example: raise a $100 price 10% with $60 costs and a 3% fee, and you can lose 20 of 100 sales and keep the same profit.'],
   'ebay-fee-calculator': ['eBay Fee Calculator & Profit Calculator (US)', 'Free eBay fee calculator: on a $100 sale, 13.6% + $0.40 = $14.00 in fees and $86.00 payout. Add your costs to see profit and your break-even price.'],
   'break-even-roas-calculator': ['Break-Even ROAS Calculator + Formula (Free)', 'Break-even ROAS = 1 ÷ contribution margin. Example: an $80 order with $44 cost and a 3% fee keeps 42%, so break-even ROAS is 2.38×. Free calculator.'],
+  // December 10, 2026 on-page review: descriptions were 161-168 characters, so Google cut
+  // the last words. Titles are unchanged; descriptions only lose a few words.
+  'debt-to-income-calculator': ['Debt-to-Income Calculator: DTI & Payment Scope | MyBreakeven', 'Calculate selected monthly debt payments divided by gross income. Control housing scope, convert income periods and test an extra monthly payment.'],
+  'cash-flow-forecast-template': ['Cash Flow Forecast Template: 13 Weeks | MyBreakeven', 'Build a free 13-week cash flow forecast from dated receipts and payments. Test late collections, see reserve gaps and download an Excel template.'],
+  'hair-color-product-cost-calculator': ['Hair Color Product Cost Calculator | MyBreakeven', 'Hair color product cost per service and mixed-product waste. Calculate with your own costs, see a checked example and use it in your break-even plan.'],
+  'etsy-fee-calculator': ['Etsy Fee Calculator: Seller Profit & Break-Even Price', 'Calculate US Etsy fees and profit for physical products or digital downloads. Include listing fees, Etsy Payments and Offsite Ads, then find your target price.'],
+  'lawn-route-profit-calculator': ['Lawn Route Profit Calculator | MyBreakeven', 'Lawn care route profit per hour after crew and driving costs. Calculate with your own costs, see a checked example and use it in your break-even plan.'],
+  'ecommerce-return-cost-calculator': ['Ecommerce Return Cost Calculator | MyBreakeven', 'Ecommerce return allowance per order with inventory recovery. Calculate with your own costs, see a checked example and use it in your break-even plan.'],
+  'cd-calculator': ['CD Calculator: Compare Interest & Maturity | MyBreakeven', 'Compare two fixed-term deposit assumptions using APY or nominal interest, matching term and deposit. See maturity value, interest and a downloadable record.'],
+  'cleaning-contract-profit-calculator': ['Cleaning Contract Profit Calculator | MyBreakeven', 'Commercial cleaning contract profit after labor and overhead. Calculate with your own costs, see a checked example and use it in your break-even plan.'],
+  'prorated-rent-calculator': ['Prorated Rent Calculator: Days & Methods | MyBreakeven', 'Calculate partial-month rent with inclusive calendar dates. Compare actual-month, fixed 30-day and 365-day daily rates and download a values record.'],
 };
 
 export function reviewToolTitle(slug, tool) {

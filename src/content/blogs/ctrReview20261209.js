@@ -2,7 +2,7 @@
 // with hundreds of impressions and no clicks. Titles and descriptions now lead with the
 // formula and the worked-example answer already on each page. Two guides gain an answer box.
 import {oldPagesReview, oldPagesLinkFixes} from './oldPagesReview20261210.js';
-import {onPageHeadingFixes, industrySourceFixes} from './onPageReview20261210.js';
+import {onPageHeadingFixes, industrySourceFixes, industrySourceAppends} from './onPageReview20261210.js';
 
 export const ctrReviewDate = '2026-12-09';
 
@@ -205,7 +205,8 @@ for (const [slug, fixes] of [...Object.entries(onPageHeadingFixes), ...Object.en
 export function applyCtrReview(post) {
   const review = ctrReview[post.slug];
   const linkFixes = ctrLinkFixes[post.slug];
-  if (!review && !linkFixes) return post;
+  const sourceAppend = industrySourceAppends[post.slug];
+  if (!review && !linkFixes && !sourceAppend) return post;
   const {faqAdd, ...fields} = review || {};
   const reviewed = {...post, ...fields};
   if (faqAdd) reviewed.faq = [...(post.faq || []), ...faqAdd];
@@ -213,6 +214,7 @@ export function applyCtrReview(post) {
     if (!reviewed.html?.includes(from)) throw new Error(`Link fix not found in ${post.slug}`);
     reviewed.html = reviewed.html.replace(from, to);
   }
+  if (sourceAppend) reviewed.queryReviewHtml = (post.queryReviewHtml || '') + sourceAppend;
   originals.set(reviewed, post);
   return reviewed;
 }
