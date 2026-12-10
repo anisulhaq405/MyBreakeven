@@ -127,3 +127,12 @@ export const industrySourceSlugs = {
   'Mobile Detailing': ['mobile-detailing-break-even', 'mobile-detailing-travel-fee', 'car-detailing-prices-list', 'is-mobile-detailing-profitable', 'ceramic-coating-profit-margin', 'how-many-detailing-jobs-week'],
 };
 export const industrySourceFixes = Object.fromEntries(Object.entries(industrySourceSlugs).flatMap(([sector, slugs]) => slugs.map(slug => [slug, [box(sectorSources[sector])]])));
+
+// The four sector break-even guides have no HTML body (they render from structured fields),
+// so their source line is appended to the query-review block shown after the main sections.
+export const industrySourceAppends = {
+  'cleaning-business-break-even': `<p class="guide-tool-link">${sectorSources.Cleaning}</p>`,
+  'landscaping-break-even': `<p class="guide-tool-link">${sectorSources.Landscaping}</p>`,
+  'photography-business-break-even': `<p class="guide-tool-link">${sectorSources.Photography}</p>`,
+  'agency-break-even': `<p class="guide-tool-link">${sectorSources.Agency}</p>`,
+};
