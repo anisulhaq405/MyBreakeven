@@ -2,6 +2,7 @@
 // with hundreds of impressions and no clicks. Titles and descriptions now lead with the
 // formula and the worked-example answer already on each page. Two guides gain an answer box.
 import {oldPagesReview, oldPagesLinkFixes} from './oldPagesReview20261210.js';
+import {onPageHeadingFixes} from './onPageReview20261210.js';
 
 export const ctrReviewDate = '2026-12-09';
 
@@ -197,6 +198,9 @@ export const ctrLinkFixes = {
   'salon-booth-renter-break-even': [["<h2", "<p class=\"guide-tool-link\"><strong>Official wage check:</strong> The <a href=\"https://www.bls.gov/ooh/personal-care-and-service/barbers-hairstylists-and-cosmetologists.htm#tab-5\">U.S. Bureau of Labor Statistics</a> reports a median wage of $17.21 an hour for hairdressers, hairstylists and cosmetologists, including tips (May 2025). Compare what you keep per working hour after booth rent and products with this figure.</p><h2"]],
   ...oldPagesLinkFixes,
 };
+
+// December 10, 2026 on-page review: plain-language headings, added after any earlier fixes.
+for (const [slug, fixes] of Object.entries(onPageHeadingFixes)) ctrLinkFixes[slug] = [...(ctrLinkFixes[slug] || []), ...fixes];
 
 export function applyCtrReview(post) {
   const review = ctrReview[post.slug];
