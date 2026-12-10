@@ -30,6 +30,7 @@ import { ecommerceFieldHelp } from './ecommerceExamples.js';
 const salonPlanningSection = {"heading": "Test salon appointments against productive chair hours", "text": "Use complete appointment worker-hours and actual available productive time. Suppose a salon needs $6,000 contribution each month and leaves $60 per appointment. It needs 100 appointments. If each requires 1.5 delivery hours, that is 150 hours of work. A plan with only 135 productive hours has capacity for 90 whole appointments and does not fit the target.\n\nRetail purchases can add contribution, but they should not be treated as extra chair appointments. Model the service mix and product economics consistently. No-shows can consume reserved time without producing the planned paid service. Track cancellations and rebooked slots rather than assuming every diary entry creates revenue.\n\nOwner pay remains explicit in the monthly amount to cover. A booth-rental arrangement and an employee-service arrangement have different revenue and cost boundaries; avoid mixing their fields. The calculator shows an assumption-based capacity and contribution test, not a guarantee of appointment demand or salon profitability.", "question": "Does a full diary prove the salon covers its costs?", "answer": "No. Entries can include unpaid gaps, no-shows and services with different contribution. Compare paid delivered appointments, their costs and productive hours with the monthly requirement."};
 import { toolThemes } from './toolThemes.js';
 import './tool-themes.css';
+import './industry-quick-answer.css';
 import React, { useMemo, useState } from "react";
 import { ArrowRight, BarChart3, CheckCircle2, ShieldCheck } from "lucide-react";
 import { stageCalculatorPlan } from "./calculatorTransfer";
@@ -132,7 +133,7 @@ function IndustryQuickCalculator({ industry, industryKey }) {
 function IndustryQuickAnswer({industryKey}) {
   const a = industryQuickAnswers[industryKey];
   if (!a) return null;
-  return <section className="industry-copy" id="quick-answer" aria-labelledby="industry-quick-answer-title">
+  return <section className="industry-quick-answer" id="quick-answer" aria-labelledby="industry-quick-answer-title"><div>
     <h2 id="industry-quick-answer-title">Quick answer: {a.question}</h2>
     <p>{a.formula}</p>
     <p><strong>Worked example with this page's starting inputs (USD):</strong></p>
@@ -140,7 +141,7 @@ function IndustryQuickAnswer({industryKey}) {
     <p>{a.note}</p>
     <p><a href={a.source[0]}>Official wage check</a>: {a.source[1]}</p>
     {a.link && <p>{a.link[2]} <a href={a.link[0]}>{a.link[1]}</a>.</p>}
-  </section>;
+  </div></section>;
 }
 
 export default function IndustryPage({ slug }) {
