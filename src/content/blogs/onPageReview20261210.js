@@ -103,3 +103,27 @@ export const onPageHeadingFixes = {
     h('Choose an improvement you can verify in completed visits', 'Best ways to raise cleaning profit'),
   ],
 };
+// December 10, 2026 on-page review, part 3: industry guides with no official source. Each
+// gets one dated government figure that the guide's own maths depends on (labor or driving
+// cost). Figures checked on bls.gov and irs.gov on December 10, 2026.
+const box = html => ['<h2', `<p class="guide-tool-link">${html}</p><h2`];
+const bls = (url, text) => `<strong>Official wage check:</strong> The <a href="${url}">U.S. Bureau of Labor Statistics</a> reports ${text} (May 2025). Use your own payroll first: payroll taxes, overtime and benefits come on top of the wage.`;
+const sectorSources = {
+  Cleaning: bls('https://www.bls.gov/ooh/building-and-grounds-cleaning/janitors-and-building-cleaners.htm#tab-5', 'a median wage of $17.71 an hour for janitors and building cleaners'),
+  Landscaping: bls('https://www.bls.gov/ooh/building-and-grounds-cleaning/grounds-maintenance-workers.htm#tab-5', 'a median wage of $18.82 an hour for landscaping and groundskeeping workers'),
+  Salon: bls('https://www.bls.gov/ooh/personal-care-and-service/barbers-hairstylists-and-cosmetologists.htm#tab-5', 'a median wage of $17.21 an hour for hairdressers, hairstylists and cosmetologists, including tips'),
+  Photography: bls('https://www.bls.gov/ooh/media-and-communication/photographers.htm#tab-5', 'a median pay of $44,660 a year ($21.47 an hour) for photographers'),
+  Restaurant: bls('https://www.bls.gov/ooh/food-preparation-and-serving/cooks.htm#tab-5', 'a median wage of $17.98 an hour for restaurant cooks'),
+  Agency: bls('https://www.bls.gov/ooh/business-and-financial/market-research-analysts.htm#tab-5', 'a median pay of $78,760 a year ($37.87 an hour) for market research analysts and marketing specialists'),
+  'Mobile Detailing': '<strong>Official driving cost check:</strong> The <a href="https://www.irs.gov/newsroom/irs-sets-2026-business-standard-mileage-rate-at-725-cents-per-mile-up-25-cents">IRS 2026 standard mileage rate</a> for business driving is 72.5 cents a mile. It is a tax deduction rate, not your actual cost, but it gives a quick check: compare it with what your travel fee earns for each mile you drive to and from a job.',
+};
+export const industrySourceSlugs = {
+  Cleaning: ['cleaning-estimate-vs-actual-job-cost', 'how-many-cleaning-clients-5000', 'cleaning-business-client-churn-cost'],
+  Landscaping: ['landscaping-subcontractor-cost', 'landscaping-job-costing-estimate-vs-actual', 'mulch-installation-job-cost', 'how-many-lawns-100k', 'snow-removal-pricing', 'landscaping-maintenance-contract-pricing', 'landscaping-business-profit-margin'],
+  Salon: ['salon-retail-product-profit-margin', 'salon-break-even', 'salon-membership-pricing', 'salon-clients-per-day-break-even', 'salon-no-show-cost', 'salon-profit-margin'],
+  Photography: ['photography-pricing-packages', 'photography-mini-session-profit', 'how-many-photography-clients-month'],
+  Restaurant: ['restaurant-menu-pricing-formula', 'restaurant-covers-per-night-break-even'],
+  Agency: ['freelance-business-plan-financials', 'agency-scope-creep-cost', 'agency-retainer-pricing', 'agency-client-profitability', 'how-many-agency-retainer-clients'],
+  'Mobile Detailing': ['mobile-detailing-break-even', 'mobile-detailing-travel-fee', 'car-detailing-prices-list', 'is-mobile-detailing-profitable', 'ceramic-coating-profit-margin', 'how-many-detailing-jobs-week'],
+};
+export const industrySourceFixes = Object.fromEntries(Object.entries(industrySourceSlugs).flatMap(([sector, slugs]) => slugs.map(slug => [slug, [box(sectorSources[sector])]])));

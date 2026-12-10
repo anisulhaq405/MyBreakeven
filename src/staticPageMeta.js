@@ -6,7 +6,7 @@ import {thaiCaseRoute,thaiCaseMeta} from './thaiCaseData.js';
 export const staticPageMeta = {
   [thaiCaseRoute]:thaiCaseMeta,
   search: ["Search Guides, Calculators & Topics | MyBreakeven", "Search the whole MyBreakeven site for business guides, calculators, topic collections and resources.", "Search MyBreakeven"],
-  "guides/financial-ratios": ["Financial Ratios: Formulas, Types & Examples | MyBreakeven", "Explore 55 financial measures: 19 worked examples plus 36 additional formulas. Check liquidity, margins, leverage, cash flow, required records and period consistency.", "Financial Ratios: Formulas, Types and Examples"],
+  "guides/financial-ratios": ["Financial Ratios: Formulas, Types & Examples | MyBreakeven", "Explore 55 financial measures: 19 worked examples plus 36 additional formulas. Check liquidity, margins, leverage, cash flow and the records each one needs.", "Financial Ratios: Formulas, Types and Examples"],
   ...authorityPages,
   [founderCaseRoute]: founderCaseMeta,
   "guides/agency-business": ["Agency Business Guides | MyBreakeven", "Review agency retainers, scope changes, staffing and cash dates. Use client records checklists, worked capacity examples and free business planning tools.", "Agency business planning guides"],

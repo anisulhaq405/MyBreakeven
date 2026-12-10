@@ -37,7 +37,7 @@ export const articleWorkedReviews = {
   },
   'blogs/business-growth-strategies': {
     heading: 'Compare two growth strategies before committing cash',
-    description: 'Compare small business growth strategies using incremental contribution, marketing cost and spare capacity. Follow two worked scenarios and see when each breaks even.',
+    description: 'Compare business growth strategies using incremental contribution, marketing cost and spare capacity. Follow two worked scenarios and see when each breaks even.',
     answer: 'Choose a growth strategy you can test within existing capacity. Compare incremental contribution after campaign costs, then check payment dates and the risk that new sales replace existing sales.',
     steps: [
       'A referral pilot projects 25 additional completed jobs at $75 contribution each. After a separate $500 campaign cost it leaves $1,375 in incremental operating profit. It needs 7 completed jobs to cover the campaign.',
