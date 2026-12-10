@@ -2,7 +2,7 @@
 // with hundreds of impressions and no clicks. Titles and descriptions now lead with the
 // formula and the worked-example answer already on each page. Two guides gain an answer box.
 import {oldPagesReview, oldPagesLinkFixes} from './oldPagesReview20261210.js';
-import {onPageHeadingFixes} from './onPageReview20261210.js';
+import {onPageHeadingFixes, industrySourceFixes} from './onPageReview20261210.js';
 
 export const ctrReviewDate = '2026-12-09';
 
@@ -200,7 +200,7 @@ export const ctrLinkFixes = {
 };
 
 // December 10, 2026 on-page review: plain-language headings, added after any earlier fixes.
-for (const [slug, fixes] of Object.entries(onPageHeadingFixes)) ctrLinkFixes[slug] = [...(ctrLinkFixes[slug] || []), ...fixes];
+for (const [slug, fixes] of [...Object.entries(onPageHeadingFixes), ...Object.entries(industrySourceFixes)]) ctrLinkFixes[slug] = [...(ctrLinkFixes[slug] || []), ...fixes];
 
 export function applyCtrReview(post) {
   const review = ctrReview[post.slug];

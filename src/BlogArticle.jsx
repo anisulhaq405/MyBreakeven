@@ -1,3 +1,4 @@
+import {guideTagLabel} from './guideTagLabel.js';
 import GrowthArticleUpdate from './GrowthArticleUpdate.jsx';
 import {expectedGrowthDate} from './organicGrowthUpdates.js';
 import DiscoveryNextStep from './DiscoveryNextStep.jsx';
@@ -41,9 +42,9 @@ export default function BlogArticle({slug,initialArticle}){
   const growth = growthUpdates[slug];
   const modified = expectedGrowthDate(slug, a.modified);
   return <article className="article-page">
-    <nav className="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/blogs/">Guides</a><span>›</span><span>{a.tag}</span></nav>
+    <nav className="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/blogs/">Guides</a><span>›</span><span>{guideTagLabel(a)}</span></nav>
     {a.tag === "Agency" && <AgencyClusterLink />}{a.tag === "E-commerce" && <EcommerceClusterLink />}{a.tag === "Photography" && <PhotographyClusterLink />}{a.tag === "Restaurant" && <RestaurantClusterLink />}{a.tag === "Salon" && <SalonClusterLink />}{a.tag === "Cleaning" && <CleaningClusterLink />}{a.tag === "Landscaping" && <LandscapingClusterLink />}{a.tag === "Mobile Detailing" && <MobileDetailingClusterLink />}
-    <span>{a.tag} BREAK-EVEN GUIDE</span><h1>{a.title}</h1>
+    <span>{guideTagLabel(a)} BREAK-EVEN GUIDE</span><h1>{a.title}</h1>
     <div className="article-meta"><time dateTime={a.published}>Published {new Date(`${a.published}T12:00:00Z`).toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric",timeZone:"UTC"})}</time><span>Updated {new Date(`${modified}T12:00:00Z`).toLocaleDateString("en-US",{month:"long",day:"numeric",year:"numeric",timeZone:"UTC"})}</span></div>
     <p className="article-note">By <a href="/founder/" rel="author">Anis Ul Haq</a>, founder of <a href="/about-us/">MyBreakeven</a>. <a href="/editorial-policy/">Editorial standards and corrections</a>. Report a calculation or content issue to <a href="mailto:mybreakeven1@gmail.com">mybreakeven1@gmail.com</a>.</p>
     <p className="article-lead">{a.description}</p>

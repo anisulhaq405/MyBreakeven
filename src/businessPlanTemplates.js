@@ -2,7 +2,7 @@ export const businessPlanDate = '2026-10-24';
 export const businessPlanTemplates = {
  landscaping: {
   title:'Landscaping Business Plan Template', subtitle:'Seasonal visits, crew capacity and cash',
-  description:'Download a free landscaping business plan template in Word and an editable Excel financial workbook. Use a completed example to check seasonal cash and crew hours.',
+  description:'Download a free landscaping business plan template in Word and an editable Excel financial workbook. A completed example checks seasonal cash and crew hours.',
   name:'Cedar Loop Lawn Care', audience:'Residential lawn maintenance within a compact service area',
   lead:'Write a landscaping business plan that connects repeat visits, route time, seasonal revenue and year-round bills. Download an editable Word plan with a completed fictional example and a separate 12-month Excel workbook.',
   focus:'The same plan must explain who buys, what one visit includes, how the crew delivers it and how the quiet months are funded.',

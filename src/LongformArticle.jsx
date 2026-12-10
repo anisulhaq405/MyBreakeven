@@ -1,3 +1,4 @@
+import {guideTagLabel} from './guideTagLabel.js';
 import WorkedPageReview from './WorkedPageReview.jsx';
 import {batchTwoDate} from "./batchTwoDate.js";
 import {batchOneRevisions} from "./batchOneRevisions.js";
@@ -66,10 +67,10 @@ export default function LongformArticle({ article: a }) {
   if (!a) return <section className="page-hero"><h1>Guide not found</h1><a href="/blogs/">Return to blogs</a></section>;
   const faq = articleFaq(a);
   return <article className={`article-page${a.sectionLinks?' article-with-section-nav':''}${slug==='restaurant-budgeting'?' restaurant-budget-layout':''}${slug==='fixed-vs-variable-costs'?' fixed-variable-layout':''}${slug==='capital-budgeting'?' capital-budgeting-layout':''}${slug==='how-to-calculate-working-capital'?' working-capital-layout':''}`}>
-    <nav className="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/blogs/">Guides</a><span>›</span><span>{a.tag}</span></nav>
+    <nav className="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a><span>›</span><a href="/blogs/">Guides</a><span>›</span><span>{guideTagLabel(a)}</span></nav>
     {a.tag === "Agency" && <AgencyClusterLink />}{a.tag === "E-commerce" && <EcommerceClusterLink />}{a.tag === "Photography" && <PhotographyClusterLink />}{a.tag === "Restaurant" && <RestaurantClusterLink />}{a.tag === "Salon" && <SalonClusterLink />}{a.tag === "Cleaning" && <CleaningClusterLink />}{a.tag === "Landscaping" && <LandscapingClusterLink />}{a.tag === "Mobile Detailing" && <MobileDetailingClusterLink />}
     {a.editorialStatus==='draft'&&<p className="article-note" role="status">Unpublished draft for review</p>}
-    <span>{a.tag} {guideType}</span><h1>{a.title}</h1>
+    <span>{guideTagLabel(a)} {guideType}</span><h1>{a.title}</h1>
     <div className="article-meta"><time dateTime={a.published}>{a.editorialStatus==='draft'?'Draft prepared':'Published'} {dateLabel(a.published)}</time>{a.workedReview ? <time dateTime={a.modified}>Updated {dateLabel(a.modified)}</time> : a.batchTwoRevision ? <time dateTime={batchTwoDate}>Updated {dateLabel(batchTwoDate)}</time> : (growthUpdate || batchOneRevisions[slug]) ? <time dateTime={expectedGrowthDate(slug,a.modified)}>Updated {dateLabel(expectedGrowthDate(slug,a.modified))}</time> : editorialExample ? <time dateTime={latestBlogCredit.updated}>Updated {dateLabel(latestBlogCredit.updated)}</time> : <span>Updated {dateLabel(a.modified)}</span>}</div>
     <p className="article-note">By <a href={founderAuthor.path} rel="author">{founderAuthor.name}</a>, founder of <a href="/about-us/">MyBreakeven</a>. <a href="/editorial-policy/">Editorial standards and corrections</a>. Report a calculation or content issue to <a href="mailto:mybreakeven1@gmail.com">mybreakeven1@gmail.com</a>.</p>
     <p className="article-lead">{a.description}</p>
