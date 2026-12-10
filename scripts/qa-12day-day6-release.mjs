@@ -1,3 +1,4 @@
+import {oldPagesReview} from '../src/content/blogs/oldPagesReview20261210.js';
 import {expectedGrowthDate as expectedDate} from '../src/organicGrowthUpdates.js';
 import fs from 'node:fs/promises';
 import assert from 'node:assert/strict';
@@ -9,11 +10,11 @@ for(const p of posts){
  const h=await fs.readFile(`dist/blogs/${p.slug}/index.html`,'utf8'),url=`https://mybreakeven.com/blogs/${p.slug}/`;
  assert(h.includes(`rel="canonical" href="${url}"`));assert(sitemap.includes(url));
  assert.equal((h.match(/<h1\b/g)||[]).length,1);assert(h.includes('name="robots" content="index,follow'));
- assert(h.includes(p.answerHtml));assert(h.includes(p.image));
+ assert(h.includes(oldPagesReview[p.slug]?.answerHtml??p.answerHtml));assert(h.includes(p.image));
  const nodes=[...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(m=>{const j=JSON.parse(m[1]);return j['@graph']||[j]});
  const article=nodes.find(n=>n['@type']==='BlogPosting'),faq=nodes.find(n=>n['@type']==='FAQPage');
- assert.equal(article.datePublished,'2026-11-11');assert.equal(article.dateModified,expectedDate(p.slug,'2026-11-11'));
- assert.equal(faq.mainEntity.length,6);for(const f of p.faq)assert(faq.mainEntity.some(n=>n.name===f.q&&n.acceptedAnswer.text===f.a));
+ assert.equal(article.datePublished,'2026-11-11');assert.equal(article.dateModified,oldPagesReview[p.slug]?.modified??expectedDate(p.slug,'2026-11-11'));
+ assert.equal(faq.mainEntity.length,6+(oldPagesReview[p.slug]?.faqAdd?.length||0));for(const f of p.faq)assert(faq.mainEntity.some(n=>n.name===f.q&&n.acceptedAnswer.text===f.a));
  for(const[,href]of p.html.matchAll(/href="(\/[^"#?]+)"/g))assert((await fs.stat(href.endsWith('.html')?path.join('dist',href):path.join('dist',href,'index.html'))).isFile(),href);
  const sizes=[];
  for(const w of [1200,800,400]){const file='dist'+p.image.replace('.webp',w===1200?'.webp':`-${w}.webp`),m=await sharp(file).metadata(),bytes=(await fs.stat(file)).size;assert.equal(m.width,w);assert.equal(m.height,w*9/16);assert(bytes<250000);sizes.push({width:w,height:m.height,bytes});}
