@@ -2,6 +2,12 @@
 // short title and description overrides, not every reviewed answer box.
 // Titles for guides that already carry an organic-growth update are changed in that record.
 export const ctrGrowthTitles = {
+  // December 10, 2026: searchers ask for loan types ("term loan", "line of credit").
+  'working-capital-loans': {
+    updated: '2026-12-10',
+    title: 'Working Capital Loans: Types, Costs & Example',
+    description: 'A working capital loan pays short-term bills like payroll and stock. Compare term loans, lines of credit and SBA 7(a) options with a $13,000 cash-gap example.',
+  },
   // December 9, 2026: the new calculator pages own "contribution margin calculator" and
   // "markup calculator"; these guides keep the how-to and comparison intent.
   'calculate-contribution-margin': {

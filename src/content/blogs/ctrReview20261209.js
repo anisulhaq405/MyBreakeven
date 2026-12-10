@@ -1,6 +1,8 @@
 // December 9, 2026 CTR review. Search Console (last 28 days) showed these guides on page 1
 // with hundreds of impressions and no clicks. Titles and descriptions now lead with the
 // formula and the worked-example answer already on each page. Two guides gain an answer box.
+import {oldPagesReview, oldPagesLinkFixes} from './oldPagesReview20261210.js';
+
 export const ctrReviewDate = '2026-12-09';
 
 export const ctrReview = {
@@ -135,6 +137,8 @@ export const ctrReview = {
     seoTitle: 'EBITDA vs Net Income vs Cash Flow: Example',
     metaDescription: 'EBITDA is earnings before interest, tax, depreciation and amortization. Example: $130,000 EBITDA, $80,000 net income and $70,000 operating cash flow.',
   },
+  // December 10, 2026: older guides with impressions but no clicks.
+  ...oldPagesReview,
 };
 
 export {ctrGrowthTitles, ctrWorkedReviewDescriptions} from './ctrGrowthTitles20261209.js';
@@ -191,13 +195,16 @@ export const ctrLinkFixes = {
   'restaurant-labor-cost-percentage': [["<h2", "<p class=\"guide-tool-link\"><strong>Official wage check:</strong> The <a href=\"https://www.bls.gov/ooh/food-preparation-and-serving/cooks.htm#tab-5\">U.S. Bureau of Labor Statistics</a> reports a median wage of $17.98 an hour for restaurant cooks (May 2025). Use your own payroll first, and remember that payroll taxes, overtime and benefits come on top of the hourly wage.</p><h2"]],
   'salon-service-pricing': [["<h2", "<p class=\"guide-tool-link\"><strong>Official wage check:</strong> The <a href=\"https://www.bls.gov/ooh/personal-care-and-service/barbers-hairstylists-and-cosmetologists.htm#tab-5\">U.S. Bureau of Labor Statistics</a> reports a median wage of $17.21 an hour for hairdressers, hairstylists and cosmetologists, including tips (May 2025). If a service price leaves less than this for each hour of stylist time after products and fees, the price is probably too low.</p><h2"]],
   'salon-booth-renter-break-even': [["<h2", "<p class=\"guide-tool-link\"><strong>Official wage check:</strong> The <a href=\"https://www.bls.gov/ooh/personal-care-and-service/barbers-hairstylists-and-cosmetologists.htm#tab-5\">U.S. Bureau of Labor Statistics</a> reports a median wage of $17.21 an hour for hairdressers, hairstylists and cosmetologists, including tips (May 2025). Compare what you keep per working hour after booth rent and products with this figure.</p><h2"]],
+  ...oldPagesLinkFixes,
 };
 
 export function applyCtrReview(post) {
   const review = ctrReview[post.slug];
   const linkFixes = ctrLinkFixes[post.slug];
   if (!review && !linkFixes) return post;
-  const reviewed = {...post, ...review};
+  const {faqAdd, ...fields} = review || {};
+  const reviewed = {...post, ...fields};
+  if (faqAdd) reviewed.faq = [...(post.faq || []), ...faqAdd];
   for (const [from, to] of linkFixes || []) {
     if (!reviewed.html?.includes(from)) throw new Error(`Link fix not found in ${post.slug}`);
     reviewed.html = reviewed.html.replace(from, to);
