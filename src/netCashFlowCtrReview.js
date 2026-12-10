@@ -71,7 +71,10 @@ export const toolCtrTitles = {
   'ecommerce-return-cost-calculator': ['Ecommerce Return Cost Calculator | MyBreakeven', 'Ecommerce return allowance per order with inventory recovery. Calculate with your own costs, see a checked example and use it in your break-even plan.'],
   'cd-calculator': ['CD Calculator: Compare Interest & Maturity | MyBreakeven', 'Compare two fixed-term deposit assumptions using APY or nominal interest, matching term and deposit. See maturity value, interest and a downloadable record.'],
   'cleaning-contract-profit-calculator': ['Cleaning Contract Profit Calculator | MyBreakeven', 'Commercial cleaning contract profit after labor and overhead. Calculate with your own costs, see a checked example and use it in your break-even plan.'],
-  'prorated-rent-calculator': ['Prorated Rent Calculator: Days & Methods | MyBreakeven', 'Calculate partial-month rent with inclusive calendar dates. Compare actual-month, fixed 30-day and 365-day daily rates and download a values record.'],
+  // December 10, 2026 Batch B: older calculators with impressions and no clicks.
+  'prorated-rent-calculator': ['Prorated Rent Calculator: Free Pro Rata Rent | MyBreakeven', 'Free prorated rent calculator. Compare actual-days, 30-day and calendar-year (365-day) methods. Example: $1,800 rent for 15 days = $900 or $887.67.'],
+  'ebitda-calculator': ['EBITDA Calculator (Free) + EBITDA Margin | MyBreakeven', 'Free EBITDA calculator: net income + interest + taxes + depreciation + amortization. Example: $130,000 EBITDA and a 13% margin. Works from a tax return too.'],
+  'employee-cost-calculator': ['Employee Cost Calculator: True Cost per Hour | MyBreakeven', 'Free employee cost calculator. Add payroll taxes and benefits to salary: $60,000 pay + $22,500 costs = $82,500 a year, or $59.78 per productive hour.'],
 };
 
 export function reviewToolTitle(slug, tool) {

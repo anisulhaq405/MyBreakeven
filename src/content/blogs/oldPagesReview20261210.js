@@ -117,9 +117,43 @@ export const oldPagesReview = {
       ])
       + '<p>Common accrued expenses: unpaid wages, utilities, interest on a loan and services received before the invoice arrives. The first entry records the cost in the month you used it; the second clears the liability when you pay.</p>'),
   },
+  // Batch B (December 10, 2026).
+  'general-ledger-template': {
+    seoTitle: 'General Ledger Template (Free) + Example',
+    metaDescription: 'Free general ledger template with date, reference, debit, credit and balance columns. See a filled-in example, the ledger format and how to rebuild a ledger.',
+    modified: oldPagesReviewDate,
+    answerHtml: answer('verified-answer', 'What does a general ledger template look like?',
+      '<p><strong>A general ledger keeps one page for each account (cash, sales, rent and so on) and lists every transaction posted to it, with a running balance.</strong> Each page uses the same six columns: date, reference, description, debit, credit and balance.</p>'
+      + '<p><strong>Example: Cash account for January</strong></p><ul>'
+      + '<li>Jan 2 (J01) owner puts in cash: debit $5,000, balance <strong>$5,000</strong></li>'
+      + '<li>Jan 5 (J02) equipment bought: credit $1,800, balance <strong>$3,200</strong></li>'
+      + '<li>Jan 20 (J04) customer pays part of an invoice: debit $1,600, balance <strong>$4,800</strong></li>'
+      + '<li>Jan 28 (J05) service expense paid: credit $250, balance <strong>$4,550</strong></li></ul>'
+      + '<p>For the Cash account, balance = opening balance + debits − credits. At month end, the cash balance should match the bank statement, and total debits should equal total credits across all accounts. <a href="#evidence-and-application">Read how normal balances work</a>. Amounts are fictional teaching examples.</p>'),
+    faqAdd: [
+      {q: 'How do you reconstruct a general ledger?', a: 'Collect bank and card statements, sales invoices, bills and receipts for the period. Start each account with the balance from your last balance sheet, record each transaction as a dated journal entry, post it to the accounts, then check cash against the bank statement and confirm total debits equal total credits.'},
+    ],
+  },
+  'sales-forecast-small-business': {
+    seoTitle: 'Sales Forecast Formula: Examples & Template',
+    metaDescription: 'Sales forecast = expected units × price, for each product and month. See a service business example ($10,800), a new-business method and a free template.',
+    modified: oldPagesReviewDate,
+    answerHtml: answer('verified-answer', 'Sales forecast formula',
+      '<p><strong>Sales forecast = expected units × selling price</strong>, worked out for each product or service and each month, then added up.</p>'
+      + '<p><strong>Example (existing business):</strong> 40 recurring jobs × $180 = $7,200, plus 12 one-off jobs × $300 = $3,600. Forecast sales for the month = <strong>$10,800</strong>.</p>'
+      + '<p><strong>New business with no sales history:</strong> forecast sales = customers you can reach × share who will buy × average sale. Example: a new bakery expects 120 customers a day × 26 open days × $9 average sale = <strong>$28,080 a month</strong>. Test the customer number with a small trial or a comparable shop before you rely on it.</p>'
+      + '<p>Then check that your team can actually deliver that much, and remember that sales are not the same as cash collected. <a href="#evidence-and-application">Read how to use pipeline and track forecast error</a>. Amounts are fictional examples.</p>'),
+    faqAdd: [
+      {q: 'How do you forecast sales for a new business?', a: 'Without sales history, estimate how many customers you can reach, the share likely to buy and the average sale, then multiply them for each month. Check each number with real evidence, such as a pilot, pre-orders or a comparable business, and start with a cautious case.'},
+    ],
+  },
 };
 
 export const oldPagesLinkFixes = {
+  'general-ledger-template': [[
+    '<h2 id="sources">',
+    '<h2 id="reconstruct-ledger">How to reconstruct a general ledger</h2><p>If your books are missing or behind, you can rebuild the ledger from your records:</p><ol><li>Collect bank and card statements, sales invoices, bills, receipts and payroll reports for the period. The <a href="https://www.irs.gov/publications/p583">IRS (Publication 583)</a> lists deposit slips, invoices, canceled checks and account statements as the supporting documents a business should keep.</li><li>Open one ledger account for each line on your last balance sheet and enter its opening balance.</li><li>Record each transaction as a dated journal entry with a reference number.</li><li>Post every entry to its ledger accounts and keep a running balance.</li><li>Reconcile: cash must match the bank statement, and money customers owe must match your unpaid invoices.</li><li>Run a trial balance. Total debits must equal total credits.</li></ol><h2 id="sources">',
+  ]],
   'business-continuity-plan': [[
     '<h2 id="sources-scope">',
     '<h2 id="continuity-examples">Business continuity plan examples</h2><p>Here are four simple examples for a small business. Replace each line with your own work, people and suppliers.</p>'

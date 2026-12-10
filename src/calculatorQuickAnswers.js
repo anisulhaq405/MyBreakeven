@@ -31,8 +31,19 @@ export const calculatorQuickAnswers = {
     question: 'How do you calculate depreciation?',
     html: '<p><strong>Straight-line depreciation = (cost − salvage value) ÷ useful life.</strong> Double-declining balance = book value at the start of the year × (2 ÷ useful life).</p><p><strong>Example:</strong> a $12,000 asset with a $2,000 salvage value and a 5-year life gives <strong>$2,000 a year</strong> with straight-line. Double-declining gives $4,800 in year one (40% of $12,000) and $2,880 in year two. Both stop at the $2,000 salvage value. For tax returns, follow the IRS rules in <a href="https://www.irs.gov/publications/p946">Publication 946</a>.</p>',
   },
+  // December 10, 2026 Batch B: searchers also ask for the "calendar year proration method".
   'prorated-rent-calculator': {
     question: 'How do you calculate prorated rent?',
-    html: '<p><strong>Prorated rent = monthly rent ÷ days in the month × days charged.</strong> Count both the first and the last charged day.</p><p><strong>Example:</strong> $1,800 rent, charged from November 16 to 30 (15 of 30 days): $1,800 ÷ 30 × 15 = <strong>$900</strong>. Some leases use a yearly 365-day rate instead: $1,800 × 12 ÷ 365 × 15 = $887.67. Check which method your lease uses.</p>',
+    html: '<p><strong>Prorated rent = daily rent × days charged.</strong> Count both the first and the last charged day. Leases use one of three ways to find the daily rent:</p><ul><li><strong>Actual days in the month:</strong> monthly rent ÷ days in that month.</li><li><strong>30-day month:</strong> monthly rent ÷ 30, every month.</li><li><strong>Calendar year (365-day) method:</strong> monthly rent × 12 ÷ 365.</li></ul><p><strong>Example:</strong> $1,800 rent, charged from November 16 to 30 (15 days). Actual days: $1,800 ÷ 30 × 15 = <strong>$900</strong>. Calendar year method: $1,800 × 12 ÷ 365 × 15 = <strong>$887.67</strong>. Check which method your lease uses.</p>',
   },
+  // December 10, 2026 Batch B: older calculators with impressions and no answer at the top.
+  'ebitda-calculator': {
+    question: 'How do you calculate EBITDA?',
+    html: '<p><strong>EBITDA = net income + interest + taxes + depreciation + amortization.</strong> <strong>EBITDA margin = EBITDA ÷ revenue × 100.</strong></p><p><strong>Example:</strong> $80,000 net income + $10,000 interest + $20,000 income tax + $15,000 depreciation + $5,000 amortization = <strong>$130,000 EBITDA</strong>. On $1,000,000 of revenue, the EBITDA margin is <strong>13%</strong>.</p><p><strong>From a US tax return (Schedule C):</strong> start with net profit on line 31, then add back depreciation (line 13), interest (lines 16a to 16c) and any amortization listed in Part V (<a href="https://www.irs.gov/instructions/i1040sc">IRS Schedule C instructions</a>). A sole proprietor pays income tax personally, so there is no business tax line to add back. The same formula works in any currency, including Canadian dollars.</p>',
+  },
+  'employee-cost-calculator': {
+    question: 'How much does an employee really cost?',
+    html: '<p><strong>Total employee cost = wages + employer payroll taxes + benefits + other employer costs.</strong> <strong>Cost per hour = total yearly cost ÷ hours the person actually works</strong> (not paid hours, which include holidays and leave).</p><ul><li><strong>Employer payroll taxes (US):</strong> 6.2% Social Security and 1.45% Medicare on top of wages (<a href="https://www.irs.gov/taxtopics/tc751">IRS Topic 751</a>), plus federal unemployment tax of 6.0% on the first $7,000 of wages, usually 0.6% after the state credit (<a href="https://www.irs.gov/taxtopics/tc759">IRS Topic 759</a>), and state unemployment tax.</li><li><strong>Benefits:</strong> in June 2026, benefits were 30% of what US private employers spent on workers, averaging $14.07 an hour (<a href="https://www.bls.gov/news.release/archives/ecec_09092026.htm">BLS</a>).</li></ul><p><strong>Example:</strong> a $60,000 salary plus $22,500 of employer costs = <strong>$82,500 a year</strong>. At 1,380 productive hours, that is <strong>$59.78 per hour</strong>.</p>',
+  },
+
 };
