@@ -13,7 +13,7 @@ describe('Existing plan resource completion',()=>{
    expect(new Set(ids).size,p.slug).toBe(ids.length);
    for(const [,id] of html.matchAll(/href="#([^"]+)"/g))expect(ids).toContain(id);
    for(const file of [p.document,p.workbook]){expect(existsSync('public/downloads/'+file)).toBe(true);expect(html).toContain('/downloads/'+file+'?v=20261024');}
-   expect(html).toContain(p.name);expect(post.modified).toBe('2026-10-24');
+   expect(html).toContain(p.name);expect(['2026-10-24','2026-12-11']).toContain(post.modified); // restaurant plan updated in the 2026-12-11 Semrush batch
   }
  });
  it('connects the launch checklist only to available cash and ecommerce tools',()=>{

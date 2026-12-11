@@ -83,6 +83,15 @@ export const profitTools = {
         'Margin = (price − cost) ÷ price. It compares the same profit with what the customer pays.',
         'Convert markup to margin: margin = markup ÷ (1 + markup). Convert margin to markup: markup = margin ÷ (1 − margin). Both use decimals, so 50% is 0.5.',
       ]},
+      {id:'find-markup',title:'How to find the markup percentage',steps:[
+        'Subtract the cost from the selling price to get the markup in dollars. Example: $60 − $40 = $20.',
+        'Divide the markup in dollars by the cost: $20 ÷ $40 = 0.5.',
+        'Multiply by 100 to get the markup percentage: 50%.',
+      ]},
+      {id:'reverse-markup',title:'Reverse markup: find the cost from the price',paragraphs:[
+        'If you know the selling price and the markup, divide the price by (1 + markup) to find the cost. Example: a $78 price with a 30% markup means the cost was $78 ÷ 1.30 = $60.',
+        'Retailers often use a keystone markup, which is a 100% markup: the price is double the cost, which gives a 50% margin. Use the calculator above to test any other markup.',
+      ]},
       {id:'markup-chart',title:'Markup to margin conversion chart',table:{
         caption:'The same profit measured against cost (markup) and against price (margin)',
         headers:['Markup','Margin','Price on a $100 cost'],
@@ -113,6 +122,8 @@ export const profitTools = {
       ['What markup gives a 50% margin?','A 100% markup. Doubling the cost, for example from $20 to $40, leaves $20 profit, which is half of the price.'],
       ['How do I calculate selling price from cost and margin?','Divide the cost by (1 − margin). For a $40 cost and a 40% margin: $40 ÷ 0.60 = $66.67.'],
       ['Is a 100% markup a 100% profit margin?','No. A 100% markup is a 50% margin. A margin of 100% would mean the item cost nothing.'],
+      ['How do you find the markup percentage?','Subtract cost from price, divide by cost and multiply by 100. A $40 item sold for $60 has a ($60 − $40) ÷ $40 = 50% markup.'],
+      ['What is a reverse markup?','It works backwards from the price to the cost: cost = price ÷ (1 + markup). A $78 price with a 30% markup means a $60 cost.'],
       ['Should I use markup or margin to set prices?','Markup is quick when you start from cost. Margin is better for checking profit, because your income statement and most targets are based on sales. This calculator shows both so you can use either.'],
     ],
     related:[
@@ -327,6 +338,11 @@ export const profitTools = {
         'Divide fixed costs by the weighted average contribution to get total break-even units.',
         'Multiply total break-even units by each product’s share to get its break-even units.',
       ]},
+      {id:'weighted-cm',title:'Weighted average contribution margin formula',paragraphs:[
+        'Weighted average contribution margin per unit = (contribution of product A × share of A) + (contribution of product B × share of B) + … for every product.',
+        'Weighted average contribution margin ratio = weighted contribution per unit ÷ weighted average price. In the café example below, the weighted price is $5.00 × 0.6 + $9.00 × 0.3 + $6.00 × 0.1 = $6.30, so the ratio is $4.00 ÷ $6.30 = 63.5%.',
+        'Break-even sales in dollars = fixed costs ÷ weighted ratio: $9,000 ÷ 0.635 ≈ $14,175. That matches the 2,250 items found with the per-unit method.',
+      ]},
       {id:'mix-example',title:'Worked example: a small café',table:{
         caption:'Fictional café with $9,000 of monthly fixed costs',
         headers:['Product','Price − variable cost','Share of items','Break-even items'],
@@ -347,6 +363,7 @@ export const profitTools = {
     faq:[
       ['What is sales mix in break-even analysis?','It is the share of total units that each product makes up. A 60/30/10 mix means 60% of items sold are product A, 30% product B and 10% product C.'],
       ['How do I calculate weighted average contribution margin?','Multiply each product’s contribution per unit by its sales share and add the results. In the café example: $3.50 × 0.6 + $5 × 0.3 + $4 × 0.1 = $4.00.'],
+      ['What is the weighted average contribution margin ratio?','It is the weighted contribution per unit divided by the weighted average price. In the café example, $4.00 ÷ $6.30 = 63.5%. Divide fixed costs by this ratio to get break-even sales in dollars.'],
       ['Can I enter units sold instead of percentages?','Yes. Enter last month’s units for each product in the share column. The calculator converts them into percentages automatically.'],
       ['What if one product has a negative contribution?','It lowers the weighted contribution. If the weighted figure is zero or negative, no volume will reach break-even until you change prices, costs or the mix.'],
       ['Should I use units or sales dollars for the mix?','This calculator uses units, which is the standard method. If you only know sales dollars for each product, divide each by its price to get units first.'],
