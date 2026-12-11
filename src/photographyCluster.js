@@ -15,7 +15,8 @@ export const photographyClusters = [
     "description": "Price preparation, shooting, editing and delivery as one assignment.",
     "slugs": [
       "photography-pricing-packages",
-      "photography-cost-per-session-editing"
+      "photography-cost-per-session-editing",
+      "wedding-photography-pricing"
     ]
   },
   {
@@ -25,7 +26,8 @@ export const photographyClusters = [
     "slugs": [
       "corporate-headshot-pricing",
       "product-photography-pricing-per-image",
-      "photography-usage-licensing-pricing"
+      "photography-usage-licensing-pricing",
+      "event-photography-pricing"
     ]
   },
   {

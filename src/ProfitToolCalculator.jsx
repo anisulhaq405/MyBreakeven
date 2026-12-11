@@ -5,6 +5,7 @@ import {dateLabel} from './authorityResources.js';
 import FreeToolGuide from './FreeToolGuide.jsx';
 import {responsiveFeatureProps} from './responsiveFeatureImages.js';
 import {contributionMargin, markupMargin, marginToMarkup, markupToMargin, paybackPeriod, photographyCodb, salesMix, shopifyPlans, shopifyProfit, tiktokShop, yearsAndMonths} from './profitToolsEngine.js';
+import {carpetCleaningPrice, cleaningQuote} from './cleaningPriceEngine.js';
 
 const usd = new Intl.NumberFormat('en-US', {style:'currency', currency:'USD'});
 const money = value => value === null || value === undefined || !Number.isFinite(value) ? '—' : usd.format(value);
@@ -24,16 +25,20 @@ export const profitToolDefaults = {
     {name:'', price:'', variableCost:'', mix:''},
     {name:'', price:'', variableCost:'', mix:''},
   ]},
+  carpet: {method:'rooms', rooms:'4', roomPrice:'50', sqft:'1000', sqftPrice:'0.30', steps:'13', stepPrice:'3', stains:'1', stainPrice:'30', protector:'0', upholstery:'0', upholsteryPrice:'65', minimum:'125', laborHours:'3', laborRate:'25', supplies:'30', overhead:'45'},
+  cleaningQuote: {property:'house', sqft:'2000', sqftPerHour:'500', cleaners:'2', laborRate:'25', supplies:'10', travel:'10', overhead:'30', margin:'25', addOns:'0', visits:'2'},
   payback: {mode:'even', investment:'50000', annualCash:'15000', years:'6', discountRate:'8', flows:['10000','15000','20000','20000','20000','','','','','']},
 };
 
-const calculators = {contribution:contributionMargin, markup:markupMargin, codb:photographyCodb, tiktok:tiktokShop, shopify:shopifyProfit, salesMix, payback:paybackPeriod};
+const calculators = {contribution:contributionMargin, markup:markupMargin, codb:photographyCodb, tiktok:tiktokShop, shopify:shopifyProfit, salesMix, payback:paybackPeriod, carpet:carpetCleaningPrice, cleaningQuote};
 const panelTitles = {
   contribution:['Your product','Contribution margin'], markup:['Your cost and price','Price, markup and margin'],
   codb:['Your yearly numbers','Your cost of doing business'], tiktok:['Your TikTok Shop order','Fees and profit per order'],
   shopify:['Your Shopify order','Fees and profit per order'], salesMix:['Your products and sales mix','Break-even by product'],
   payback:['Your investment','Payback period'],
+  carpet:['Your carpet job','Carpet cleaning price'], cleaningQuote:['Your cleaning job','Your cleaning quote'],
 };
+export const officeQuoteDefaults = {property:'office', sqft:'5000', sqftPerHour:'2000', cleaners:'1', laborRate:'25', supplies:'10', travel:'10', overhead:'30', margin:'25', addOns:'0', visits:'4'};
 
 function Field({id, label, help, value, onChange, step = '0.01', min = '0'}) {
   return <label className="tool-field" htmlFor={id}>
@@ -265,8 +270,88 @@ function PaybackResults({r}) {
   </>;
 }
 
-const inputs = {contribution:ContributionInputs, markup:MarkupInputs, codb:CodbInputs, tiktok:TiktokInputs, shopify:ShopifyInputs};
-const results = {contribution:ContributionResults, markup:MarkupResults, codb:CodbResults, tiktok:TiktokResults, shopify:ShopifyResults, salesMix:SalesMixResults, payback:PaybackResults};
+function CarpetInputs({values, set}) {
+  return <>
+    <label className="tool-field" htmlFor="cc-method"><span>How do you price the carpet?</span>
+      <select id="cc-method" value={values.method} onChange={event => set('method', event.target.value)}>
+        <option value="rooms">Per room</option>
+        <option value="sqft">Per square foot</option>
+      </select>
+    </label>
+    <div className="tool-inputs">
+      {values.method === 'rooms'
+        ? <><Field id="cc-rooms" label="Number of rooms" help="Count a large or open-plan room as two." step="1" value={values.rooms} onChange={v => set('rooms', v)}/>
+          <Field id="cc-room-price" label="Price per room ($)" help="Angi 2025: often $25–$75 a room." value={values.roomPrice} onChange={v => set('roomPrice', v)}/></>
+        : <><Field id="cc-sqft" label="Carpeted square feet" help="Length × width of each carpeted area, added together." step="1" value={values.sqft} onChange={v => set('sqft', v)}/>
+          <Field id="cc-sqft-price" label="Price per square foot ($)" help="Angi 2025: about $0.20–$0.40." value={values.sqftPrice} onChange={v => set('sqftPrice', v)}/></>}
+      <Field id="cc-steps" label="Stair steps" step="1" value={values.steps} onChange={v => set('steps', v)}/>
+      <Field id="cc-step-price" label="Price per step ($)" help="Angi 2025: $2–$5 a step." value={values.stepPrice} onChange={v => set('stepPrice', v)}/>
+      <Field id="cc-stains" label="Stain or pet spots to treat" step="1" value={values.stains} onChange={v => set('stains', v)}/>
+      <Field id="cc-stain-price" label="Price per spot ($)" help="Angi 2025: $25–$40 a spot." value={values.stainPrice} onChange={v => set('stainPrice', v)}/>
+      <Field id="cc-protector" label="Carpet protector ($)" help="Enter 0 if not included. Angi 2025: $20–$40 a job." value={values.protector} onChange={v => set('protector', v)}/>
+      <Field id="cc-upholstery" label="Upholstery pieces" help="Sofas, chairs or mattresses cleaned on the same visit." step="1" value={values.upholstery} onChange={v => set('upholstery', v)}/>
+      <Field id="cc-upholstery-price" label="Price per upholstery piece ($)" value={values.upholsteryPrice} onChange={v => set('upholsteryPrice', v)}/>
+      <Field id="cc-minimum" label="Minimum job charge ($)" help="The lowest price you accept for any visit." value={values.minimum} onChange={v => set('minimum', v)}/>
+    </div>
+    <h3 className="profit-tool-subhead">Cleaner’s job cost (optional)</h3>
+    <div className="tool-inputs">
+      <Field id="cc-hours" label="Labor hours" help="Total hours for all technicians, including setup and travel." step="0.25" value={values.laborHours} onChange={v => set('laborHours', v)}/>
+      <Field id="cc-rate" label="Labor cost per hour ($)" help="Wage plus payroll taxes and insurance." value={values.laborRate} onChange={v => set('laborRate', v)}/>
+      <Field id="cc-supplies" label="Supplies, fuel and wear ($)" value={values.supplies} onChange={v => set('supplies', v)}/>
+      <Field id="cc-overhead" label="Overhead per job ($)" help="Van, insurance, marketing and software ÷ jobs per month." value={values.overhead} onChange={v => set('overhead', v)}/>
+    </div>
+  </>;
+}
+
+function CarpetResults({r}) {
+  const unit = r.method === 'rooms' ? ['Price per room (with extras)', r.perRoom === null ? '—' : money(r.perRoom)] : ['Price per square foot (with extras)', r.perSqFt === null ? '—' : '$' + r.perSqFt.toFixed(3)];
+  return <>
+    <Results rows={[['Carpet cleaning price', money(r.price)], unit, ['Cleaner’s profit on the job', money(r.profit)], ['Profit margin', pct(r.margin)]]}/>
+    {r.minimumApplied && <p className="profit-tool-note" role="status">The items add up to {money(r.subtotal)}, which is below your minimum, so the minimum charge of {money(r.price)} applies.</p>}
+    {r.market && <p className="profit-tool-note">Angi’s 2025 range of $0.20–$0.40 per square foot puts this area at about {money(r.market.low)}–{money(r.market.high)} for carpet alone.</p>}
+    {r.price > 0 && r.profit < 0 && <p className="profit-tool-note" role="status">This price does not cover the job cost you entered. Raise the price or the minimum charge.</p>}
+    <Breakdown caption="How the price adds up" rows={[['Carpet', money(r.carpet)], ['Stairs', money(r.stairs)], ['Stain and pet spots', money(r.stainTotal)], ['Carpet protector', money(r.protector)], ['Upholstery', money(r.upholsteryTotal)], ['Total before minimum', money(r.subtotal)], ['Job cost', money(r.jobCost)]]}/>
+  </>;
+}
+
+function CleaningQuoteInputs({values, setValues}) {
+  const set = (key, value) => setValues(previous => ({...previous, [key]: value}));
+  const office = values.property === 'office';
+  return <>
+    <label className="tool-field" htmlFor="cq-property"><span>What are you cleaning?</span>
+      <select id="cq-property" value={values.property} onChange={event => setValues(event.target.value === 'office' ? officeQuoteDefaults : profitToolDefaults.cleaningQuote)}>
+        <option value="house">House or apartment</option>
+        <option value="office">Office or commercial space</option>
+      </select>
+    </label>
+    <div className="tool-inputs">
+      <Field id="cq-sqft" label="Square feet to clean" step="1" value={values.sqft} onChange={v => set('sqft', v)}/>
+      <Field id="cq-rate" label="Square feet one cleaner cleans per hour" help={office ? 'Time your own jobs. Open offices are faster than restrooms and kitchens.' : 'Time your own jobs. Use a lower number for deep cleans and move-outs.'} step="1" value={values.sqftPerHour} onChange={v => set('sqftPerHour', v)}/>
+      <Field id="cq-cleaners" label="Cleaners on the job" step="1" min="1" value={values.cleaners} onChange={v => set('cleaners', v)}/>
+      <Field id="cq-labor" label="Labor cost per hour ($)" help="Wage plus payroll taxes and workers’ comp." value={values.laborRate} onChange={v => set('laborRate', v)}/>
+      <Field id="cq-supplies" label="Supplies per visit ($)" value={values.supplies} onChange={v => set('supplies', v)}/>
+      <Field id="cq-travel" label="Travel per visit ($)" value={values.travel} onChange={v => set('travel', v)}/>
+      <Field id="cq-overhead" label="Overhead per visit ($)" help="Insurance, software, marketing and admin ÷ visits per month." value={values.overhead} onChange={v => set('overhead', v)}/>
+      <Field id="cq-margin" label="Target profit margin (%)" help="Profit as a share of the price, before add-ons." value={values.margin} onChange={v => set('margin', v)}/>
+      <Field id="cq-addons" label="Add-ons per visit ($)" help={office ? 'Interior windows, floor scrubbing or restocking.' : 'Inside oven, inside fridge, interior windows or laundry.'} value={values.addOns} onChange={v => set('addOns', v)}/>
+      <Field id="cq-visits" label="Visits per month" help={office ? '4 = weekly, 13 = three times a week, 22 = every weekday.' : '1 = one-time or monthly, 2 = biweekly, 4 = weekly.'} step="1" value={values.visits} onChange={v => set('visits', v)}/>
+    </div>
+  </>;
+}
+
+function CleaningQuoteResults({r}) {
+  const office = r.property === 'office';
+  return <>
+    <Results rows={[['Quote per visit', money(r.pricePerVisit)], ['Monthly price', money(r.monthly)], [office ? 'Price per sq ft per month' : 'Price per sq ft per visit', office ? (r.monthlyPerSqFt === null ? '—' : '$' + r.monthlyPerSqFt.toFixed(3)) : (r.perSqFt === null ? '—' : '$' + r.perSqFt.toFixed(3))], ['Time on site', r.hoursOnSite.toFixed(2) + ' hours']]}/>
+    {r.market && <p className="profit-tool-note">{office
+      ? <>Market check: ISSA lists general office cleaning at $0.09–$0.17 per sq ft per month, about {money(r.market.low)}–{money(r.market.high)} a month for this space.</>
+      : <>Market check: HomeAdvisor’s 2025 range of $0.10–$0.20 per sq ft puts a standard clean of this home at about {money(r.market.low)}–{money(r.market.high)} a visit.</>}</p>}
+    <Breakdown caption="Where the quote comes from (per visit)" rows={[['Labor hours', r.laborHours.toFixed(2)], ['Labor cost', money(r.labor)], ['Total cost', money(r.cost)], ['Profit', money(r.profitPerVisit)], ['Price per labor hour', r.perLaborHour === null ? '—' : money(r.perLaborHour)]]}/>
+  </>;
+}
+
+const inputs = {contribution:ContributionInputs, markup:MarkupInputs, codb:CodbInputs, tiktok:TiktokInputs, shopify:ShopifyInputs, carpet:CarpetInputs};
+const results = {contribution:ContributionResults, markup:MarkupResults, codb:CodbResults, tiktok:TiktokResults, shopify:ShopifyResults, salesMix:SalesMixResults, payback:PaybackResults, carpet:CarpetResults, cleaningQuote:CleaningQuoteResults};
 
 export default function ProfitToolCalculator({tool, slug}) {
   const kind = tool.kind;
@@ -289,7 +374,7 @@ export default function ProfitToolCalculator({tool, slug}) {
       <div className="tool-workspace" id="profit-tool-inputs">
         <section className="tool-panel" aria-labelledby="profit-tool-input-title">
           <h2 id="profit-tool-input-title">{inputTitle}</h2>
-          {kind === 'salesMix' || kind === 'payback' ? React.createElement(kind === 'salesMix' ? SalesMixInputs : PaybackInputs, {values, setValues}) : <Inputs values={values} set={set}/>}
+          {kind === 'salesMix' || kind === 'payback' || kind === 'cleaningQuote' ? React.createElement(kind === 'salesMix' ? SalesMixInputs : kind === 'payback' ? PaybackInputs : CleaningQuoteInputs, {values, setValues}) : <Inputs values={values} set={set}/>}
           <button type="button" onClick={() => setValues(profitToolDefaults[kind])}>Reset example</button>
         </section>
         <section className="tool-panel" aria-labelledby="profit-tool-result-title">
