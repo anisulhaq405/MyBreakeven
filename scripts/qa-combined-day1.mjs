@@ -3,6 +3,7 @@ import {restoreToolCtr} from '../src/netCashFlowCtrReview.js';
 import fs from'node:fs/promises';
 import assert from'node:assert/strict';
 import sharp from'sharp';
+import {semrushBatch2Review} from '../src/content/blogs/semrushBatch2Review20261211.js';
 import{createHash}from'node:crypto';
 import{combinedDay1Posts as posts}from'../src/content/blogs/combinedDay1.js';
 import{blogPostMap}from'../src/testSupport/fiveReviewHistoricalView.js';
@@ -14,7 +15,7 @@ const sitemap=await fs.readFile('dist/sitemap.xml','utf8'),report=[];
 for(const [slug,p,kind]of [...posts.map(p=>[p.slug,p,'blogs']),...['cd-calculator','apy-calculator'].map(s=>[s,freeTools[s],'calculators'])]){
  const url=`https://mybreakeven.com/${kind}/${slug}/`,h=await fs.readFile(`dist/${kind}/${slug}/index.html`,'utf8');
  assert(h.includes(`rel="canonical" href="${url}"`),slug);assert(sitemap.includes(url),slug);assert.equal((h.match(/<h1\b/g)||[]).length,1,slug);assert(!h.includes('NaN'),slug);assert(h.includes(p.image));
- const nodes=[...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(m=>{const j=JSON.parse(m[1]);return j['@graph']||[j]});const faq=nodes.find(n=>n['@type']==='FAQPage');assert.equal(faq.mainEntity.length,6+(oldPagesReview[slug]?.faqAdd?.length||0),slug);
+ const nodes=[...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(m=>{const j=JSON.parse(m[1]);return j['@graph']||[j]});const faq=nodes.find(n=>n['@type']==='FAQPage');assert.equal(faq.mainEntity.length,6+(oldPagesReview[slug]?.faqAdd?.length||0)+(semrushBatch2Review[slug]?.faqAdd?.length||0),slug);
  for(const width of[1200,800,400]){const file='dist'+p.image.replace('.webp',width===1200?'.webp':`-${width}.webp`),m=await sharp(file).metadata();assert.equal(m.width,width);assert.equal(m.height,width*9/16);assert((await fs.stat(file)).size<250000);}
  if(kind==='blogs'){const record=await fs.readFile(`dist/downloads/${slug}-worksheet.html`,'utf8');assert(record.includes('textarea'));assert(record.includes('noindex,follow'));assert(record.includes('does not calculate'));}
  report.push({slug,url,passed:true});
