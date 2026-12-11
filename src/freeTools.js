@@ -20,6 +20,7 @@ import {financeFeatureAssets,financeFeatureCaption} from './financeFeatureAssets
 import {finalFinanceTools} from './finalFinanceTools.js';
 import {fireCoastTools} from './fireCoastTools.js';
 import {financeDay1Tools} from './financeDay1Tools.js';
+import {semrushBatch2Tools, applySemrushBatch2Tool} from './semrushBatch2Tools.js';
 import {applyGscOctober25ToolReview} from './gscOctober25ToolReview.js';
 import {startupCostTools} from './startupCostTool.js';
 import {netCashFlowTools} from './netCashFlowTool.js';
@@ -84,3 +85,4 @@ export const beforePendingTools={...freeTools};
 Object.assign(freeTools,mortgageTools,marketplaceTools,sellerAssetTools,foodTruckTools,businessExpenseTools,fundingTools,yoyTools,profitTools);
 for (const slug of Object.keys(toolCtrTitles)) freeTools[slug]=reviewToolTitle(slug,freeTools[slug]);
 freeTools['paypal-fee-calculator']=reviewPayPalCtr(freeTools['paypal-fee-calculator']);
+for (const slug of Object.keys(semrushBatch2Tools)) freeTools[slug]=applySemrushBatch2Tool(slug,freeTools[slug]);

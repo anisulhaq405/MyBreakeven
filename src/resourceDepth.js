@@ -65,6 +65,10 @@ export const resourceDepth = {
         'Recurring spend is the base your monthly prices must cover. In the example, $1,650 recurs. If every recurring item is billed monthly, that is about $19,800 a year. Check the billing frequency first, because an annual software plan entered once would make this projection wrong.',
         'One-time spend needs a decision about classification. The $900 equipment purchase is cash spent in January, but your accountant may record it as an asset and expense it over several years as depreciation. Keep it visible in the tracker and do not add it to the recurring base.',
       ] },
+      { h2: 'Use it as an expense report or an income and expense sheet', paras: [
+        'Expense report: filter the Transactions sheet to one month, one project or one employee, then print that view with the Summary sheet. Keep the reference column matched to each receipt so the report can be checked.',
+        'Income and expense sheet: add your sales deposits on a separate sheet with the same date and reference columns. Sales minus net payments for the month shows the cash the business kept. It is not profit, because unpaid bills and depreciation are not included.',
+      ] },
       { h2: 'Habits that keep the tracker accurate', list: [
         'Enter payments when they clear the bank, not when the invoice arrives. Unpaid bills belong in accounts payable.',
         'Use one workbook per bank or card account. If you pay a card bill from the bank, record the card purchases or the card payment, not both.',
@@ -76,6 +80,8 @@ export const resourceDepth = {
       ['How often should I update an expense tracker?', 'Weekly is practical for most small businesses. At month end, enter the bank total for the month and clear any reconciliation difference before closing.'],
       ['Why are refunds entered as negative amounts?', 'A refund reduces what you actually spent. Entering it as a negative amount in the original category nets it against the purchase, as the $30 supplies refund does in the example.'],
       ['Is this the same as an income statement?', 'No. It records cash payments. An income statement also includes sales, unpaid costs that were incurred, and depreciation instead of the full equipment payment.'],
+      ['Can I use this as an expense report template in Excel?', 'Yes. Filter the Transactions sheet by month or by person, then print or save that view with the Summary sheet. For employee reimbursements, add a column for who paid and attach each receipt.'],
+      ['What categories should a company expense sheet use?', 'Use the categories your tax return uses, so year-end is easy. For a U.S. sole proprietor, Schedule C lists lines such as advertising, car and truck expenses, contract labor, insurance, office expense, rent, repairs, supplies, utilities and wages.'],
     ],
   },
 
@@ -124,6 +130,12 @@ export const resourceDepth = {
       ] }, after: [
         'The highest priority is protecting the 24-hour turnaround, because it is both important and well evidenced by a timing log. The repair chain threat scores lower only because the evidence is thin. The right action is to gather evidence by comparing equivalent quotes, not to ignore it.',
       ] },
+      { h2: 'SWOT table format', paras: [
+        'For a meeting or a slide, show the four boxes as a 2 × 2 table. Keep three to five points in each box, starting with the highest priority scores from the workbook.',
+      ], table: { caption: 'SWOT table for the bicycle workshop example', head: ['', 'Helpful', 'Harmful'], rows: [
+        ['Internal (inside the business)', 'Strengths: 24-hour turnaround', 'Weaknesses: limited pickup slots'],
+        ['External (outside the business)', 'Opportunities: employer bike parking nearby', 'Threats: new repair chain opening'],
+      ] } },
       { h2: 'Turn SWOT into a plan', paras: [
         'Pair the lists. A strength can answer an opportunity: fast turnaround is a reason commuters near the new bike parking might switch. A weakness can amplify a threat: limited pickup slots make it easier for a competitor with longer hours to win those customers.',
         'Give every priority above your cut-off an owner, a deadline and a measure of success, such as paid commuter bookings by the next review date. Then re-score at that review using the new evidence.',
@@ -137,6 +149,8 @@ export const resourceDepth = {
     faq: [
       ['How often should I update a SWOT analysis?', 'Review it at the date set on the Plan sheet, and whenever the decision it supports changes. Quarterly is common for small businesses.'],
       ['What is a good priority score?', 'Scores range from 1 to 25. Choose a cut-off for your own list, for example 12 and above, and review lower scores with severe downside separately.'],
+      ['What is a SWOT table?', 'A SWOT table is a 2 × 2 grid. The top row holds internal strengths and weaknesses, the bottom row holds external opportunities and threats. The left column is helpful and the right column is harmful.'],
+      ['Can I use this SWOT template in Word or PowerPoint?', 'The download is an Excel workbook. To present it, copy your top entries into a 2 × 2 table in Word, Google Docs or a PowerPoint slide, with no more than three to five points in each box.'],
     ],
   },
 

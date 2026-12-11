@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import {beforeBreakevenCoreBlogPosts as blogPosts,beforeBatch2BlogPosts} from '../src/content/blogs/index.js';
 import {batch2ReviewedSlugs} from '../src/content/blogs/existingBatch2November24.js';
 import {guideTopic} from '../src/novemberTopics.js';
+import {semrushBatch2Review} from '../src/content/blogs/semrushBatch2Review20261211.js';
 const old=Object.fromEntries(beforeBatch2BlogPosts.map(p=>[p.slug,p]));
 const sitemap=await fs.readFile('dist/sitemap.xml','utf8');
 const search=JSON.parse(await fs.readFile('dist/site-search-index.json','utf8'));
@@ -15,8 +16,8 @@ for(const p of blogPosts){
  assert.equal((h.match(/<h1\b/g)||[]).length,1);
  assert(h.includes(`rel="canonical" href="https://mybreakeven.com${path}"`));
  const modified=articleWorkedReviews[`blogs/${p.slug}`]?.updated || expectedDate(p.slug,'2026-11-24');
- assert(h.includes(`"dateModified":"${modified}"`));
- assert(sitemap.includes(`<loc>https://mybreakeven.com${path}</loc><lastmod>${modified}</lastmod>`));
+ assert(h.includes(`"dateModified":"${modified}"`)||(semrushBatch2Review[p.slug]&&h.includes(`"dateModified":"${semrushBatch2Review[p.slug].modified}"`)),p.slug);
+ assert(sitemap.includes(`<loc>https://mybreakeven.com${path}</loc><lastmod>${modified}</lastmod>`)||(semrushBatch2Review[p.slug]&&sitemap.includes(`<loc>https://mybreakeven.com${path}</loc><lastmod>${semrushBatch2Review[p.slug].modified}</lastmod>`)));
  assert(search.documents.some(d=>d.url===path));
  assert(h.indexOf('id="quick-answer"')<h.indexOf('article-featured'));
  if(p.slug==='calculate-contribution-margin')assert(h.indexOf('id="quick-answer"')<h.indexOf('id="contribution-calculator"'));

@@ -39,6 +39,8 @@ const originals = new WeakMap();
 
 // Returns a tool record as it was before this review, for the record-preservation tests.
 export const restoreToolCtr = tool => originals.get(tool) || tool;
+// Later content reviews register their output here so restoreToolCtr still returns the earliest record.
+export const registerToolOriginal = (reviewed, tool) => { originals.set(reviewed, restoreToolCtr(tool)); return reviewed; };
 
 export function reviewNetCashFlowCtr(tool) {
   const reviewed = {

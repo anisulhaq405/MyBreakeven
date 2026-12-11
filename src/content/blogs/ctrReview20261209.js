@@ -3,6 +3,7 @@
 // formula and the worked-example answer already on each page. Two guides gain an answer box.
 import {oldPagesReview, oldPagesLinkFixes} from './oldPagesReview20261210.js';
 import {semrushBatch1Review, semrushBatch1LinkFixes} from './semrushBatch1Review20261211.js';
+import {semrushBatch2Review, semrushBatch2LinkFixes} from './semrushBatch2Review20261211.js';
 import {onPageHeadingFixes, industrySourceFixes, industrySourceAppends} from './onPageReview20261210.js';
 
 export const ctrReviewDate = '2026-12-09';
@@ -145,6 +146,14 @@ export const ctrReview = {
   ...semrushBatch1Review,
 };
 
+// December 11, 2026: Semrush keyword review, batch 2. Merged into any earlier review of the same
+// guide so earlier titles, answer boxes and FAQ additions are kept.
+for (const [slug, update] of Object.entries(semrushBatch2Review)) {
+  const earlier = ctrReview[slug] || {};
+  const faqAdd = [...(earlier.faqAdd || []), ...(update.faqAdd || [])];
+  ctrReview[slug] = {...earlier, ...update, ...(faqAdd.length ? {faqAdd} : {})};
+}
+
 export {ctrGrowthTitles, ctrWorkedReviewDescriptions} from './ctrGrowthTitles20261209.js';
 
 const originals = new WeakMap();
@@ -203,7 +212,7 @@ export const ctrLinkFixes = {
 };
 
 // December 10, 2026 on-page review: plain-language headings, added after any earlier fixes.
-for (const [slug, fixes] of [...Object.entries(onPageHeadingFixes), ...Object.entries(industrySourceFixes), ...Object.entries(semrushBatch1LinkFixes)]) ctrLinkFixes[slug] = [...(ctrLinkFixes[slug] || []), ...fixes];
+for (const [slug, fixes] of [...Object.entries(onPageHeadingFixes), ...Object.entries(industrySourceFixes), ...Object.entries(semrushBatch1LinkFixes), ...Object.entries(semrushBatch2LinkFixes)]) ctrLinkFixes[slug] = [...(ctrLinkFixes[slug] || []), ...fixes];
 
 export function applyCtrReview(post) {
   const review = ctrReview[post.slug];
