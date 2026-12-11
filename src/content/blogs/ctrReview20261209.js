@@ -2,6 +2,7 @@
 // with hundreds of impressions and no clicks. Titles and descriptions now lead with the
 // formula and the worked-example answer already on each page. Two guides gain an answer box.
 import {oldPagesReview, oldPagesLinkFixes} from './oldPagesReview20261210.js';
+import {semrushBatch1Review, semrushBatch1LinkFixes} from './semrushBatch1Review20261211.js';
 import {onPageHeadingFixes, industrySourceFixes, industrySourceAppends} from './onPageReview20261210.js';
 
 export const ctrReviewDate = '2026-12-09';
@@ -140,6 +141,8 @@ export const ctrReview = {
   },
   // December 10, 2026: older guides with impressions but no clicks.
   ...oldPagesReview,
+  // December 11, 2026: Semrush keyword review, batch 1 of older pages.
+  ...semrushBatch1Review,
 };
 
 export {ctrGrowthTitles, ctrWorkedReviewDescriptions} from './ctrGrowthTitles20261209.js';
@@ -200,7 +203,7 @@ export const ctrLinkFixes = {
 };
 
 // December 10, 2026 on-page review: plain-language headings, added after any earlier fixes.
-for (const [slug, fixes] of [...Object.entries(onPageHeadingFixes), ...Object.entries(industrySourceFixes)]) ctrLinkFixes[slug] = [...(ctrLinkFixes[slug] || []), ...fixes];
+for (const [slug, fixes] of [...Object.entries(onPageHeadingFixes), ...Object.entries(industrySourceFixes), ...Object.entries(semrushBatch1LinkFixes)]) ctrLinkFixes[slug] = [...(ctrLinkFixes[slug] || []), ...fixes];
 
 export function applyCtrReview(post) {
   const review = ctrReview[post.slug];

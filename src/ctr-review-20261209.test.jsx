@@ -10,7 +10,8 @@ describe('December 9 CTR review', () => {
   it('keeps titles and descriptions inside snippet limits', () => {
     for (const [slug, r] of Object.entries(ctrReview)) {
       expect(`${blogPostMap[slug].seoTitle} | MyBreakeven`.length, slug).toBeLessThanOrEqual(60);
-      expect(blogPostMap[slug].metaDescription, slug).toBe(r.metaDescription);
+      // Content-only records (FAQ or section additions) keep the existing head tags.
+      if (r.metaDescription) expect(blogPostMap[slug].metaDescription, slug).toBe(r.metaDescription);
     }
     for (const [slug, r] of Object.entries(ctrGrowthTitles)) {
       expect(growthUpdates[slug].title).toBe(r.title);
