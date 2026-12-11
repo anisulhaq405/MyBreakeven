@@ -1,6 +1,6 @@
 import {describe, it, expect} from 'vitest';
 import {freeTools} from './freeTools.js';
-import {semrushBatch2Tools} from './semrushBatch2Tools.js';
+import {semrushBatch2Tools, semrushBatch3Tools} from './semrushBatch2Tools.js';
 import {semrushBatch2Review} from './content/blogs/semrushBatch2Review20261211.js';
 
 const r2 = x => Math.round(x * 100) / 100;
@@ -29,5 +29,15 @@ describe('Semrush batch 2 (December 11, 2026)', () => {
     expect(r2(14000 / 45000 * 100)).toBe(31.11);
     expect(1000000 - 600000 - 270000).toBe(130000);
     expect(Object.values(semrushBatch2Review).every(r => r.modified === '2026-12-11')).toBe(true);
+  });
+  it('batch 3 figures and calculator additions', () => {
+    for (const [slug, update] of Object.entries(semrushBatch3Tools)) for (const s of update.sections) expect(freeTools[slug].sections.map(x => x.id), slug).toContain(s.id);
+    expect(11 * 1500 / 30).toBe(550);
+    expect(r2(11 * 1500 * 12 / 365)).toBe(542.47);
+    const tc = q => 1000 + 5 * q + 0.01 * q * q;
+    expect(tc(100)).toBe(1600); expect(r2(tc(101))).toBe(1607.01);
+    expect(2400 * 0.3 * 6000).toBe(4320000); expect(r2(4320000 * 0.02)).toBe(86400);
+    expect(r2((45000 + 55000) / 2 / 600000 * 365)).toBe(30.42);
+    expect(200 * 180 - 200 * 80 - 14000).toBe(6000);
   });
 });

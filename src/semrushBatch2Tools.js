@@ -81,8 +81,42 @@ export const semrushBatch2Tools = {
   },
 };
 
+// December 11, 2026 Semrush keyword review, batch 3: two more calculators, same method.
+export const semrushBatch3Tools = {
+  'prorated-rent-calculator': {
+    sections: [
+      {id: 'how-prorated-rent-works', title: 'How does prorated rent work?', paragraphs: [
+        'Prorated rent means paying only for the days you live in the property during a partial month. Find a daily rate, then multiply it by the days you are charged for.',
+        'Example: rent is $1,500 a month and you move in on April 20. April has 30 days, so the daily rate is $1,500 ÷ 30 = $50. You are charged for April 20 to 30, which is 11 days, so prorated rent is 11 × $50 = $550.',
+        'Some leases use a yearly daily rate instead: $1,500 × 12 ÷ 365 = $49.32 a day, or $542.47 for the same 11 days. Your lease decides which method applies, so check it before paying.',
+      ]},
+    ],
+    faq: [
+      ['How does prorated rent work?', 'You pay a daily rate only for the days you are charged in a partial month. Monthly rent ÷ days in the month × days charged. For $1,500 rent and 11 days in a 30-day month, that is $550.'],
+      ['How do I calculate a prorated amount?', 'Divide the full amount by the number of days in the period, then multiply by the days you actually use. The same method works for rent, bills and subscriptions.'],
+    ],
+  },
+  'cash-flow-forecast-template': {
+    sections: [
+      {id: 'monthly-cash-flow-spreadsheet', title: 'Monthly cash flow spreadsheet for small business owners', paragraphs: [
+        'The free Excel download is set up by week, which shows short cash gaps that a monthly view can hide. If you only need a monthly view, add the weeks of each month together, or set up 12 monthly columns with the same rows: opening cash, cash received, cash paid and closing cash.',
+        'Closing cash for one month is the opening cash for the next. Keep the money in the month it actually reaches or leaves your bank, not the month you send or receive the invoice.',
+      ]},
+      {id: 'cash-flow-chart-excel', title: 'Make a cash flow chart in Excel', steps: [
+        'Select the row of dates (weeks or months) and the closing cash row.',
+        'Choose Insert, then Line chart.',
+        'Add a second line for your minimum cash buffer, so any week or month below it is easy to see.',
+      ]},
+    ],
+    faq: [
+      ['Is there a monthly cash flow template in Excel?', 'The free download is weekly for 13 weeks. Add the weeks of each month together for a monthly total, or copy the same rows into 12 monthly columns.'],
+      ['How do I make a cash flow graph in Excel?', 'Select the dates and the closing cash row, then choose Insert and Line chart. Add your minimum cash buffer as a second line.'],
+    ],
+  },
+};
+
 export function applySemrushBatch2Tool(slug, tool) {
-  const update = semrushBatch2Tools[slug];
+  const update = semrushBatch2Tools[slug] || semrushBatch3Tools[slug];
   if (!tool || !update) return tool;
   return registerToolOriginal({
     ...tool,

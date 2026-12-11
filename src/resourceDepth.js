@@ -98,6 +98,10 @@ export const resourceDepth = {
         ['Offer A', '4', '3', '5', '3.90', '4.00'],
         ['Offer B', '3', '5', '4', '3.95', '3.75'],
       ] } },
+      { h2: 'Competition matrix and competitor framework', paras: [
+        'A competition matrix is the table above: competitors in rows, buying criteria in columns, and a score in each cell. It is the simplest competitor framework for a small business because every score points to dated evidence.',
+        'Pick your competitive set first: the three to six offers your buyer would really consider. Then choose criteria buyers actually use, such as price, response time, quality and scope, and score your own offer the same way.',
+      ] },
       { h2: 'Why the weight test matters', paras: [
         'At the original weights, Offer B leads by 0.05. If the buyer cares more about price, for example 50% price, 25% response and 25% scope, Offer A leads by 0.25. A ranking that reverses with a reasonable change in weights is not a clear win, so the next step is to confirm how this buyer actually chooses.',
         'Set weights from evidence such as lost-deal reasons, sales call notes or a short buyer survey. Do not set them after looking at the scores, because that makes it easy to confirm the answer you hoped for.',
@@ -113,6 +117,8 @@ export const resourceDepth = {
       ['How many competitors should I include?', 'Include every offer your buyer seriously considers, which is often three to six. The matrix has room for twenty rows.'],
       ['Can I add more criteria?', 'Yes. Add a column, extend the weight row and update the weighted-score formula to cover the new column. Keep the weights totaling 100%.'],
       ['Where do I find competitor information?', 'Use public price lists, quotes you request openly as a buyer would, published service terms, reviews and buyer interviews. Record the source and date in the Evidence sheet.'],
+      ['What is a competition matrix?', 'A competition matrix is a table with one row per competitor and one column per thing buyers compare, such as price, speed and service scope. Scoring each cell from 1 to 5 shows where you are stronger or weaker at a glance.'],
+      ['What is a competitive set analysis?', 'Your competitive set is the short list of offers a buyer would really choose between instead of yours. Analyze only that set, using the same criteria and dated evidence for each one, including your own offer.'],
     ],
   },
 
