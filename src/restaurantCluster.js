@@ -56,7 +56,8 @@ export const restaurantClusters = [
     "description": "Cost event scope and evaluate space commitments before setting the quote.",
     "slugs": [
       "catering-quote-profit",
-      "restaurant-private-event-minimum-spend"
+      "restaurant-private-event-minimum-spend",
+      "food-truck-catering-pricing"
     ]
   },
   {

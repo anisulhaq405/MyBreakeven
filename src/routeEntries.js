@@ -20,6 +20,8 @@ const tools = {
   "/calculators/shopify-profit-calculator": "src/routes/ProfitToolRoute.jsx",
   "/calculators/sales-mix-break-even-calculator": "src/routes/ProfitToolRoute.jsx",
   "/calculators/payback-period-calculator": "src/routes/ProfitToolRoute.jsx",
+  "/calculators/carpet-cleaning-price-calculator": "src/routes/ProfitToolRoute.jsx",
+  "/calculators/cleaning-quote-calculator": "src/routes/ProfitToolRoute.jsx",
   "/calculators/etsy-fee-calculator": "src/routes/MarketplaceToolRoute.jsx",
   "/calculators/ebay-fee-calculator": "src/routes/MarketplaceToolRoute.jsx",
   "/calculators/mortgage-calculator":"src/routes/MortgageToolRoute.jsx",

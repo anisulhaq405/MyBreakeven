@@ -5,6 +5,7 @@ import {oldPagesReview, oldPagesLinkFixes} from './oldPagesReview20261210.js';
 import {semrushBatch1Review, semrushBatch1LinkFixes} from './semrushBatch1Review20261211.js';
 import {semrushBatch2Review, semrushBatch2LinkFixes} from './semrushBatch2Review20261211.js';
 import {semrushBatch3Review, semrushBatch3LinkFixes} from './semrushBatch3Review20261211.js';
+import {semrushN1LinkFixes} from './semrushN1LinkFixes20261211.js';
 import {onPageHeadingFixes, industrySourceFixes, industrySourceAppends} from './onPageReview20261210.js';
 
 export const ctrReviewDate = '2026-12-09';
@@ -213,7 +214,7 @@ export const ctrLinkFixes = {
 };
 
 // December 10, 2026 on-page review: plain-language headings, added after any earlier fixes.
-for (const [slug, fixes] of [...Object.entries(onPageHeadingFixes), ...Object.entries(industrySourceFixes), ...Object.entries(semrushBatch1LinkFixes), ...Object.entries(semrushBatch2LinkFixes), ...Object.entries(semrushBatch3LinkFixes)]) ctrLinkFixes[slug] = [...(ctrLinkFixes[slug] || []), ...fixes];
+for (const [slug, fixes] of [...Object.entries(onPageHeadingFixes), ...Object.entries(industrySourceFixes), ...Object.entries(semrushBatch1LinkFixes), ...Object.entries(semrushBatch2LinkFixes), ...Object.entries(semrushBatch3LinkFixes), ...Object.entries(semrushN1LinkFixes)]) ctrLinkFixes[slug] = [...(ctrLinkFixes[slug] || []), ...fixes];
 
 export function applyCtrReview(post) {
   const review = ctrReview[post.slug];

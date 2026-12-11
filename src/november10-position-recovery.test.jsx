@@ -9,6 +9,7 @@ import {createHash} from 'node:crypto';
 import {blogPosts,blogPostMap} from './testSupport/day7HistoricalView.js';
 import {november10RecoverySlugs,applyNovember10PositionRecovery} from './content/blogs/november10PositionRecovery.js';
 import BlogArticle from './BlogArticle.jsx';
+import {semrushN1GuideSlugs} from './content/blogs/semrushN1Guides20261211.js';
 import {calculatorDirectory} from './calculatorDirectory.js';
 const calculatorSlugs=new Set(calculatorDirectory.map(([slug])=>slug));
 const before=JSON.parse(readFileSync('src/testFixtures/november10Before.json'));
@@ -29,7 +30,7 @@ const p=blogPostMap[b.slug];expect(p.published,b.slug).toBe(b.published);expect(
  });
  it('renders one H1, unique anchors and valid internal destinations for every revised owner',()=>{
   for(const slug of november10RecoverySlugs){const p=blogPostMap[slug];const html=renderToStaticMarkup(<BlogArticle slug={slug} initialArticle={p}/>);expect((html.match(/<h1\b/g)||[]).length).toBe(1);const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);expect(new Set(ids).size,slug).toBe(ids.length);
-   for(const [,href] of html.matchAll(/href="(\/[^"#?]*)(?:[?#][^"]*)?"/g)){if(href.startsWith('/blogs/')&&href!='/blogs/')expect(blogPostMap[href.split('/')[2]],href).toBeDefined();if(href.startsWith('/calculators/')&&href!='/calculators/')expect(calculatorSlugs.has(href.split('/')[2]),href).toBe(true);if(href.startsWith('/downloads/'))expect(existsSync('public'+href),href).toBe(true);}
+   for(const [,href] of html.matchAll(/href="(\/[^"#?]*)(?:[?#][^"]*)?"/g)){if(href.startsWith('/blogs/')&&href!='/blogs/')expect(blogPostMap[href.split('/')[2]]||(semrushN1GuideSlugs.includes(href.split('/')[2])||undefined),href).toBeDefined();if(href.startsWith('/calculators/')&&href!='/calculators/')expect(calculatorSlugs.has(href.split('/')[2]),href).toBe(true);if(href.startsWith('/downloads/'))expect(existsSync('public'+href),href).toBe(true);}
   }
  });
  it('reconciles independent worked examples without altering calculator formulas',()=>{
