@@ -20,6 +20,7 @@ export const decisionIntent = [
   ["sales-mix-break-even-calculator", "sales mix break-even for multiple products", ["break-even-multiple-products-sales-mix"]],
   ["carpet-cleaning-price-calculator", "carpet cleaning cost per room and per square foot", ["how-much-to-charge-for-house-cleaning","is-a-cleaning-business-profitable"]],
   ["cleaning-quote-calculator", "house and office cleaning quote from square feet", ["how-much-to-charge-for-house-cleaning","commercial-cleaning-prices"]],
+  ["variable-cost-calculator", "total and average variable cost and average fixed cost", ["fixed-vs-variable-costs","marginal-cost"]],
   ["payback-period-calculator", "simple and discounted payback period", ["payback-period","capital-budgeting"]],
   ["business-loan-calculator", "Fixed-rate business term loan payments and costs", ["business-plan-for-business-loan"]],
   ["business-line-of-credit-calculator", "Dated business credit draws and daily interest", ["working-capital-loans"]],
