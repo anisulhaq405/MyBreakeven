@@ -1,3 +1,4 @@
+import {semrushBatch4Review} from '../src/content/blogs/semrushBatch4Review20261212.js';
 import {pendingReviewedSlugs} from '../src/content/blogs/pendingCloseReview.js';
 import {blogPostMap as currentMap} from '../src/content/blogs/index.js';
 import {applyAuthenticityReview} from '../src/content/blogs/authenticityReview20261108.js';
@@ -22,8 +23,8 @@ for(const original of twelveDayDay3Posts){
  const blocks=[...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map(m=>JSON.parse(m[1]));
  const nodes=blocks.flatMap(b=>b['@graph']||[b]);
  const article=nodes.find(n=>n['@type']==='BlogPosting');assert(article,p.slug+' schema');
- assert.equal(article.datePublished,'2026-11-06');assert.equal(article.dateModified,pendingReviewedSlugs.has(p.slug)?currentMap[p.slug].modified:p.modified);assert.equal(article.headline,p.title);
- const faq=nodes.find(n=>n['@type']==='FAQPage');assert.equal(faq.mainEntity.length,p.faq.length);
+ assert.equal(article.datePublished,'2026-11-06');assert.equal(article.dateModified,semrushBatch4Review[p.slug]?.modified||(pendingReviewedSlugs.has(p.slug)?currentMap[p.slug].modified:p.modified));assert.equal(article.headline,p.title);
+ const faq=nodes.find(n=>n['@type']==='FAQPage');assert.equal(faq.mainEntity.length,p.faq.length+(semrushBatch4Review[p.slug]?.faqAdd?.length||0)); // + Semrush batch 4 FAQs (2026-12-12)
  for(const q of faq.mainEntity)assert(html.includes(q.name.replaceAll('&','&amp;')),p.slug+' visible FAQ');
  const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);assert.equal(new Set(ids).size,ids.length);
  for(const[id]of p.sectionLinks)assert(ids.includes(id));

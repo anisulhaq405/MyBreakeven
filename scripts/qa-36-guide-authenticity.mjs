@@ -3,7 +3,7 @@ import {ctrReview} from '../src/content/blogs/ctrReview20261209.js';
 import {expectedGrowthDate as expectedDate} from '../src/organicGrowthUpdates.js';
 import {pendingReviewedSlugs} from '../src/content/blogs/pendingCloseReview.js';
 import fs from 'node:fs/promises';import assert from 'node:assert/strict';import path from 'node:path';
-import {semrushFaqExtra, semrushBatch3Review} from './semrush-faq-extra.mjs';
+import {semrushFaqExtra, semrushDateFlex as semrushBatch3Review} from './semrush-faq-extra.mjs';
 import{blogPostMap}from'../src/content/blogs/index.js';import{authenticityReviewSlugs}from'../src/content/blogs/authenticityReview20261108.js';
 const before=JSON.parse(await fs.readFile('docs/36-guide-authenticity-review/reviewed-before.json','utf8'));
 const sitemap=await fs.readFile('dist/sitemap.xml','utf8');const report=[];

@@ -1,3 +1,4 @@
+import {semrushBatch4Review} from '../src/content/blogs/semrushBatch4Review20261212.js';
 import fs from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import {beforeBatch2BlogPosts as blogPosts,beforeBatch1BlogPosts} from '../src/content/blogs/index.js';
@@ -11,8 +12,9 @@ for(const p of blogPosts){
  const path=`/blogs/${p.slug}/`,h=await fs.readFile('dist'+path+'index.html','utf8');
  assert.equal((h.match(/<h1\b/g)||[]).length,1);
  assert(h.includes(`rel="canonical" href="https://mybreakeven.com${path}"`));
- assert(h.includes('"dateModified":"2026-11-23"'));
- assert(sitemap.includes(`<loc>https://mybreakeven.com${path}</loc><lastmod>2026-11-23</lastmod>`));
+ const date=semrushBatch4Review[p.slug]?.modified||'2026-11-23'; // December 12, 2026 Semrush batch 4 update
+ assert(h.includes(`"dateModified":"${date}"`));
+ assert(sitemap.includes(`<loc>https://mybreakeven.com${path}</loc><lastmod>${date}</lastmod>`));
  assert(search.documents.some(d=>d.url===path));
  assert(h.indexOf('id="quick-answer"')<h.indexOf('article-featured'));
  await fs.access('dist'+p.image);
