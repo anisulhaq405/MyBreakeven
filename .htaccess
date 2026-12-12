@@ -1,0 +1,108 @@
+# Canonical host: keep every path and query string on the HTTPS apex domain.
+<IfModule mod_rewrite.c>
+RewriteEngine On
+# Redirect only explicit index.html requests, never internal DirectoryIndex resolution.
+# Keep query parameters (for example account verification codes) intact.
+RewriteCond %{THE_REQUEST} \s/+(.*/)?index\.html(?:[?\s]) [NC]
+RewriteRule ^(.*/)?index\.html$ https://mybreakeven.com/$1 [R=301,L]
+
+RewriteCond %{HTTP_HOST} ^www\.mybreakeven\.com$ [NC]
+RewriteRule ^ https://mybreakeven.com%{REQUEST_URI} [R=301,L,NE]
+
+# Old URL patterns. Hostinger (Apache) ignores the Netlify-style _redirects
+# file, so these rules live here.
+RewriteRule ^blog/?$ https://mybreakeven.com/blogs/ [R=301,L]
+RewriteRule ^blog/(.+)$ https://mybreakeven.com/blogs/$1 [R=301,L,NE]
+# Hub folders without their own page go to the matching directory.
+RewriteRule ^calculators/?$ https://mybreakeven.com/tools/ [R=301,L]
+RewriteRule ^guides/?$ https://mybreakeven.com/blogs/ [R=301,L]
+# November 8, 2026 worksheets replaced earlier editions with the same content
+# plus a review section. Send each earlier edition to its reviewed copy.
+RewriteRule ^downloads/accounting-cycle-worksheet\.html$ https://mybreakeven.com/downloads/accounting-cycle-worksheet-reviewed-20261108.html [R=301,L]
+RewriteRule ^downloads/accounts-payable-process-worksheet\.html$ https://mybreakeven.com/downloads/accounts-payable-process-worksheet-reviewed-20261108.html [R=301,L]
+RewriteRule ^downloads/accounts-receivable-process-worksheet\.html$ https://mybreakeven.com/downloads/accounts-receivable-process-worksheet-reviewed-20261108.html [R=301,L]
+RewriteRule ^downloads/accounts-receivable-vs-accounts-payable-worksheet\.html$ https://mybreakeven.com/downloads/accounts-receivable-vs-accounts-payable-worksheet-reviewed-20261108.html [R=301,L]
+RewriteRule ^downloads/accrual-accounting-worksheet\.html$ https://mybreakeven.com/downloads/accrual-accounting-worksheet-reviewed-20261108.html [R=301,L]
+RewriteRule ^downloads/accumulated-depreciation-worksheet\.html$ https://mybreakeven.com/downloads/accumulated-depreciation-worksheet-reviewed-20261108.html [R=301,L]
+RewriteRule ^downloads/allowance-doubtful-accounts-worksheet\.html$ https://mybreakeven.com/downloads/allowance-doubtful-accounts-worksheet-reviewed-20261108.html [R=301,L]
+RewriteRule ^downloads/assets-liabilities-equity-worksheet\.html$ https://mybreakeven.com/downloads/assets-liabilities-equity-worksheet-reviewed-20261108.html [R=301,L]
+RewriteRule ^downloads/bad-debt-expense-worksheet\.html$ https://mybreakeven.com/downloads/bad-debt-expense-worksheet-reviewed-20261108.html [R=301,L]
+RewriteRule ^downloads/bookkeeping-small-business-worksheet\.html$ https://mybreakeven.com/downloads/bookkeeping-small-business-worksheet-reviewed-20261108.html [R=301,L]
+RewriteRule ^downloads/business-feasibility-study-worksheet\.html$ https://mybreakeven.com/downloads/business-feasibility-study-worksheet-reviewed-20261108.html [R=301,L]
+RewriteRule ^downloads/business-financial-contingency-plan-worksheet\.html$ https://mybreakeven.com/downloads/business-financial-contingency-plan-worksheet-reviewed-20261108.html [R=301,L]
+RewriteRule ^downloads/business-goals-worksheet\.html$ https://mybreakeven.com/downloads/business-goals-worksheet-reviewed-20261108.html [R=301,L]
+RewriteRule ^downloads/business-growth-strategies-worksheet\.html$ https://mybreakeven.com/downloads/business-growth-strategies-worksheet-reviewed-20261108.html [R=301,L]
+RewriteRule ^downloads/business-model-canvas-worksheet\.html$ https://mybreakeven.com/downloads/business-model-canvas-worksheet-reviewed-20261108.html [R=301,L]
+RewriteRule ^downloads/business-proposal-template-worksheet\.html$ https://mybreakeven.com/downloads/business-proposal-template-worksheet-reviewed-20261108.html [R=301,L]
+RewriteRule ^downloads/business-risk-assessment-worksheet\.html$ https://mybreakeven.com/downloads/business-risk-assessment-worksheet-reviewed-20261108.html [R=301,L]
+RewriteRule ^downloads/cost-per-hire-vs-employee-cost-worksheet\.html$ https://mybreakeven.com/downloads/cost-per-hire-vs-employee-cost-worksheet-reviewed-20261108.html [R=301,L]
+RewriteRule ^downloads/cost-performance-index-worksheet\.html$ https://mybreakeven.com/downloads/cost-performance-index-worksheet-reviewed-20261108.html [R=301,L]
+RewriteRule ^downloads/cost-volume-profit-analysis-worksheet\.html$ https://mybreakeven.com/downloads/cost-volume-profit-analysis-worksheet-reviewed-20261108.html [R=301,L]
+RewriteRule ^downloads/current-assets-worksheet\.html$ https://mybreakeven.com/downloads/current-assets-worksheet-reviewed-20261108.html [R=301,L]
+RewriteRule ^downloads/current-liabilities-worksheet\.html$ https://mybreakeven.com/downloads/current-liabilities-worksheet-reviewed-20261108.html [R=301,L]
+RewriteRule ^downloads/customer-profitability-analysis-worksheet\.html$ https://mybreakeven.com/downloads/customer-profitability-analysis-worksheet-reviewed-20261108.html [R=301,L]
+RewriteRule ^downloads/depreciation-methods-worksheet\.html$ https://mybreakeven.com/downloads/depreciation-methods-worksheet-reviewed-20261108.html [R=301,L]
+RewriteRule ^downloads/general-ledger-template-worksheet\.html$ https://mybreakeven.com/downloads/general-ledger-template-worksheet-reviewed-20261108.html [R=301,L]
+RewriteRule ^downloads/how-to-start-online-business-worksheet\.html$ https://mybreakeven.com/downloads/how-to-start-online-business-worksheet-reviewed-20261108.html [R=301,L]
+RewriteRule ^downloads/how-to-start-small-business-worksheet\.html$ https://mybreakeven.com/downloads/how-to-start-small-business-worksheet-reviewed-20261108.html [R=301,L]
+RewriteRule ^downloads/landscaping-working-capital-worksheet\.html$ https://mybreakeven.com/downloads/landscaping-working-capital-worksheet-reviewed-20261108.html [R=301,L]
+RewriteRule ^downloads/online-business-ideas-worksheet\.html$ https://mybreakeven.com/downloads/online-business-ideas-worksheet-reviewed-20261108.html [R=301,L]
+RewriteRule ^downloads/profitability-index-worksheet\.html$ https://mybreakeven.com/downloads/profitability-index-worksheet-reviewed-20261108.html [R=301,L]
+RewriteRule ^downloads/roas-vs-roi-worksheet\.html$ https://mybreakeven.com/downloads/roas-vs-roi-worksheet-reviewed-20261108.html [R=301,L]
+RewriteRule ^downloads/sales-forecast-small-business-worksheet\.html$ https://mybreakeven.com/downloads/sales-forecast-small-business-worksheet-reviewed-20261108.html [R=301,L]
+RewriteRule ^downloads/small-business-ideas-worksheet\.html$ https://mybreakeven.com/downloads/small-business-ideas-worksheet-reviewed-20261108.html [R=301,L]
+RewriteRule ^downloads/small-business-strategic-planning-worksheet\.html$ https://mybreakeven.com/downloads/small-business-strategic-planning-worksheet-reviewed-20261108.html [R=301,L]
+RewriteRule ^downloads/start-home-based-business-worksheet\.html$ https://mybreakeven.com/downloads/start-home-based-business-worksheet-reviewed-20261108.html [R=301,L]
+RewriteRule ^downloads/straight-line-depreciation-worksheet\.html$ https://mybreakeven.com/downloads/straight-line-depreciation-worksheet-reviewed-20261108.html [R=301,L]
+</IfModule>
+
+# Branded "page not found" page (built by scripts/finalize-static-delivery.mjs).
+ErrorDocument 404 /404.html
+
+# Serve downloadable Office documents using their correct file types.
+<IfModule mod_mime.c>
+AddType application/vnd.openxmlformats-officedocument.spreadsheetml.sheet .xlsx
+AddType application/vnd.openxmlformats-officedocument.wordprocessingml.document .docx
+AddType application/pdf .pdf
+AddType text/csv .csv
+</IfModule>
+
+# Vite includes a content hash in built JS/CSS filenames. New builds get new
+# URLs, so these files can be cached for a year without serving an old build.
+# Keep HTML and stable public filenames on the hosting provider's shorter TTL.
+<IfModule mod_headers.c>
+<FilesMatch "\.(xlsx|docx)$">
+Header set Content-Disposition "attachment"
+</FilesMatch>
+<FilesMatch "-[A-Za-z0-9_-]{8}\.(js|css|woff2)$">
+Header set Cache-Control "public, max-age=31536000, immutable"
+</FilesMatch>
+# Images and icons rarely change and new versions get new file names, so let
+# browsers keep them for 30 days (pages themselves stay on the short TTL).
+<FilesMatch "\.(webp|jpg|jpeg|png|svg|ico|gif|avif)$">
+Header set Cache-Control "public, max-age=2592000"
+</FilesMatch>
+
+# Basic security headers. HSTS without includeSubDomains/preload, so other
+# subdomains are not affected.
+Header always set Strict-Transport-Security "max-age=31536000"
+Header always set X-Content-Type-Options "nosniff"
+Header always set Referrer-Policy "strict-origin-when-cross-origin"
+Header always set X-Frame-Options "SAMEORIGIN"
+Header always set Permissions-Policy "camera=(), microphone=(), geolocation=()"
+</IfModule>
+
+# Scenario exports must retain their CSV filename instead of downloading as text.
+<FilesMatch "^(restaurant|landscaping)-20-scenarios-v1\.csv$">
+ForceType text/csv
+</FilesMatch>
+<IfModule mod_headers.c>
+<Files "restaurant-20-scenarios-v1.csv">
+Header set Content-Type "text/csv; charset=utf-8"
+Header set Content-Disposition "attachment; filename=restaurant-20-scenarios-v1.csv"
+</Files>
+<Files "landscaping-20-scenarios-v1.csv">
+Header set Content-Type "text/csv; charset=utf-8"
+Header set Content-Disposition "attachment; filename=landscaping-20-scenarios-v1.csv"
+</Files>
+</IfModule>
