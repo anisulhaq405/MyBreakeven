@@ -24,7 +24,7 @@ describe('November topic organization and discovery',()=>{
  });
  it('assigns each guide exactly one real subject owner and covers all November publications and updates',()=>{
   const slugs=allGuideTopics.flatMap(t=>t.slugs);expect(slugs).toHaveLength(254);expect(new Set(slugs).size).toBe(254);
-  expect(businessTopics).toHaveLength(15);expect(novemberGuides).toHaveLength(192); // +4: Semrush batch N1 new guides 2026-12-11; +1: cash-flow-break-even-vs-profit-break-even updated 2026-12-09; +3: Semrush batch 1 guide updates 2026-12-11; +5: Semrush batch 3 guide updates 2026-12-11
+  expect(businessTopics).toHaveLength(15);expect(novemberGuides).toHaveLength(193); // +1: Semrush batch 4 guide update 2026-12-12; +4: Semrush batch N1 new guides 2026-12-11; +1: cash-flow-break-even-vs-profit-break-even updated 2026-12-09; +3: Semrush batch 1 guide updates 2026-12-11; +5: Semrush batch 3 guide updates 2026-12-11
   expect(novemberGuides.filter(p=>p.published.startsWith('2026-11-'))).toHaveLength(81);
   for(const s of slugs)expect(blogPostMap[s],s).toBeDefined();for(const p of novemberGuides)expect(guideTopic(p.slug),p.slug).toBeDefined();
  });
