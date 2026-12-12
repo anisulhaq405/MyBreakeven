@@ -6,6 +6,7 @@ import FreeToolGuide from './FreeToolGuide.jsx';
 import {responsiveFeatureProps} from './responsiveFeatureImages.js';
 import {contributionMargin, markupMargin, marginToMarkup, markupToMargin, paybackPeriod, photographyCodb, salesMix, shopifyPlans, shopifyProfit, tiktokShop, yearsAndMonths} from './profitToolsEngine.js';
 import {carpetCleaningPrice, cleaningQuote} from './cleaningPriceEngine.js';
+import {variableCost} from './variableCostEngine.js';
 
 const usd = new Intl.NumberFormat('en-US', {style:'currency', currency:'USD'});
 const money = value => value === null || value === undefined || !Number.isFinite(value) ? '—' : usd.format(value);
@@ -27,16 +28,18 @@ export const profitToolDefaults = {
   ]},
   carpet: {method:'rooms', rooms:'4', roomPrice:'50', sqft:'1000', sqftPrice:'0.30', steps:'13', stepPrice:'3', stains:'1', stainPrice:'30', protector:'0', upholstery:'0', upholsteryPrice:'65', minimum:'125', laborHours:'3', laborRate:'25', supplies:'30', overhead:'45'},
   cleaningQuote: {property:'house', sqft:'2000', sqftPerHour:'500', cleaners:'2', laborRate:'25', supplies:'10', travel:'10', overhead:'30', margin:'25', addOns:'0', visits:'2'},
+  variableCost: {mode:'perUnit', units:'500', materials:'6', labor:'4', packaging:'1.50', other:'0.50', totalVariable:'6000', fixedCosts:'4000'},
   payback: {mode:'even', investment:'50000', annualCash:'15000', years:'6', discountRate:'8', flows:['10000','15000','20000','20000','20000','','','','','']},
 };
 
-const calculators = {contribution:contributionMargin, markup:markupMargin, codb:photographyCodb, tiktok:tiktokShop, shopify:shopifyProfit, salesMix, payback:paybackPeriod, carpet:carpetCleaningPrice, cleaningQuote};
+const calculators = {contribution:contributionMargin, markup:markupMargin, codb:photographyCodb, tiktok:tiktokShop, shopify:shopifyProfit, salesMix, payback:paybackPeriod, carpet:carpetCleaningPrice, cleaningQuote, variableCost};
 const panelTitles = {
   contribution:['Your product','Contribution margin'], markup:['Your cost and price','Price, markup and margin'],
   codb:['Your yearly numbers','Your cost of doing business'], tiktok:['Your TikTok Shop order','Fees and profit per order'],
   shopify:['Your Shopify order','Fees and profit per order'], salesMix:['Your products and sales mix','Break-even by product'],
   payback:['Your investment','Payback period'],
   carpet:['Your carpet job','Carpet cleaning price'], cleaningQuote:['Your cleaning job','Your cleaning quote'],
+  variableCost:['Your units and costs','Variable, fixed and total cost'],
 };
 export const officeQuoteDefaults = {property:'office', sqft:'5000', sqftPerHour:'2000', cleaners:'1', laborRate:'25', supplies:'10', travel:'10', overhead:'30', margin:'25', addOns:'0', visits:'4'};
 
@@ -350,8 +353,39 @@ function CleaningQuoteResults({r}) {
   </>;
 }
 
-const inputs = {contribution:ContributionInputs, markup:MarkupInputs, codb:CodbInputs, tiktok:TiktokInputs, shopify:ShopifyInputs, carpet:CarpetInputs};
-const results = {contribution:ContributionResults, markup:MarkupResults, codb:CodbResults, tiktok:TiktokResults, shopify:ShopifyResults, salesMix:SalesMixResults, payback:PaybackResults, carpet:CarpetResults, cleaningQuote:CleaningQuoteResults};
+function VariableCostInputs({values, set}) {
+  return <>
+    <label className="tool-field" htmlFor="vc-mode"><span>What do you know?</span>
+      <select id="vc-mode" value={values.mode} onChange={event => set('mode', event.target.value)}>
+        <option value="perUnit">The cost of one unit</option>
+        <option value="totals">My total variable cost</option>
+      </select>
+    </label>
+    <div className="tool-inputs">
+      <Field id="vc-units" label="Units made or sold in the period" help="Products, jobs, meals or hours. Use the same period as fixed costs." step="1" value={values.units} onChange={v => set('units', v)}/>
+      {values.mode === 'perUnit'
+        ? <><Field id="vc-materials" label="Materials per unit ($)" value={values.materials} onChange={v => set('materials', v)}/>
+          <Field id="vc-labor" label="Labor per unit ($)" help="Only pay that rises with each unit, such as hourly or per-job pay." value={values.labor} onChange={v => set('labor', v)}/>
+          <Field id="vc-packaging" label="Packaging and shipping per unit ($)" value={values.packaging} onChange={v => set('packaging', v)}/>
+          <Field id="vc-other" label="Other variable cost per unit ($)" help="Payment fees, commission, fuel per job." value={values.other} onChange={v => set('other', v)}/></>
+        : <Field id="vc-total-variable" label="Total variable cost for the period ($)" help="From your books: materials, hourly labor, packaging and fees for these units." value={values.totalVariable} onChange={v => set('totalVariable', v)}/>}
+      <Field id="vc-fixed" label="Total fixed costs for the period ($)" help="Rent, salaries, insurance, software and loan payments." value={values.fixedCosts} onChange={v => set('fixedCosts', v)}/>
+    </div>
+  </>;
+}
+
+function VariableCostResults({r}) {
+  return <>
+    <Results rows={[['Total variable cost', money(r.totalVariable)], ['Average variable cost per unit', money(r.averageVariable)], ['Average fixed cost per unit', money(r.averageFixed)], ['Total cost', money(r.totalCost)]]}/>
+    {r.units > 0
+      ? <p className="profit-tool-note">Each unit costs <strong>{money(r.averageTotal)}</strong> in total: {money(r.averageVariable)} variable + {money(r.averageFixed)} fixed. Variable costs are {pct(r.variableShare)} of total cost.</p>
+      : <p className="profit-tool-note" role="status">Enter more than zero units to see the cost per unit.</p>}
+    <Breakdown caption="Costs for the period" rows={[['Total variable cost', money(r.totalVariable)], ['Total fixed cost', money(r.fixedCosts)], ['Total cost', money(r.totalCost)], ['Average total cost per unit', money(r.averageTotal)]]}/>
+  </>;
+}
+
+const inputs = {contribution:ContributionInputs, markup:MarkupInputs, codb:CodbInputs, tiktok:TiktokInputs, shopify:ShopifyInputs, carpet:CarpetInputs, variableCost:VariableCostInputs};
+const results = {contribution:ContributionResults, markup:MarkupResults, codb:CodbResults, tiktok:TiktokResults, shopify:ShopifyResults, salesMix:SalesMixResults, payback:PaybackResults, carpet:CarpetResults, cleaningQuote:CleaningQuoteResults, variableCost:VariableCostResults};
 
 export default function ProfitToolCalculator({tool, slug}) {
   const kind = tool.kind;

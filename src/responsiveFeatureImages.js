@@ -39,6 +39,8 @@ optimized.add('etsy-fee-calculator-feature.webp');
 for (const name of ['contribution-margin-calculator','markup-calculator','photography-codb-calculator','tiktok-shop-fee-calculator','shopify-profit-calculator','sales-mix-break-even-calculator','payback-period-calculator']) optimized.add(`${name}-20261209.webp`);
 // December 11, 2026 Semrush Batch N1 calculators and guides.
 for (const name of ['carpet-cleaning-price-calculator','cleaning-quote-calculator','commercial-cleaning-prices','wedding-photography-pricing','event-photography-pricing','food-truck-catering-pricing']) optimized.add(`${name}-20261211.webp`);
+// December 12, 2026 Semrush Batch N2 calculator and guides.
+for (const name of ['variable-cost-calculator','marginal-benefit','how-to-start-a-cleaning-business','operating-income','photoshoot-pricing','landscaping-prices','depreciation-journal-entry','food-truck-startup-cost']) optimized.add(`${name}-20261212.webp`);
 optimized.add('restaurant-cash-flow-forecast-editorial.webp');
 for(const slug of ['cash-flow-statement','operating-cash-flow','cash-flow-problems']) optimized.add(`${slug}-editorial-20261025.webp`);
 for (const image of Object.values(featureDeliveryAssets)) optimized.add(image.split('/').pop());

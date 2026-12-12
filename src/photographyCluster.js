@@ -16,7 +16,8 @@ export const photographyClusters = [
     "slugs": [
       "photography-pricing-packages",
       "photography-cost-per-session-editing",
-      "wedding-photography-pricing"
+      "wedding-photography-pricing",
+      "photoshoot-pricing"
     ]
   },
   {

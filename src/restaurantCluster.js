@@ -7,7 +7,8 @@ export const restaurantClusters = [
     "slugs": [
       "how-to-start-restaurant",
       "restaurant-business-plan",
-      "how-much-does-it-cost-to-open-a-restaurant"
+      "how-much-does-it-cost-to-open-a-restaurant",
+      "food-truck-startup-cost"
     ]
   },
   {
