@@ -1,6 +1,7 @@
 import {netCashFlowCtrDate} from '../src/netCashFlowCtrReview.js';
 import {calculatorFeatureCovers} from '../src/calculatorFeatureCovers.js';
 import {batchThreeResources,newPlanningDate} from '../src/batchThreeResources.js';
+import {n3Resources,n3Date} from '../src/n3Templates20261213.js';
 import {batchThreeDate, batchThreeReviews} from '../src/batchThreeReviews.js';
 import {batchTwoRevisions} from "../src/batchTwoRevisions.js";
 import {batchTwoDate, batchTwoResources} from "../src/batchTwoResources.js";
@@ -122,13 +123,14 @@ for (const [route, [title, originalDescription, heading, privatePage = false]] o
   }
   if (authorityPages[route]) {
     const page = pageSchema["@graph"].find(entity => entity["@type"] === "WebPage");
-    page.datePublished = batchThreeResources[route] ? newPlanningDate : batchTwoResources[route] ? batchTwoDate : batchOneResources[route] ? batchOneDate : route === "resources/budget-vs-actual-template" ? day1PlanningRelease.date : route === "resources/cleaning-business-budget-template" ? "2026-10-11" : "2026-10-10";
+    page.datePublished = n3Resources[route] ? n3Date : batchThreeResources[route] ? newPlanningDate : batchTwoResources[route] ? batchTwoDate : batchOneResources[route] ? batchOneDate : route === "resources/budget-vs-actual-template" ? day1PlanningRelease.date : route === "resources/cleaning-business-budget-template" ? "2026-10-11" : "2026-10-10";
     page.dateModified = authorityReviewDates[route] || (route === "resources/cleaning-job-cost-worksheet" ? "2026-10-14" : ["resources", "resources/cleaning-business-budget-template"].includes(route) ? "2026-10-11" : "2026-10-10");
     if(detailedPlanResources[route]) {const p=detailedPlanResources[route];page.datePublished=detailedPlanDate;page.dateModified=p.kind==='fiveYear'?batchTwoDate:detailedPlanDate;page.primaryImageOfPage={"@type":"ImageObject",url:`https://mybreakeven.com/images/resources/${p.preview}`,width:850,height:1100};pageSchema["@graph"].push({"@type":"FAQPage",mainEntity:(p.kind==='fiveYear'?fiveYearPlanFaq:generalPlanFaq).map(([q,a])=>({"@type":"Question",name:q,acceptedAnswer:{"@type":"Answer",text:a}}))});}
     if(businessPlanKey(route)) {page.datePublished=businessPlanDate;page.dateModified=businessPlanDate;page.primaryImageOfPage={"@type":"ImageObject",url:`https://mybreakeven.com/images/resources/${businessPlanKey(route)}-business-plan-example.webp`,width:850,height:1100};}
     if(route==='resources/income-statement-template'){page.datePublished=statementResource.date;page.dateModified=statementResource.updated;page.primaryImageOfPage={'@type':'ImageObject',url:'https://mybreakeven.com'+statementResource.image,width:1200,height:675};pageSchema['@graph'].push({'@type':'FAQPage',mainEntity:statementFaq.map(([q,a])=>({'@type':'Question',name:q,acceptedAnswer:{'@type':'Answer',text:a}}))});}
-    const batchResource = batchThreeResources[route] || batchTwoResources[route] || batchOneResources[route];
-    const resourceFaq = batchResource ? [...(batchResource.faq || []), ...(resourceDepth[route]?.faq || [])] : [];
+    const batchResource = n3Resources[route] || batchThreeResources[route] || batchTwoResources[route] || batchOneResources[route];
+    const resourceFaq = batchResource ? [...(batchResource.faq || []), ...((batchResource.depth || resourceDepth[route])?.faq || [])] : [];
+    if (n3Resources[route]) { page.dateModified = n3Date; page.primaryImageOfPage = {"@type":"ImageObject",url:`https://mybreakeven.com/images/resources/${n3Resources[route].image}.webp`,width:1200,height:675}; page.author = {"@type":"Person",name:"Anis Ul Haq",url:"https://mybreakeven.com/founder/"}; }
     if (resourceFaq.length) pageSchema["@graph"].push({
       "@type":"FAQPage", mainEntity:resourceFaq.map(([q,a])=>({"@type":"Question",name:q,acceptedAnswer:{"@type":"Answer",text:a}})),
     });
