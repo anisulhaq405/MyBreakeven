@@ -32,8 +32,8 @@ describe("central blog registry", () => {
       "october19Keyword",
       "october21Draft", "october20Draft",
     ]);
-    expect(blogPosts).toHaveLength(261);
-    expect(Object.keys(blogPostMap)).toHaveLength(261);
+    expect(blogPosts).toHaveLength(262);
+    expect(Object.keys(blogPostMap)).toHaveLength(262);
     expect(blogLibrarySummary.guideCount).toBe(blogPosts.length);
     expect(blogLibrarySummary.modelCount).toBe(blogModels.length);
     expect(blogModels).toHaveLength(8);

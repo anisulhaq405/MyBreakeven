@@ -9,6 +9,7 @@ import {semrushN1LinkFixes} from './semrushN1LinkFixes20261211.js';
 import {semrushN2LinkFixes} from './semrushN2LinkFixes20261212.js';
 import {semrushN3LinkFixes} from './semrushN3LinkFixes20261213.js';
 import {semrushBatch4Review, semrushBatch4LinkFixes} from './semrushBatch4Review20261212.js';
+import {semrushN4Review, semrushN4LinkFixes} from './semrushN4Review20261214.js';
 import {onPageHeadingFixes, industrySourceFixes, industrySourceAppends} from './onPageReview20261210.js';
 
 export const ctrReviewDate = '2026-12-09';
@@ -153,7 +154,7 @@ export const ctrReview = {
 
 // December 11, 2026: Semrush keyword review, batch 2. Merged into any earlier review of the same
 // guide so earlier titles, answer boxes and FAQ additions are kept.
-for (const [slug, update] of [...Object.entries(semrushBatch2Review), ...Object.entries(semrushBatch3Review), ...Object.entries(semrushBatch4Review)]) {
+for (const [slug, update] of [...Object.entries(semrushBatch2Review), ...Object.entries(semrushBatch3Review), ...Object.entries(semrushBatch4Review), ...Object.entries(semrushN4Review)]) {
   const earlier = ctrReview[slug] || {};
   const faqAdd = [...(earlier.faqAdd || []), ...(update.faqAdd || [])];
   ctrReview[slug] = {...earlier, ...update, ...(faqAdd.length ? {faqAdd} : {})};
@@ -217,7 +218,7 @@ export const ctrLinkFixes = {
 };
 
 // December 10, 2026 on-page review: plain-language headings, added after any earlier fixes.
-for (const [slug, fixes] of [...Object.entries(onPageHeadingFixes), ...Object.entries(industrySourceFixes), ...Object.entries(semrushBatch1LinkFixes), ...Object.entries(semrushBatch2LinkFixes), ...Object.entries(semrushBatch3LinkFixes), ...Object.entries(semrushN1LinkFixes), ...Object.entries(semrushBatch4LinkFixes), ...Object.entries(semrushN2LinkFixes), ...Object.entries(semrushN3LinkFixes)]) ctrLinkFixes[slug] = [...(ctrLinkFixes[slug] || []), ...fixes];
+for (const [slug, fixes] of [...Object.entries(onPageHeadingFixes), ...Object.entries(industrySourceFixes), ...Object.entries(semrushBatch1LinkFixes), ...Object.entries(semrushBatch2LinkFixes), ...Object.entries(semrushBatch3LinkFixes), ...Object.entries(semrushN1LinkFixes), ...Object.entries(semrushBatch4LinkFixes), ...Object.entries(semrushN2LinkFixes), ...Object.entries(semrushN3LinkFixes), ...Object.entries(semrushN4LinkFixes)]) ctrLinkFixes[slug] = [...(ctrLinkFixes[slug] || []), ...fixes];
 
 export function applyCtrReview(post) {
   const review = ctrReview[post.slug];

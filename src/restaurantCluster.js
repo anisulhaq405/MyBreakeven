@@ -19,7 +19,8 @@ export const restaurantClusters = [
       "how-to-start-coffee-shop",
       "coffee-shop-business-plan",
       "cafe-opening-costs",
-      "coffee-shop-drink-contribution-margin"
+      "coffee-shop-drink-contribution-margin",
+      "how-much-do-coffee-shop-owners-make"
     ]
   },
   {
