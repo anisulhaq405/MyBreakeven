@@ -10,6 +10,7 @@ import {semrushN2LinkFixes} from './semrushN2LinkFixes20261212.js';
 import {semrushN3LinkFixes} from './semrushN3LinkFixes20261213.js';
 import {semrushBatch4Review, semrushBatch4LinkFixes} from './semrushBatch4Review20261212.js';
 import {semrushN4Review, semrushN4LinkFixes} from './semrushN4Review20261214.js';
+import {cashQuickAnswers} from './cashQuickAnswers20261214.js';
 import {onPageHeadingFixes, industrySourceFixes, industrySourceAppends} from './onPageReview20261210.js';
 
 export const ctrReviewDate = '2026-12-09';
@@ -150,6 +151,8 @@ export const ctrReview = {
   ...oldPagesReview,
   // December 11, 2026: Semrush keyword review, batch 1 of older pages.
   ...semrushBatch1Review,
+  // December 14, 2026: quick answers for three cash flow guides that had none.
+  ...cashQuickAnswers,
 };
 
 // December 11, 2026: Semrush keyword review, batch 2. Merged into any earlier review of the same
