@@ -1,6 +1,7 @@
 // Semrush Batch N2 (2026-12-12): owns "how much do landscapers charge per hour" / "landscaper salary" /
 // "landscaping pricing chart". Mowing prices stay with lawn-care-pricing-per-acre and monthly maintenance
-// prices stay with landscaping-maintenance-contract-pricing.
+// prices stay with landscaping-maintenance-contract-pricing. Batch N4 (2026-12-14) adds yard and
+// property cleanup prices here instead of a separate thin cleanup calculator.
 const title = 'How Much Do Landscapers Charge Per Hour? Landscaping Prices';
 const description = 'How much do landscapers charge per hour? See 2026 hourly rates, a landscaping price chart, landscaper pay from BLS and how to set your own hourly rate.';
 export const landscapingPricesGuide = {
@@ -15,7 +16,7 @@ export const landscapingPricesGuide = {
   tags:['Landscaping prices','Hourly rates','Landscaper pay'],
   cluster:'landscaping',
   published:'2026-12-12',
-  modified:'2026-12-12',
+  modified:'2026-12-14',
   editorialStatus:'published',
   image:'/images/blog/landscaping-prices-20261212.webp',
   alt:'Landscaping price card showing landscapers charge about $50 to $100 an hour and a $104 crew-hour rate example',
@@ -24,7 +25,7 @@ export const landscapingPricesGuide = {
   answerHtml:`<h2 id="answer-summary">How much do landscapers charge per hour?</h2><p>Most landscapers charge about <strong>$50 to $100 an hour per worker</strong>. <a href="https://www.taskrabbit.com/cost-guides/landscaping">TaskRabbit</a> puts the US average at <strong>$51 an hour</strong> (December 2026), and <a href="https://www.nerdwallet.com/home-ownership/home-improvement/learn/landscaping-cost">NerdWallet</a> lists $50 to $100 for landscaper labor. Landscape designers and architects charge more.</p><p>Landscaping workers themselves earn a median of <strong>$18.82 an hour</strong> (BLS, May 2025). The gap pays for equipment, insurance, travel, overhead and profit.</p>`,
   sectionLinks:[
     ['hourly-rates','Hourly rates'],['price-chart','Price chart'],['landscaper-pay','Landscaper pay'],
-    ['set-your-rate','Set your hourly rate'],['job-example','Job example'],['what-changes-price','What changes the price'],
+    ['set-your-rate','Set your hourly rate'],['job-example','Job example'],['yard-cleanup-prices','Yard cleanup prices'],['what-changes-price','What changes the price'],
   ],
   faq:[
     {q:'What is the average hourly rate for a landscaper?',a:'TaskRabbit puts the US average at $51 an hour in December 2026, with state averages from about $36 to $70. NerdWallet lists landscaper labor at $50 to $100 an hour.'},
@@ -33,6 +34,7 @@ export const landscapingPricesGuide = {
     {q:'Do landscapers charge per hour or per job?',a:'Both. Small or unclear jobs are often priced per hour. Larger projects, such as planting beds or patios, are usually priced per job, based on the hours, materials and equipment needed.'},
     {q:'How much do landscapers charge for planting?',a:'TaskRabbit lists $40 to $1,200 for planting trees, flowers or plants, depending on the size and number of plants. Plants are often charged on top of labor with a markup.'},
     {q:'How much does landscaping cost per month?',a:'It depends on the services and visits. Monthly maintenance contracts are covered in our landscaping maintenance contract pricing guide.'},
+    {q:'How much does a yard or property cleanup cost?',a:'Angi puts the 2026 national average for yard cleanup at $360, with most homeowners paying $200 to $600. Leaf removal runs about $190 to $600, and hauling leaf and branch debris adds about $5 to $10 a bag.'},
   ],
   html:`
 <h2 id="hourly-rates">Landscaping hourly rates in 2026</h2>
@@ -54,6 +56,12 @@ export const landscapingPricesGuide = {
 <p>A homeowner wants a new flower bed. The 2-person crew needs 3 hours, and the plants and soil cost $240.</p>
 <ul><li><strong>Labor:</strong> 3 crew hours × $104 = $312.</li><li><strong>Materials:</strong> $240 + 20% markup = $288.</li><li><strong>Quote:</strong> $312 + $288 = <strong>$600</strong>.</li></ul>
 <p>Write the scope on the quote (bed size, number of plants, mulch depth) so extra requests become a <a href="/blogs/landscaping-change-order-cost/">change order</a>, not free work.</p>
+<h2 id="yard-cleanup-prices">Yard cleanup and property cleanup prices</h2>
+<p>A spring or fall cleanup (leaves, branches, beds, edges and hauling) is usually quoted as one job. <a href="https://www.angi.com/articles/yard-clean-up-cost.htm">Angi</a> puts the 2026 national average at <strong>$360</strong>, and most homeowners pay <strong>$200 to $600</strong>.</p>
+<div class="article-table-scroll"><table><caption>Typical yard cleanup prices (Angi, 2026)</caption><thead><tr><th scope="col">Cleanup task</th><th scope="col">Typical price</th></tr></thead><tbody><tr><td>Whole yard cleanup</td><td>$200–$600 (average $360)</td></tr><tr><td>Charged by the hour</td><td>$30–$80 an hour</td></tr><tr><td>Leaf removal</td><td>$190–$600</td></tr><tr><td>Weeding</td><td>$50–$150</td></tr><tr><td>Hedge and tree pruning</td><td>$270–$1,400</td></tr><tr><td>Hauling leaf and branch debris</td><td>$5–$10 a bag</td></tr><tr><td>Hauling concrete or building leftovers</td><td>$250–$550 extra</td></tr></tbody></table></div>
+<p><strong>Example quote with the crew rate above:</strong> a 2-person crew needs 3 hours for a fall cleanup, and fills 12 bags of leaves and branches.</p>
+<ul><li><strong>Labor:</strong> 3 crew hours × $104 = $312.</li><li><strong>Disposal:</strong> 12 bags × $5 = $60.</li><li><strong>Quote:</strong> $312 + $60 = <strong>$372</strong>, close to Angi’s $360 average.</li></ul>
+<p>Overgrown or neglected property cleanups take longer and fill a trailer, not bags. Walk the property first, and price the dump fee and extra trips on the quote. If you sell cleanups to the same customers every spring and fall, see <a href="/blogs/landscaping-maintenance-contract-pricing/">maintenance contract pricing</a>.</p>
 <h2 id="what-changes-price">What changes landscaping prices</h2>
 <ul><li><strong>Location:</strong> city rates can be well above rural rates.</li><li><strong>Type of work:</strong> hardscaping costs more per square foot than planting.</li><li><strong>Access:</strong> slopes, tight gates and long carries add time.</li><li><strong>Season:</strong> spring is the busiest season, so prices and wait times rise.</li><li><strong>Design work:</strong> a designer or architect adds a separate fee.</li><li><strong>Disposal:</strong> hauling away old soil, sod or stone adds cost.</li></ul>
 <p>To see how many jobs a month cover your costs and your own pay, use the <a href="/calculators/landscaping-break-even-calculator/">landscaping break-even calculator</a>.</p>`,
