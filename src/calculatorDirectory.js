@@ -1,3 +1,4 @@
+import {topicFeatureImageFor} from './topicFeatureImages.js';
 import {calculatorFeatureCovers} from './calculatorFeatureCovers.js';
 import {titledFeatureImage} from './featureTitleCovers.js';
 import { freeTools } from './freeTools.js';
@@ -10,8 +11,8 @@ import { industries } from './industries.js';
 export const calculatorDirectory = [
   ...Object.entries(industryPages).map(([slug, page]) => [slug, {
     name: page.title, category: `${industries[page.key].short} planning`, intro: page.lead,
-    mode: 'industry', image: titledFeatureImage(slug,`/images/tools/${page.key}-break-even-feature-20261016.webp`,'calculator'),
-    alt: `${industries[page.key].short} break-even planning`, theme: toolThemes[page.key],
+    mode: 'industry', image: topicFeatureImageFor(`calculators/${slug}`)?.image || titledFeatureImage(slug,`/images/tools/${page.key}-break-even-feature-20261016.webp`,'calculator'),
+    alt: topicFeatureImageFor(`calculators/${slug}`)?.alt || `${industries[page.key].short} break-even planning`, theme: toolThemes[page.key],
   }]),
   ...Object.entries(freeTools).map(([slug, tool]) => [slug, {...tool, ...calculatorFeatureCovers[slug]}]),
 ].reverse();

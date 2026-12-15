@@ -2,9 +2,10 @@ import React from 'react';
 import SecondaryLayout from '../SecondaryLayout.jsx';
 import FundingCalculator from '../FundingCalculator.jsx';
 import {fundingTools} from '../fundingTools.js';
+import {withTopicFeatureImage} from '../topicFeatureImages.js';
 import '../free-tools.css';
 
 export default function FundingRoute({path}) {
   const slug=path.split('/')[2];
-  return <SecondaryLayout><FundingCalculator key={slug} tool={fundingTools[slug]} slug={slug}/></SecondaryLayout>;
+  return <SecondaryLayout><FundingCalculator key={slug} tool={withTopicFeatureImage(`calculators/${slug}`, fundingTools[slug])} slug={slug}/></SecondaryLayout>;
 }

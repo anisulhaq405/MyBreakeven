@@ -1,3 +1,4 @@
+import {topicFeatureImageFor} from '../../topicFeatureImages.js';
 import {financeFeatureAssets,financeFeatureCaption} from '../../financeFeatureAssets.js';
 // Original supporting guides from the approved blueprint register; no private keyword data.
 export const financeGuideDate = '2026-10-26';
@@ -163,3 +164,5 @@ for (const post of financeCompletionPosts) {const [q,a]=finalQuestions[post.id];
 // Feature-only update; preserve article body, original publication dates and calculations.
 for (const post of financeCompletionPosts) Object.assign(post,financeFeatureAssets[post.slug],{imageCaption:financeFeatureCaption});
 Object.assign(financialRatiosHub,financeFeatureAssets["financial-ratios"]);
+// December 15, 2026: topic-specific featured image built from the guide's ratio table.
+Object.assign(financialRatiosHub,topicFeatureImageFor('guides/financial-ratios')||{});

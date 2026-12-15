@@ -13,3 +13,11 @@ export const calculatorFeatureCovers = {
     alt: 'Technician inspecting commercial equipment and recording its condition',
   },
 };
+
+// December 15, 2026: topic-specific images (see src/topicFeatureImages.js) replace these covers.
+// Kept inline so this shared module does not load the full topic-image registry.
+const topicCovers = {
+  'business-roi-calculator': {"image": "/images/topic-covers/topic-business-roi-calculator-20261215.webp", "alt": "Business ROI example: $2,400 of savings minus $1,800 total costs leaves $600, a 33.33% ROI with a six-month payback"},
+  'year-over-year-growth-calculator': {"image": "/images/topic-covers/topic-year-over-year-growth-calculator-20261215.webp", "alt": "Year-over-year bars: Q2 revenue rose from $80,000 to $92,000, a $12,000 change or 15% growth"},
+};
+for (const [slug, cover] of Object.entries(topicCovers)) Object.assign(calculatorFeatureCovers[slug], cover);
