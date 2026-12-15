@@ -47,3 +47,33 @@ export const gscWeakPagesGuideLinkFixes = {
     ['<h2 id="decision">', marketShare + freeSources + '<h2 id="decision">'],
   ],
 };
+
+// Items 6 and 10 of the same review (approved December 15, 2026):
+// - photography-business-profit-margin: 55 impressions at position 6.7 with no clicks. The page
+//   already answers the question, so only the title and meta change.
+// - small-business-inventory-management: 53 impressions at position 17. Queries "inventory
+//   management in working capital" (38), "stock reconciliation for storekeepers" (49) and
+//   "management of inventory debtors and cash" (71) had no matching section.
+const inventoryWorkingCapital = '<h2 id="inventory-working-capital">Inventory management in working capital</h2><p><strong>Working capital = current assets − current liabilities.</strong> Inventory is a current asset, but it is not cash. Every dollar sitting on the shelf is a dollar you cannot use for wages, rent or suppliers until the stock sells and the customer pays.</p><p>Three numbers show how long your cash is tied up:</p><ul><li><strong>Days inventory outstanding (DIO)</strong> = average inventory ÷ yearly cost of goods sold × 365. Example: $18,000 ÷ $108,000 × 365 = about 61 days on the shelf.</li><li><strong>Days sales outstanding (DSO)</strong> = how many days customers (debtors) take to pay you. Example: 20 days.</li><li><strong>Days payable outstanding (DPO)</strong> = how many days you take to pay suppliers. Example: 30 days.</li></ul><p><strong>Cash conversion cycle = DIO + DSO − DPO</strong> = 61 + 20 − 30 = <strong>51 days</strong>. That is how long each dollar spent on stock is away from your bank account.</p><p>To free cash, order slow items in smaller amounts, clear old or damaged stock, collect from customers sooner and agree longer supplier terms. In the example, cutting average stock from $18,000 to $15,000 frees $3,000 and brings DIO down to about 51 days.</p><p>Learn the full formula in <a href="/blogs/how-to-calculate-working-capital/">how to calculate working capital</a>.</p>';
+
+const inventoryReconciliation = '<h2 id="stock-reconciliation-steps">Stock reconciliation step by step (for storekeepers)</h2><p>Stock reconciliation means checking that the stock record matches what is really on the shelf, then fixing and explaining any difference. Use the same one-SKU case from above:</p><ol><li><strong>Take the opening balance</strong> from the record: 120 units.</li><li><strong>Add everything that came in:</strong> 80 units received + 5 resellable returns.</li><li><strong>Subtract everything that went out:</strong> 140 units shipped + 3 damaged units written off.</li><li><strong>Work out expected stock:</strong> 120 + 80 + 5 − 140 − 3 = <strong>62 units</strong>.</li><li><strong>Count the shelf</strong> on the same day, before new receipts or shipments: 60 units.</li><li><strong>Find the difference:</strong> 60 − 62 = −2 units. At $12 a unit, that is $24.</li><li><strong>Investigate before adjusting:</strong> check delivery notes, shipping records, returns and other locations.</li><li><strong>Record an approved adjustment</strong> only for the part you cannot explain, with the date, the reason and who approved it.</li></ol><p>Keep a simple reconciliation sheet with these columns: date, SKU, opening units, received, returned, shipped, damaged, expected, counted, difference, reason and approved by.</p>';
+
+gscWeakPagesGuideReview['photography-business-profit-margin'] = {
+  seoTitle: 'Photography Profit Margin: How to Calculate It',
+  metaDescription: 'Photography profit margin = profit ÷ sales × 100. Example: $5,000 of sessions leaves $850 (17%) after costs, overhead and owner pay. Free calculator.',
+};
+
+gscWeakPagesGuideReview['small-business-inventory-management'] = {
+  modified: gscWeakPagesGuideDate,
+  seoTitle: 'Small Business Inventory Management Guide',
+  metaDescription: 'Manage small business inventory: reconcile stock step by step, see how stock ties up working capital and cash, and use a free one-SKU worked example.',
+  faqAdd: [
+    {q: 'How does inventory affect working capital?', a: 'Inventory is a current asset, so it counts in working capital, but it is not cash. Cash spent on stock returns only when the stock sells and the customer pays. In the example, $18,000 of stock sits for about 61 days.'},
+    {q: 'How do I do a stock reconciliation?', a: 'Start with the opening balance, add receipts and returns, subtract shipments and write-offs, then count the shelf. 120 + 80 + 5 − 140 − 3 = 62 expected units; a count of 60 means a 2-unit ($24) difference to investigate.'},
+    {q: 'What is the cash conversion cycle?', a: 'Days inventory outstanding + days customers take to pay − days you take to pay suppliers. 61 + 20 − 30 = 51 days that cash is tied up.'},
+  ],
+};
+
+gscWeakPagesGuideLinkFixes['small-business-inventory-management'] = [
+  ['<h2 id="routine">', inventoryWorkingCapital + inventoryReconciliation + '<h2 id="routine">'],
+];

@@ -24,3 +24,31 @@ export const industryQuickAnswers = {
     link: ['/calculators/photography-cost-of-doing-business-calculator/', 'photography cost of doing business calculator', 'To find a minimum price per session from yearly costs, use the'],
   },
 };
+
+// December 15, 2026 Search Console review (items 7 and 9): mobile detailing had 61 impressions at
+// position 9.8 with no clicks; agency (74, position 25) and ecommerce (115, position 27, "breakeven
+// cpa for ecommerce") had no worked answer. Agency and ecommerce rows use the detailed calculators'
+// starting inputs (agencyDefaults, ecommerceDetailedDefaults); detailing uses industries.detailing.
+export const industryQuickAnswersGscWeak = {
+  detailing: {
+    question: 'How many jobs does a mobile detailing business need to break even?',
+    formula: 'Break-even jobs = monthly fixed costs ÷ contribution per job. Contribution per job is the job price minus supplies, technician pay, travel and water, lead cost and card fees.',
+    rows: [['Average job price', '$240.00'], ['Supplies $32 + technician pay $70 + travel, water and equipment $16 + lead cost $14 + 2.9% card fee $6.96', '−$138.96'], ['Contribution per job', '$101.04'], ['Overhead $2,800 + owner pay $4,500 + profit $1,200', '$8,500 a month'], ['Jobs needed: $8,500 ÷ $101.04 = 84.1', '85 a month (about 20 a week)']],
+    note: 'Overhead alone ($2,800 ÷ $101.04) needs 28 jobs. The example team of three has time for about 85 jobs, so the plan only just fits.',
+    link: ['/calculators/mobile-detailing-travel-profit-calculator/', 'mobile detailing travel profit calculator', 'To check if a far-away job still pays, use the'],
+  },
+  agency: {
+    question: 'How many clients does an agency need to break even?',
+    formula: 'Break-even clients = monthly fixed costs ÷ contribution per client. Contribution per client is the monthly retainer minus contractors, software, other client costs and card fees.',
+    rows: [['Monthly retainer per client', '$3,000.00'], ['Contractors $600 + software $100 + other $50 + 3% fee $90', '−$840.00'], ['Contribution per client', '$2,160.00'], ['Overhead $2,500 + staff payroll $8,000 = $10,500 ÷ $2,160 = 4.9', '5 clients to break even'], ['Add owner pay $4,000: $14,500 ÷ $2,160 = 6.7', '7 clients']],
+    note: 'With a $2,000 profit goal and $1,200 to win three new clients, the plan needs 9 clients. The example team has time for 12.',
+  },
+  ecommerce: {
+    question: 'How many orders does an online store need to break even?',
+    formula: 'Break-even orders = monthly fixed costs ÷ contribution per order. Break-even CPA (the most you can spend on ads per order) = order price minus all other costs per order.',
+    rows: [['Average order price', '$86.00'], ['Product $29 + shipping $6 + packaging $2 + packing labor $7 + other $1 + 3.2% fees $2.75', '−$47.75'], ['Break-even CPA (contribution before ads)', '$38.25 per order'], ['Contribution after $13 ad cost per order', '$25.25'], ['Overhead only: $7,800 ÷ $25.25', '309 orders a month'], ['With owner pay $5,000 and profit $2,000: $14,800 ÷ $25.25', '587 orders a month (about 20 a day)']],
+    note: 'If ads cost more than $38.25 per order, every order loses money before rent and pay. At $13 per order, $25.25 is left for fixed costs.',
+  },
+};
+
+Object.assign(industryQuickAnswers, industryQuickAnswersGscWeak);

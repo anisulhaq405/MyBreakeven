@@ -1,4 +1,7 @@
 import {oldPagesReview} from '../src/content/blogs/oldPagesReview20261210.js';
+import {gscWeakPagesGuideReview} from '../src/content/blogs/gscWeakPagesReview20261215.js';
+// December 15, 2026 GSC review updated the inventory guide (date and three FAQs).
+const laterReview = slug => oldPagesReview[slug] ?? gscWeakPagesGuideReview[slug];
 import {expectedGrowthDate as expectedDate} from '../src/organicGrowthUpdates.js';
 import fs from 'node:fs/promises';
 import assert from 'node:assert/strict';
@@ -16,8 +19,8 @@ for(const p of posts){
  assert(h.includes(oldPagesReview[p.slug]?.answerHtml??p.answerHtml));assert(h.includes(featured(p)));
  const nodes=[...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(m=>{const j=JSON.parse(m[1]);return j['@graph']||[j]});
  const article=nodes.find(n=>n['@type']==='BlogPosting'),faq=nodes.find(n=>n['@type']==='FAQPage');
- assert.equal(article.datePublished,'2026-11-11');assert.equal(article.dateModified,oldPagesReview[p.slug]?.modified??expectedDate(p.slug,'2026-11-11'));
- assert.equal(faq.mainEntity.length,6+(oldPagesReview[p.slug]?.faqAdd?.length||0));for(const f of p.faq)assert(faq.mainEntity.some(n=>n.name===f.q&&n.acceptedAnswer.text===f.a));
+ assert.equal(article.datePublished,'2026-11-11');assert.equal(article.dateModified,laterReview(p.slug)?.modified??expectedDate(p.slug,'2026-11-11'));
+ assert.equal(faq.mainEntity.length,6+(laterReview(p.slug)?.faqAdd?.length||0));for(const f of p.faq)assert(faq.mainEntity.some(n=>n.name===f.q&&n.acceptedAnswer.text===f.a));
  for(const[,href]of p.html.matchAll(/href="(\/[^"#?]+)"/g))assert((await fs.stat(href.endsWith('.html')?path.join('dist',href):path.join('dist',href,'index.html'))).isFile(),href);
  const sizes=[];
  for(const w of [1200,800,400]){const file='dist'+featured(p).replace('.webp',w===1200?'.webp':`-${w}.webp`),m=await sharp(file).metadata(),bytes=(await fs.stat(file)).size;assert.equal(m.width,w);assert.equal(m.height,w*9/16);assert(bytes<250000);sizes.push({width:w,height:m.height,bytes});}
