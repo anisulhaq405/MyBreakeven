@@ -2,6 +2,7 @@
 // with hundreds of impressions and no clicks. Titles and descriptions now lead with the
 // formula and the worked-example answer already on each page. Two guides gain an answer box.
 import {oldPagesReview, oldPagesLinkFixes} from './oldPagesReview20261210.js';
+import {topicFeatureImageFor, topicFeatureCaption} from '../../topicFeatureImages.js';
 import {semrushBatch1Review, semrushBatch1LinkFixes} from './semrushBatch1Review20261211.js';
 import {semrushBatch2Review, semrushBatch2LinkFixes} from './semrushBatch2Review20261211.js';
 import {semrushBatch3Review, semrushBatch3LinkFixes} from './semrushBatch3Review20261211.js';
@@ -230,7 +231,8 @@ export function applyCtrReview(post) {
   const review = ctrReview[post.slug];
   const linkFixes = ctrLinkFixes[post.slug];
   const sourceAppend = industrySourceAppends[post.slug];
-  if (!review && !linkFixes && !sourceAppend) return post;
+  const topicImage = topicFeatureImageFor(`blogs/${post.slug}`);
+  if (!review && !linkFixes && !sourceAppend && !topicImage) return post;
   const {faqAdd, ...fields} = review || {};
   const reviewed = {...post, ...fields};
   if (faqAdd) reviewed.faq = [...(post.faq || []), ...faqAdd];
@@ -239,6 +241,8 @@ export function applyCtrReview(post) {
     reviewed.html = reviewed.html.replace(from, to);
   }
   if (sourceAppend) reviewed.queryReviewHtml = (post.queryReviewHtml || '') + sourceAppend;
+  // December 15, 2026: topic-specific featured image built from this guide's worked example.
+  if (topicImage) Object.assign(reviewed, {image: topicImage.image, alt: topicImage.alt, imageCaption: topicFeatureCaption});
   originals.set(reviewed, post);
   return reviewed;
 }

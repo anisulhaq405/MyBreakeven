@@ -9,6 +9,7 @@ import CleaningDetailedMethod from './CleaningDetailedMethod.jsx';
 import EcommerceDetailedCalculator from './EcommerceDetailedCalculator.jsx';
 import EcommerceDetailedMethod from './EcommerceDetailedMethod.jsx';
 import {titledFeatureImage} from './featureTitleCovers.js';
+import {topicFeatureImageFor} from './topicFeatureImages.js';
 import LandscapingTargetGuide from './LandscapingTargetGuide.jsx';
 import { useEditedResultTracking } from './useProductTracking';
 import { responsiveFeatureProps } from './responsiveFeatureImages.js';
@@ -177,7 +178,7 @@ export default function IndustryPage({ slug }) {
           <div><b>{example.wholeCapacity}</b> whole {industry.unit} capacity</div>
         </aside>}
       </section>
-      <figure className="industry-tool-feature"><img src={titledFeatureImage(Object.keys(industryPages).find(key=>industryPages[key].key===page.key),`/images/tools/${page.key}-break-even-feature-20261016.webp`,'calculator')} {...responsiveFeatureProps(titledFeatureImage(Object.keys(industryPages).find(key=>industryPages[key].key===page.key),`/images/tools/${page.key}-break-even-feature-20261016.webp`,'calculator'))} alt={`${industry.short} break-even planning: direct costs, contribution, monthly sales target and working capacity.`} width="1200" height="675" decoding="async"/><figcaption>{page.key === 'agency' ? 'An agency' : `A ${industry.short.toLowerCase()}`} planning model: use your own price, costs and delivery capacity.</figcaption></figure>
+      <figure className="industry-tool-feature"><img src={(topicFeatureImageFor(`calculators/${Object.keys(industryPages).find(key=>industryPages[key].key===page.key)}`)?.image || titledFeatureImage(Object.keys(industryPages).find(key=>industryPages[key].key===page.key),`/images/tools/${page.key}-break-even-feature-20261016.webp`,'calculator'))} {...responsiveFeatureProps((topicFeatureImageFor(`calculators/${Object.keys(industryPages).find(key=>industryPages[key].key===page.key)}`)?.image || titledFeatureImage(Object.keys(industryPages).find(key=>industryPages[key].key===page.key),`/images/tools/${page.key}-break-even-feature-20261016.webp`,'calculator')))} alt={topicFeatureImageFor(`calculators/${Object.keys(industryPages).find(key=>industryPages[key].key===page.key)}`)?.alt || `${industry.short} break-even planning: direct costs, contribution, monthly sales target and working capacity.`} width="1200" height="675" decoding="async"/><figcaption>{page.key === 'agency' ? 'An agency' : `A ${industry.short.toLowerCase()}`} planning model: use your own price, costs and delivery capacity.</figcaption></figure>
 
       <nav className="tool-guide-nav industry-page-nav" aria-label="Calculator page sections"><a href="#industry-calculator">Calculator</a><a href="#input-records">Input records</a>{page.key === 'landscaping' && <a href="#landscaping-target-check">Price and capacity examples</a>}<a href={page.key === 'agency' ? '#agency-detailed-method' : page.key === 'landscaping' ? '#landscaping-detailed-method' : page.key === 'cleaning' ? '#cleaning-detailed-method' : page.key === 'ecommerce' ? '#ecommerce-detailed-method' : '#calculation-method'}>Formula</a><a href="#industry-questions">FAQs</a></nav>
       <IndustryQuickAnswer industryKey={page.key}/>

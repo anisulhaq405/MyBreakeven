@@ -13,7 +13,8 @@ import {depositTools} from './depositTools.js';
 import {reviewDiscount} from './discountReview.js';
 import {reviewPriceIncrease} from './priceIncreaseReview.js';
 import {reviewNetCashFlow} from './netCashFlowReview.js';
-import {reviewNetCashFlowCtr, toolCtrTitles, reviewToolTitle, reviewPayPalCtr} from './netCashFlowCtrReview.js';
+import {reviewNetCashFlowCtr, toolCtrTitles, reviewToolTitle, reviewPayPalCtr, registerToolOriginal} from './netCashFlowCtrReview.js';
+import {topicFeatureImageFor, withTopicFeatureImage} from './topicFeatureImages.js';
 import {reviewFoodPeriod} from './foodPeriodReview.js';
 import {reviewSalonNoShow} from './salonNoShowContent.js';
 import {applyRoasContentReview} from './roasContentReview.js';
@@ -88,3 +89,8 @@ Object.assign(freeTools,mortgageTools,marketplaceTools,sellerAssetTools,foodTruc
 for (const slug of Object.keys(toolCtrTitles)) freeTools[slug]=reviewToolTitle(slug,freeTools[slug]);
 freeTools['paypal-fee-calculator']=reviewPayPalCtr(freeTools['paypal-fee-calculator']);
 for (const slug of [...Object.keys(semrushBatch2Tools), ...Object.keys(semrushBatch3Tools)]) freeTools[slug]=applySemrushBatch2Tool(slug,freeTools[slug]);
+
+// December 15, 2026: each calculator in the topic-image batch shows its own worked example as the featured image.
+for (const [slug, tool] of Object.entries(freeTools)) {
+  if (topicFeatureImageFor(`calculators/${slug}`)) freeTools[slug] = registerToolOriginal(withTopicFeatureImage(`calculators/${slug}`, tool), tool);
+}

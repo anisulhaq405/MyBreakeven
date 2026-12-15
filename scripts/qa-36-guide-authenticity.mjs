@@ -4,12 +4,13 @@ import {expectedGrowthDate as expectedDate} from '../src/organicGrowthUpdates.js
 import {pendingReviewedSlugs} from '../src/content/blogs/pendingCloseReview.js';
 import fs from 'node:fs/promises';import assert from 'node:assert/strict';import path from 'node:path';
 import {semrushFaqExtra, semrushDateFlex as semrushBatch3Review} from './semrush-faq-extra.mjs';
+import {restoreCtrReview} from '../src/content/blogs/ctrReview20261209.js';
 import{blogPostMap}from'../src/content/blogs/index.js';import{authenticityReviewSlugs}from'../src/content/blogs/authenticityReview20261108.js';
 const before=JSON.parse(await fs.readFile('docs/36-guide-authenticity-review/reviewed-before.json','utf8'));
 const sitemap=await fs.readFile('dist/sitemap.xml','utf8');const report=[];
 for(const old of before){
  const p=blogPostMap[old.slug],file=`dist/blogs/${p.slug}/index.html`,h=await fs.readFile(file,'utf8');
- assert(authenticityReviewSlugs.has(p.slug));assert.equal(p.published,old.published);assert.equal(p.image,old.image);
+ assert(authenticityReviewSlugs.has(p.slug));assert.equal(p.published,old.published);assert.equal(restoreCtrReview(p).image,old.image);
  const canonical=`https://mybreakeven.com/blogs/${p.slug}/`;assert(h.includes(`rel="canonical" href="${canonical}"`));assert(sitemap.includes(canonical));assert(h.includes('name="robots" content="index,follow'));
  assert.equal((h.match(/<h1\b/g)||[]).length,1);assert(h.indexOf('id="verified-answer"')<h.indexOf('class="article-featured"'));assert(h.includes('id="evidence-and-application"'));assert(h.includes('Source review: November 8, 2026'));
  const nodes=[...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(m=>{const j=JSON.parse(m[1]);return j['@graph']||[j];});const article=nodes.find(n=>n['@type']==='BlogPosting'),faq=nodes.find(n=>n['@type']==='FAQPage');{const base=expectedDate(p.slug,pendingReviewedSlugs.has(p.slug)?p.modified:'2026-11-08');if(semrushBatch3Review[p.slug])assert([ctrReview[p.slug]?.modified,base].includes(article.dateModified),p.slug);else assert.equal(article.dateModified,ctrReview[p.slug]?.modified||base);}assert.equal(article.datePublished,old.published);assert.equal(faq.mainEntity.length,6+(ctrReview[p.slug]?.faqAdd?.length||0));
