@@ -140,7 +140,7 @@ function IndustryQuickAnswer({industryKey}) {
     <p><strong>Worked example with this page's starting inputs (USD):</strong></p>
     <ul>{a.rows.map(([label, value]) => <li key={label}>{label}: <strong>{value}</strong></li>)}</ul>
     <p>{a.note}</p>
-    <p><a href={a.source[0]}>Official wage check</a>: {a.source[1]}</p>
+    {a.source && <p><a href={a.source[0]}>Official wage check</a>: {a.source[1]}</p>}
     {a.link && <p>{a.link[2]} <a href={a.link[0]}>{a.link[1]}</a>.</p>}
   </div></section>;
 }

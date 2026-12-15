@@ -99,10 +99,101 @@ export const yoyExtraFaq = [
   ['What does negative YoY growth mean?', 'The number went down compared with the same period last year. Units falling from 8,200 to 7,600 is −7.32%. To get back to 8,200 next year, you need 7.89% growth, because the base is now smaller.'],
 ];
 
+// Items 8-9 of the same review (approved December 15, 2026):
+// - business-line-of-credit-calculator: 55 impressions at position 55. "business line of credit
+//   calculator" (57), "... interest calculator" (52) and "... payment calculator" (40). The page
+//   explained daily interest but not the monthly payment or how a line differs from a loan.
+// - food-cost-calculator: 125 impressions at position 23; "theoretical food cost" ranked 84 and the
+//   page had no plain definition of it.
+// - recipe-cost-calculator: 76 impressions at position 31; "how do i cost out a recipe" (69),
+//   "ingredient cost calculator free" (29), "recipe cost calculator for baking" (38).
+// Figures reuse each calculator's own default inputs and formulas.
+const lineOfCredit = {
+  title: 'Business Line of Credit Calculator: Interest & Payments',
+  description: 'Free business line of credit calculator. $20,000 drawn at 12% costs about $197 interest a month. Model draws, repayments and daily interest by date.',
+  sectionsFirst: [
+    {id: 'line-of-credit-payment', title: 'How to estimate a line of credit payment', paragraphs: [
+      'You pay interest only on the money you have drawn, not on the full credit limit. Monthly interest ≈ balance drawn × yearly rate × days in the month ÷ 365.',
+      'Example: you have a $50,000 limit and draw $20,000 at 12%. Interest for a 30-day month is $20,000 × 0.12 × 30 ÷ 365 = $197.26. For a 31-day month it is $203.84. The unused $30,000 costs no interest, but some lenders charge a separate fee for it.',
+      'Interest-only payment: if your lender asks only for the interest each month, the payment is about $197 and the $20,000 balance does not go down.',
+      'Paying the balance off: to clear $20,000 at 12% in 12 equal monthly payments, pay about $1,776.98 a month (1% interest a month). Total interest is about $1,323.71.',
+      'Your lender sets the minimum payment. Check the agreement for the minimum, the day-count basis (365 or 360) and any yearly or draw fees, then enter those fees in the calculator.',
+    ]},
+    {id: 'line-of-credit-vs-term-loan', title: 'Line of credit vs business term loan', paragraphs: [
+      'Line of credit: you draw money when you need it, repay it, and can draw it again up to your limit. Interest is charged only on the balance you use. It suits uneven needs such as stock before a busy season or waiting for customers to pay.',
+      'Term loan: you get the full amount at once and repay it in fixed monthly payments over a set term. Interest is charged on the whole amount from day one. It suits one-time purchases such as equipment or a fit-out.',
+      'Rule of thumb: use a line for short gaps in cash flow that you can repay from sales within months, and a term loan for assets you will use for years.',
+    ], links: [
+      {href: '/calculators/business-loan-calculator/', label: 'Business loan calculator (fixed monthly payments)'},
+      {href: '/blogs/working-capital-loans/', label: 'Working capital loans explained'},
+    ]},
+  ],
+  faq: [
+    ['How is interest calculated on a business line of credit?', 'Interest is charged each day on the balance you have drawn: balance × yearly rate ÷ 365 (or 360) for each day. $20,000 at 12% costs about $197 for a 30-day month. Unused credit has no interest, but there may be fees.'],
+    ['What is the monthly payment on a business line of credit?', 'It depends on your lender. Some ask for interest only (about $197 a month on $20,000 at 12%); others ask for interest plus part of the balance. Paying $20,000 off over 12 months at 12% takes about $1,776.98 a month.'],
+    ['Is a line of credit better than a business loan?', 'A line is usually better for short, uneven cash needs because you pay interest only on what you use. A term loan is usually better for a one-time purchase you repay over years.'],
+  ],
+};
+
+const foodCost = {
+  title: 'Food Cost Calculator: Percentage & Theoretical Food Cost',
+  description: 'Free food cost calculator: (opening stock + purchases − closing stock) ÷ food sales. $20,000 ÷ $60,000 = 33.3%. Compare actual with theoretical food cost.',
+  sectionsFirst: [
+    {id: 'theoretical-food-cost', title: 'What is theoretical food cost?', paragraphs: [
+      'Theoretical food cost is what your food should have cost if every dish sold was made exactly to its recipe, with no waste. Actual food cost is what you really used, from your stock counts.',
+      'Theoretical food cost = recipe cost of each dish × number sold, added up for all dishes. Theoretical food cost % = theoretical food cost ÷ food sales × 100.',
+      'Example: burgers cost $3.10 to make and 2,000 were sold ($6,200). Pasta costs $2.40 and 5,000 were sold ($12,000). Theoretical food cost = $18,200. On $60,000 food sales, that is 30.33%.',
+      'Actual food cost from stock: $8,000 opening + $18,000 purchases − $6,000 closing = $20,000, or 33.33% of sales. The $1,800 gap (3 percentage points) is waste, over-portioning, theft, wrong counts or price changes. Look into it before you raise menu prices.',
+      'Use the recipe cost calculator to find each dish\'s recipe cost first.',
+    ], links: [
+      {href: '/calculators/recipe-cost-calculator/', label: 'Recipe cost calculator'},
+      {href: '/calculators/menu-pricing-calculator/', label: 'Menu pricing calculator'},
+    ]},
+    {id: 'menu-price-from-food-cost', title: 'How to set a menu price from food cost', paragraphs: [
+      'Menu price = plate cost ÷ your target food cost %. Example: a plate costs $4.50 and your target is 30%, so $4.50 ÷ 0.30 = $15.00.',
+      'Choose the target from your own budget. The price must also cover labor, rent and your pay, so check the full plan in the menu pricing calculator.',
+    ]},
+  ],
+  faq: [
+    ['What is theoretical food cost?', 'It is the food cost you should have if every dish sold followed its recipe exactly: recipe cost × number sold for each dish, added up. Compare it with actual food cost from your stock counts to find waste and portion problems.'],
+    ['How do I set a menu price from food cost?', 'Divide the plate cost by your target food cost percentage. A $4.50 plate at a 30% target needs a $15.00 menu price.'],
+  ],
+};
+
+const recipeCost = {
+  title: 'Recipe Cost Calculator: Ingredient Cost per Serving',
+  description: 'Free recipe cost calculator. Cost each ingredient from its pack price: $12 for 5 kg of flour, 500 g used = $1.20. Get cost per serving for any batch.',
+  sectionsFirst: [
+    {id: 'how-to-cost-out-a-recipe', title: 'How do I cost out a recipe?', steps: [
+      'List every ingredient and the amount the recipe uses.',
+      'Find the cost per unit: pack price ÷ pack size. Flour at $12 for 5 kg is $12 ÷ 5,000 g = $0.0024 a gram.',
+      'Multiply by the amount used: 500 g × $0.0024 = $1.20.',
+      'Add up all ingredients. Flour $1.20 + sugar $0.80 + butter $1.20 = $3.20 for the batch.',
+      'Divide by the number of servings. If the batch makes 8 pieces, each costs $3.20 ÷ 8 = $0.40 in ingredients.',
+    ]},
+    {id: 'recipe-yield', title: 'How yield changes ingredient cost', paragraphs: [
+      'Yield is the part of what you buy that you can actually use after trimming, peeling or cooking loss. Yield % = usable amount ÷ amount bought × 100.',
+      'Example: you buy 5 lb for $24 and 4 lb is usable, so yield is 80%. The real cost is $24 ÷ 4 = $6 per usable lb, not $4.80. Using 1.5 lb costs $9, or $0.75 a serving across 12 servings.',
+    ]},
+    {id: 'baking-recipe-cost', title: 'Recipe cost for baking: a whole-cake example', paragraphs: [
+      'Bakers often price a whole cake, not a slice. Use one selling unit for the whole cake.',
+      'Ingredients $19.70 + labor $54 (3 hours at $18) + box $4 + other costs $5 = $82.70 to make the cake.',
+      'At a $130 price with a 3% card fee ($3.90), $43.40 is left to pay for rent, equipment and profit. Ingredients alone would make the cake look far cheaper than it is.',
+    ]},
+  ],
+  faq: [
+    ['How do I calculate ingredient cost?', 'Divide the pack price by the pack size to get the cost per unit, then multiply by the amount the recipe uses. $12 for 5 kg of flour is $0.0024 a gram, so 500 g costs $1.20.'],
+    ['Can I use this recipe cost calculator for baking?', 'Yes. Enter each ingredient by weight or volume, choose how many pieces the batch makes, or use the whole-cake preset to price one cake with labor and packaging.'],
+  ],
+};
+
 export const gscWeakTools = {
   'business-loan-calculator': businessLoan,
   'financial-ratios-calculator': financialRatios,
   'year-over-year-growth-calculator': yoy,
+  'business-line-of-credit-calculator': lineOfCredit,
+  'food-cost-calculator': foodCost,
+  'recipe-cost-calculator': recipeCost,
 };
 
 export function applyGscWeakTool(slug, tool) {
