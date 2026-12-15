@@ -1,6 +1,8 @@
 import {calculatorFeatureCovers} from './calculatorFeatureCovers.js';
 import React, {useState} from 'react';
 import {calculateYoy, yoySlug, yoyTools} from './yoyTool.js';
+import {semrushBatch2Tools} from './semrushBatch2Tools.js';
+import {yoyExtraFaq} from './gscWeakPages20261215.js';
 import {responsiveFeatureProps} from './responsiveFeatureImages.js';
 import './free-tools.css';
 import './routes/yoy.css';
@@ -9,6 +11,8 @@ const number = new Intl.NumberFormat('en-US',{maximumFractionDigits:6});
 const percent = new Intl.NumberFormat('en-US',{maximumFractionDigits:2});
 const tool = yoyTools[yoySlug];
 const cover = calculatorFeatureCovers[yoySlug];
+// December 15, 2026: show every FAQ that is in the page schema (two were schema-only).
+const faq = [...tool.faq, ...(semrushBatch2Tools[yoySlug]?.faq || []), ...yoyExtraFaq];
 
 export default function YoyCalculator() {
   const [previous, setPrevious] = useState('80000');
@@ -47,9 +51,16 @@ export default function YoyCalculator() {
       </tbody></table></div><p>The quarter grew 2.86% even though February fell. Work out the quarter from the totals ($900 ÷ $31,500), not by averaging the three monthly percentages.</p></section>
       <section><h2>YoY growth formula in Excel or Google Sheets</h2><p>Put last year's value in column B and this year's value in column C. In D2 enter <code>=(C2-B2)/B2</code> and format the cell as a percentage. To avoid an error when last year is zero or negative, use <code>=IF(B2&gt;0,(C2-B2)/B2,"n/a")</code>.</p></section>
       <section><h2>YoY versus month-over-month growth</h2><p>Month-over-month compares a month with the month just before it, such as March with February. Year-over-year compares March with last March. If your sales rise every December and drop every January, a month-over-month fall in January can be normal. YoY removes that seasonal pattern because both periods have the same season.</p></section>
+      <section id="month-over-month"><h2>Month-over-month growth formula</h2><p><strong>MoM growth (%) = (this month − last month) ÷ last month × 100.</strong> It is the same calculation as YoY, with the month just before instead of the same month last year. To use this calculator month over month, enter last month as the previous value and this month as the current value.</p><p>Example: sales were $9,200 in May and $9,800 in June. Change = $600. Growth = $600 ÷ $9,200 × 100 = <strong>6.52%</strong>. If July drops back to $9,200, that is −$600 ÷ $9,800 × 100 = −6.12%, not −6.52%, because the starting value is different.</p></section>
+      <section id="more-yoy-examples"><h2>More YoY growth examples</h2><div className="article-table-scroll"><table><caption>Fictional year-over-year comparisons</caption><thead><tr><th scope="col">What you measure</th><th scope="col">Last year → this year</th><th scope="col">YoY growth</th></tr></thead><tbody>
+        <tr><th scope="row">Sales revenue</th><td>$80,000 → $92,000</td><td>+15%</td></tr>
+        <tr><th scope="row">Active customers</th><td>400 → 450</td><td>+12.5%</td></tr>
+        <tr><th scope="row">Units sold</th><td>8,200 → 7,600</td><td>−7.32%</td></tr>
+      </tbody></table></div><p>Customers: (450 − 400) ÷ 400 × 100 = 12.5%. Units: (7,600 − 8,200) ÷ 8,200 × 100 = −7.32%. The same formula works for any number you count the same way in both years.</p></section>
+      <section id="negative-yoy-growth"><h2>Negative YoY growth: what it means</h2><p>A negative result means the number fell compared with the same period last year. In the units example, sales fell 7.32%.</p><p>Getting back takes a bigger percentage than the fall. To go from 7,600 back to 8,200 units, you need 600 ÷ 7,600 × 100 = <strong>7.89%</strong> growth next year. Check whether the fall came from fewer customers, smaller orders or lower prices before you decide what to fix.</p></section>
       <section><h2>Revenue growth versus margin growth</h2><p>If revenue grows from $80,000 to $92,000, revenue is up 15%. If gross margin falls from 40% to 36%, it is down four percentage points, or 10% relative. Gross profit still grows from $32,000 to $33,120, an increase of $1,120 or 3.5%. Track revenue, margin and gross profit separately to see what drove the change.</p></section>
       <section><h2>Make the comparison meaningful</h2><p>Compare Q2 with Q2, or year-to-date to the same cutoff last year. Review changes in trading days, returns, currency translation and accounting scope. Use unrounded source figures when possible and note whether the numbers are reported or adjusted. For multiple years, use a compound annual growth rate when the endpoint assumptions support it.</p><p><a href={tool.guide}>Review comparable financial statements</a> or <a href="/blogs/business-growth-strategies/">evaluate what drove the growth</a>.</p></section>
-      <section><h2>Frequently asked questions</h2>{tool.faq.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</section>
+      <section><h2>Frequently asked questions</h2>{faq.map(([q,a])=><details key={q}><summary>{q}</summary><p>{a}</p></details>)}</section>
     </article>
   </div>;
 }

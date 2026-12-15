@@ -166,3 +166,41 @@ for (const post of financeCompletionPosts) Object.assign(post,financeFeatureAsse
 Object.assign(financialRatiosHub,financeFeatureAssets["financial-ratios"]);
 // December 15, 2026: topic-specific featured image built from the guide's ratio table.
 Object.assign(financialRatiosHub,topicFeatureImageFor('guides/financial-ratios')||{});
+
+// December 15, 2026 Search Console review: this guide (356 impressions, position 53) and the
+// financial ratios calculator both showed for "financial ratios formulas". The guide now owns the
+// formulas and the list: a plain list of the main ratios by type opens the page, using the same
+// Cedar Supply numbers as the reference table below. The calculator keeps the calculator queries.
+const ratioItem=(name,formula,example)=>`<li><strong>${name}</strong> = ${formula}. Example: ${example}.</li>`;
+const ratioGroup=(title,items)=>`<h3>${title}</h3><ul>${items.join('')}</ul>`;
+const financialRatiosList=section('ratio-list','Financial ratios list: the main formulas by type',
+ p('<strong>Financial ratios divide one number from your financial statements by another to answer one question</strong>, such as “can we pay our bills?” or “how much profit do we keep from each sale?”. There are five main types. Each example uses the same fictional business, Cedar Supply.')+
+ ratioGroup('1. Liquidity ratios: can the business pay bills due soon?',[
+  ratioItem('Current ratio','current assets ÷ current liabilities','$60,000 ÷ $30,000 = 2.00'),
+  ratioItem('Quick ratio','(cash + liquid investments + receivables) ÷ current liabilities','$40,000 ÷ $30,000 = 1.33'),
+  ratioItem('Cash ratio','(cash + liquid investments) ÷ current liabilities','$15,000 ÷ $30,000 = 0.50')])+
+ ratioGroup('2. Profitability ratios: how much of each sale is profit?',[
+  ratioItem('Gross margin','(revenue − cost of goods sold) ÷ revenue × 100','$80,000 ÷ $200,000 = 40%'),
+  ratioItem('Operating margin','operating profit ÷ revenue × 100','$30,000 ÷ $200,000 = 15%'),
+  ratioItem('Net profit margin','net income ÷ revenue × 100','$20,000 ÷ $200,000 = 10%')])+
+ ratioGroup('3. Leverage (debt) ratios: how much is paid for with borrowed money?',[
+  ratioItem('Debt to equity','interest-bearing debt ÷ owner equity','$60,000 ÷ $80,000 = 0.75. Using total liabilities instead gives $120,000 ÷ $80,000 = 1.50, so always say which one you used'),
+  ratioItem('Debt ratio','total liabilities ÷ total assets × 100','$120,000 ÷ $200,000 = 60%'),
+  ratioItem('Interest coverage','operating profit (EBIT) ÷ interest expense','$30,000 ÷ $5,000 = 6.00')])+
+ ratioGroup('4. Efficiency ratios: how fast do stock and invoices turn into cash?',[
+  ratioItem('Inventory turnover','cost of goods sold ÷ average inventory','$120,000 ÷ $20,000 = 6.0 times a year'),
+  ratioItem('Days sales outstanding','average receivables ÷ credit sales × 365','$22,500 ÷ $180,000 × 365 = 45.6 days'),
+  ratioItem('Asset turnover','revenue ÷ average total assets','$200,000 ÷ $190,000 = 1.05')])+
+ ratioGroup('5. Return ratios: what do owners and assets earn?',[
+  ratioItem('Return on assets (ROA)','net income ÷ average total assets × 100','$20,000 ÷ $190,000 = 10.5%'),
+  ratioItem('Return on equity (ROE)','net income ÷ average owner equity × 100','$20,000 ÷ $75,000 = 26.7%')])+
+ p('No single ratio tells you if a business is healthy. Compare each one with your own earlier periods and with similar businesses. To get all of these from your own numbers at once, use the <a href="/calculators/financial-ratios-calculator/">financial ratios calculator</a>. The full reference table further down lists 19 worked measures, and 36 more formulas follow it.'));
+Object.assign(financialRatiosHub,{
+ updated:'2026-12-15',
+ html:financialRatiosList+financialRatiosHub.html,
+ faq:[...financialRatiosHub.faq,
+  ['What are the 5 types of financial ratios?','Liquidity ratios (paying bills due soon), profitability ratios (profit from each sale), leverage ratios (how much is borrowed), efficiency ratios (how fast stock and invoices turn into cash) and return ratios (what assets and owners earn).'],
+  ['What is the formula for the current ratio?','Current ratio = current assets ÷ current liabilities. With $60,000 of current assets and $30,000 of current liabilities, the current ratio is 2.00.'],
+  ['How do I calculate financial ratios from my own numbers?','Take the figures from one balance sheet and the income statement for the same period, then divide as shown in the list above. The free financial ratios calculator does every ratio at once from one set of inputs.'],
+  ['How many financial ratios are there?','There is no fixed number. This guide covers 19 worked measures and 36 more formulas, 55 in total. Start with the 14 main ratios in the list at the top and add others only when they answer a question you have.'],
+ ]});
