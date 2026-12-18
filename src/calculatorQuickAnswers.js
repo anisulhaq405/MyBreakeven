@@ -37,6 +37,12 @@ export const calculatorQuickAnswers = {
     html: '<p><strong>Prorated rent = daily rent × days charged.</strong> Count both the first and the last charged day. Leases use one of three ways to find the daily rent:</p><ul><li><strong>Actual days in the month:</strong> monthly rent ÷ days in that month.</li><li><strong>30-day month:</strong> monthly rent ÷ 30, every month.</li><li><strong>Calendar year (365-day) method:</strong> monthly rent × 12 ÷ 365.</li></ul><p><strong>Example:</strong> $1,800 rent, charged from November 16 to 30 (15 days). Actual days: $1,800 ÷ 30 × 15 = <strong>$900</strong>. Calendar year method: $1,800 × 12 ÷ 365 × 15 = <strong>$887.67</strong>. Check which method your lease uses.</p>',
   },
   // December 10, 2026 Batch B: older calculators with impressions and no answer at the top.
+  // December 18, 2026: "calculate operating profit margin" and "operating margin calculator"
+  // had impressions at positions 21-45 and the page had no answer box.
+  'operating-profit-margin-calculator': {
+    question: 'How do you calculate operating profit margin?',
+    html: '<p><strong>Operating profit margin = operating profit ÷ revenue × 100</strong>, where <strong>operating profit = revenue − cost of goods sold − operating expenses</strong>.</p><p><strong>Example:</strong> $50,000 revenue − $20,000 cost of goods sold − $18,000 operating expenses = $12,000 operating profit. $12,000 ÷ $50,000 × 100 = <strong>24%</strong>. So 24 cents of every $1 of sales is left before interest and income tax.</p>',
+  },
   'ebitda-calculator': {
     question: 'How do you calculate EBITDA?',
     html: '<p><strong>EBITDA = net income + interest + taxes + depreciation + amortization.</strong> <strong>EBITDA margin = EBITDA ÷ revenue × 100.</strong></p><p><strong>Example:</strong> $80,000 net income + $10,000 interest + $20,000 income tax + $15,000 depreciation + $5,000 amortization = <strong>$130,000 EBITDA</strong>. On $1,000,000 of revenue, the EBITDA margin is <strong>13%</strong>.</p><p><strong>From a US tax return (Schedule C):</strong> start with net profit on line 31, then add back depreciation (line 13), interest (lines 16a to 16c) and any amortization listed in Part V (<a href="https://www.irs.gov/instructions/i1040sc">IRS Schedule C instructions</a>). A sole proprietor pays income tax personally, so there is no business tax line to add back. The same formula works in any currency, including Canadian dollars.</p>',
