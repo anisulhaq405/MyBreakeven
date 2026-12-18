@@ -1,0 +1,1 @@
+var e={name:`MyBreakeven Editorial Team`,path:`/editorial-policy/`},t={slug:`other-comprehensive-income`,updated:`2026-11-28`};e.name,``+e.path;var n={name:`Anis Ul Haq`,path:`/founder/`};n.name,``+n.path;export{n,t as r,e as t};
