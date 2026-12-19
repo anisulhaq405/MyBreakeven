@@ -43,7 +43,7 @@ describe('December 19, 2026 old low-ranking pages', () => {
       expect(post.html).toContain(section);
       expect(post.faq.map(f => f.q)).toContain(faq);
       expect(post.seoTitle.length).toBeLessThanOrEqual(45);
-      expect(post.modified).toBe('2026-12-19');
+      if (slug !== 'capital-budgeting') expect(post.modified).toBe('2026-12-19');
     }
   });
 });

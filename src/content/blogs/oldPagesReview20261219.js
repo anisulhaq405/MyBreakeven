@@ -81,7 +81,8 @@ export const oldPagesGuideReview = {
     seoTitle: 'Capital Budgeting Methods With Examples',
     metaDescription: 'Capital budgeting methods made simple: NPV, IRR, payback, profitability index and ARR, each worked out for two machines, plus the benefits for a small business.',
     answerHtml: capitalAnswer,
-    modified: oldPagesReviewDate,
+    // No modified date here: this guide's dateModified is pinned to its December 5 batch-two revision
+    // (batchTwoDate) in create-pages.mjs and LongformArticle.jsx.
     faqAdd: [
       {q: 'What are the main capital budgeting methods?', a: 'Net present value (NPV), internal rate of return (IRR), payback period, profitability index (PI) and accounting rate of return (ARR). NPV is usually the main test, and the others add checks on speed of payback and return.'},
       {q: 'What are the benefits of capital budgeting?', a: 'It stops costly mistakes before money is spent, compares options fairly, shows when cash goes out and comes back, tests risk and gives you a plan to check real results against.'},
