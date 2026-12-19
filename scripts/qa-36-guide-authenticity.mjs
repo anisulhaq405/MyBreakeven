@@ -1,4 +1,6 @@
-import {oldPagesReview} from '../src/content/blogs/oldPagesReview20261210.js';
+import {oldPagesReview as oldPagesReview1210} from '../src/content/blogs/oldPagesReview20261210.js';
+import {oldPagesGuideReview} from '../src/content/blogs/oldPagesReview20261219.js';
+const oldPagesReview = {...oldPagesReview1210, ...oldPagesGuideReview};
 import {ctrReview} from '../src/content/blogs/ctrReview20261209.js';
 import {expectedGrowthDate as expectedDate} from '../src/organicGrowthUpdates.js';
 import {pendingReviewedSlugs} from '../src/content/blogs/pendingCloseReview.js';

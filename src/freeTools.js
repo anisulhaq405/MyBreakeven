@@ -17,6 +17,7 @@ import {reviewNetCashFlowCtr, toolCtrTitles, reviewToolTitle, reviewPayPalCtr, r
 import {topicFeatureImageFor, withTopicFeatureImage} from './topicFeatureImages.js';
 import {gscWeakTools, applyGscWeakTool} from './gscWeakPages20261215.js';
 import {gscUntouchedTools, applyGscUntouchedTool} from './gscUntouchedPages20261218.js';
+import {gscOldPagesTools, applyGscOldPagesTool} from './gscOldPages20261219.js';
 import {reviewFoodPeriod} from './foodPeriodReview.js';
 import {reviewSalonNoShow} from './salonNoShowContent.js';
 import {applyRoasContentReview} from './roasContentReview.js';
@@ -95,6 +96,8 @@ for (const slug of [...Object.keys(semrushBatch2Tools), ...Object.keys(semrushBa
 for (const slug of Object.keys(gscWeakTools)) freeTools[slug]=applyGscWeakTool(slug,freeTools[slug]);
 // December 18, 2026: pages with impressions whose content had not changed in December.
 for (const slug of Object.keys(gscUntouchedTools)) freeTools[slug]=applyGscUntouchedTool(slug,freeTools[slug]);
+// December 19, 2026: pages older than November 20 with low positions and no change since then.
+for (const slug of Object.keys(gscOldPagesTools)) freeTools[slug]=applyGscOldPagesTool(slug,freeTools[slug]);
 
 // December 15, 2026: each calculator in the topic-image batch shows its own worked example as the featured image.
 for (const [slug, tool] of Object.entries(freeTools)) {
