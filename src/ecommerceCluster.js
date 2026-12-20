@@ -39,7 +39,8 @@ export const ecommerceClusters = [
       "amazon-marketplace-vs-own-store-profit-per-order",
       "subscription-box-churn-break-even",
       "ebay-store-subscription-break-even",
-      "printify-etsy-profit-per-sale"
+      "printify-etsy-profit-per-sale",
+      "whatnot-seller-fees"
     ]
   },
   {
