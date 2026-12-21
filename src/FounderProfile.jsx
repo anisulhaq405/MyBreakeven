@@ -2,6 +2,7 @@ import React from 'react';
 import './founder-profile.css';
 
 const linkedin='https://www.linkedin.com/in/anis-ulhaq-33049a42b/';
+const reddit='https://www.reddit.com/user/MyBreakEven/';
 function ProfileSection({id,number,label,title,children}){
  return <section className="fp-section" id={id} aria-labelledby={`${id}-title`}><div className="fp-section-label"><span>{number}</span><p>{label}</p></div><div className="fp-section-content"><h2 id={`${id}-title`}>{title}</h2>{children}</div></section>;
 }
@@ -41,6 +42,6 @@ export default function FounderProfile(){return <article className="founder-prof
   <p>Anis is the founder and publisher of MyBreakeven. He leads the product's ongoing development, with software, analytics, technical SEO and AI-assisted workflows supporting its business planning purpose. His other digital project experience includes NexalyPlanner.</p><p>ChatGPT and Claude assist implementation, troubleshooting and editing. The <a href="/editorial-policy/">editorial and correction standards</a> explain how content is attributed, examples are labelled and corrections are handled. Individual author and reviewer credits reflect documented contributions.</p>
   <div className="fp-evidence-note"><h3>How to read the business examples</h3><p>Worked models use stated assumptions. The Daily Outfitter account is the founder's own experience, with self-reported figures and disclosed evidence limits. Neither a calculation check nor this profile establishes independently verified business results or professional accounting certification.</p></div>
  </ProfileSection>
- <section id="profile-contact" className="fp-contact" aria-labelledby="profile-contact-title"><div><p className="fp-eyebrow">CONTACT &amp; PROFESSIONAL PROFILE</p><h2 id="profile-contact-title">Continue the conversation.</h2><p>For MyBreakeven product questions, business partnerships or a correction, get in touch by email. His LinkedIn profile provides another way to connect professionally.</p></div><div className="fp-contact-links"><a href="mailto:mybreakeven1@gmail.com">mybreakeven1@gmail.com <span aria-hidden="true">↗</span></a><a href={linkedin}>Anis Ul Haq on LinkedIn <span aria-hidden="true">↗</span></a></div></section>
+ <section id="profile-contact" className="fp-contact" aria-labelledby="profile-contact-title"><div><p className="fp-eyebrow">CONTACT &amp; PROFESSIONAL PROFILE</p><h2 id="profile-contact-title">Continue the conversation.</h2><p>For MyBreakeven product questions, business partnerships or a correction, get in touch by email. You can also connect with him on LinkedIn or Reddit.</p></div><div className="fp-contact-links"><a href="mailto:mybreakeven1@gmail.com">mybreakeven1@gmail.com <span aria-hidden="true">↗</span></a><a href={linkedin}>Anis Ul Haq on LinkedIn <span aria-hidden="true">↗</span></a><a href={reddit} rel="me">u/MyBreakEven on Reddit <span aria-hidden="true">↗</span></a></div></section>
  <p className="fp-updated">Profile published <time dateTime="2026-10-10">October 10, 2026</time><span aria-hidden="true"> · </span>Updated <time dateTime="2026-11-02">November 2, 2026</time></p>
  </article>;}
