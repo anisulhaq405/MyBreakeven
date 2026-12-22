@@ -215,6 +215,206 @@ export const topicFeatureImages = {
  "blogs/break-even-roas-formula": {
   "image": "/images/topic-covers/topic-break-even-roas-formula-20261215.webp",
   "alt": "A $100 order split into $60 non-ad costs and $40 left for ads, giving a 2.5× break-even ROAS"
+ },
+ "calculators/variable-cost-calculator": {
+  "image": "/images/topic-covers/topic-variable-cost-calculator-20261215.webp",
+  "alt": "Cost of one unit: $6 materials, $4 labor, $1.50 packaging and $0.50 fees make $12 variable cost, plus $8 of fixed cost, for $20 at 500 units"
+ },
+ "calculators/price-increase-calculator": {
+  "image": "/images/topic-covers/topic-price-increase-calculator-20261215.webp",
+  "alt": "Price increase comparison: at $100 each sale leaves $37 and 100 sales make $3,700; at $110 each sale leaves $46.70, so 80 sales keep the same contribution"
+ },
+ "blogs/marginal-benefit": {
+  "image": "/images/topic-covers/topic-marginal-benefit-20261215.webp",
+  "alt": "Marginal benefit falling from $25 to $20 to $15 per extra cake against an $18 marginal cost, so the bakery stops at 140 cakes"
+ },
+ "blogs/lower-break-even-point": {
+  "image": "/images/topic-covers/topic-lower-break-even-point-20261215.webp",
+  "alt": "Break-even jobs: 60 today, 50 after cutting $1,000 overhead, 55 after saving $10 a job or charging $10 more, and 42 with all three changes"
+ },
+ "blogs/target-profit-sales-formula": {
+  "image": "/images/topic-covers/topic-target-profit-sales-formula-20261215.webp",
+  "alt": "Three steps to a target profit: $240 price minus $90 cost is $150, fixed costs plus target profit is $10,500, and $10,500 divided by $150 is 70 jobs or $16,800 of sales"
+ },
+ "blogs/cash-flow-break-even-vs-profit-break-even": {
+  "image": "/images/topic-covers/topic-cash-flow-break-even-vs-profit-break-even-20261215.webp",
+  "alt": "Ten $1,000 projects earn $2,800 operating profit, but with only $6,000 collected the bank balance falls by $1,200; profit break-even is 6 projects"
+ },
+ "blogs/how-to-start-a-cleaning-business": {
+  "image": "/images/topic-covers/topic-how-to-start-a-cleaning-business-20261215.webp",
+  "alt": "Cleaning business month: 24 visits at $160 bring $3,840; after $192 supplies, $360 travel and $250 insurance and software, $3,038 is left before tax"
+ },
+ "blogs/contribution-margin-vs-profit-margin": {
+  "image": "/images/topic-covers/topic-contribution-margin-vs-profit-margin-20261215.webp",
+  "alt": "Three margins on $20,000 of sales: 40% contribution margin ($8,000), 15% operating margin ($3,000) and 10% net margin ($2,000)"
+ },
+ "calculators/operating-profit-margin-calculator": {
+  "image": "/images/topic-covers/topic-operating-profit-margin-calculator-20261215.webp",
+  "alt": "Waterfall from $50,000 revenue: minus $20,000 cost of goods sold and $18,000 operating expenses leaves $12,000 operating profit, a 24% margin"
+ },
+ "blogs/event-photography-pricing": {
+  "image": "/images/topic-covers/topic-event-photography-pricing-20261215.webp",
+  "alt": "Event photography quote: 3 hours at $200 is $600, which pays $85.71 per working hour once 3 hours of editing and 1 hour of travel are counted"
+ },
+ "calculators/restaurant-break-even-calculator": {
+  "image": "/images/topic-covers/topic-restaurant-break-even-calculator-20261215.webp",
+  "alt": "A $48 restaurant check: $14 food, $3 labor and $3.44 packing, promotion and card fee leave $27.56, so $24,000 a month needs 871 orders"
+ },
+ "blogs/depreciation-journal-entry": {
+  "image": "/images/topic-covers/topic-depreciation-journal-entry-20261215.webp",
+  "alt": "Depreciation timeline for a $36,000 van with $6,000 salvage value over 5 years: a $500 monthly entry debiting depreciation expense, leaving a $30,000 book value after 12 months"
+ },
+ "calculators/detailing-chemical-cost-calculator": {
+  "image": "/images/topic-covers/topic-detailing-chemical-cost-calculator-20261215.webp",
+  "alt": "Detailing chemical cost: a $40 1,000 mL concentrate mixed 9 to 1 makes 10,000 mL; 555.56 mL per car with waste costs $2.22 and one bottle covers 18 cars"
+ },
+ "calculators/carpet-cleaning-price-calculator": {
+  "image": "/images/topic-covers/topic-carpet-cleaning-price-calculator-20261215.webp",
+  "alt": "Carpet cleaning price: 4 rooms at $50, 13 stairs at $3 and one $30 stain spot make $269, leaving $119 profit after $150 of job costs"
+ },
+ "blogs/landscaping-business-profit-margin": {
+  "image": "/images/topic-covers/topic-landscaping-business-profit-margin-20261215.webp",
+  "alt": "Landscaping month: 40 jobs at $450 bring $18,000; after $7,740 job costs and fees, $4,000 fixed costs and $3,000 owner pay, $3,260 is left, an 18.11% margin"
+ },
+ "calculators/recipe-cost-calculator": {
+  "image": "/images/topic-covers/topic-recipe-cost-calculator-20261215.webp",
+  "alt": "Recipe unit cost: $0.40 ingredients, $1.50 labor and $0.37 packaging and fee leave $1.73 from a $4 selling price"
+ },
+ "calculators/ecommerce-break-even-calculator": {
+  "image": "/images/topic-covers/topic-ecommerce-break-even-calculator-20261215.webp",
+  "alt": "An $86 order minus $29 product, $16 shipping, packing and other costs, $2.75 fees and $13 ads leaves $25.25; $14,800 a month needs 587 orders"
+ },
+ "blogs/retail-break-even-analysis": {
+  "image": "/images/topic-covers/topic-retail-break-even-analysis-20261215.webp",
+  "alt": "Retail break-even: $7,000 of monthly costs divided by $19.80 left per $40 receipt is 354 receipts, or $14,160 of sales"
+ },
+ "blogs/food-truck-startup-cost": {
+  "image": "/images/topic-covers/topic-food-truck-startup-cost-20261215.webp",
+  "alt": "Food truck opening budget of $90,500: $60,000 used truck, $9,000 repairs and wrap, $6,500 permits, POS, food and tools, and $15,000 cash for three months"
+ },
+ "calculators/food-cost-calculator": {
+  "image": "/images/topic-covers/topic-food-cost-calculator-20261215.webp",
+  "alt": "Food cost percentage: $8,000 opening stock plus $18,000 purchases minus $6,000 closing stock is $20,000 used, 33.33% of $60,000 food sales"
+ },
+ "blogs/gross-profit-gross-margin": {
+  "image": "/images/topic-covers/topic-gross-profit-gross-margin-20261215.webp",
+  "alt": "Net sales of $10,000 split into $6,000 cost of goods sold and $4,000 gross profit: a 40% gross margin and a 66.67% markup on cost"
+ },
+ "calculators/ecommerce-return-cost-calculator": {
+  "image": "/images/topic-covers/topic-ecommerce-return-cost-calculator-20261215.webp",
+  "alt": "One ecommerce return costs $26: $6 lost stock, $6 outbound shipping, $8 return label, $4 handling and $2 kept fees; 100 returns cost $2,600 a month"
+ },
+ "calculators/agency-break-even-calculator": {
+  "image": "/images/topic-covers/topic-agency-break-even-calculator-20261215.webp",
+  "alt": "Agency plan: each $3,000 retainer leaves $2,160, so the plan needs 9 clients while the team has time for 12"
+ },
+ "calculators/cleaning-business-break-even-calculator": {
+  "image": "/images/topic-covers/topic-cleaning-business-break-even-calculator-20261215.webp",
+  "alt": "Cleaning business plan: each $180 job leaves $76.78, so the month needs 114 jobs while the team can deliver 97"
+ },
+ "calculators/cleaning-quote-calculator": {
+  "image": "/images/topic-covers/topic-cleaning-quote-calculator-20261215.webp",
+  "alt": "Cleaning quote for a 2,000 sq ft house: 4 hours of labor at $25 plus $50 other costs is $150, priced at $200 with a 25% margin, or $0.10 per square foot"
+ },
+ "blogs/calculate-contribution-margin": {
+  "image": "/images/topic-covers/topic-calculate-contribution-margin-20261215.webp",
+  "alt": "A $50 order minus $25 variable costs and $1.80 fees leaves $23.20 contribution, a 46.4% margin, or $2,320 from 100 orders"
+ },
+ "calculators/cleaning-contract-profit-calculator": {
+  "image": "/images/topic-covers/topic-cleaning-contract-profit-calculator-20261215.webp",
+  "alt": "Cleaning contract: $2,400 a month minus 13 visits at $116 and $200 overhead leaves $692 profit, a 28.83% margin"
+ },
+ "calculators/food-truck-break-even-calculator": {
+  "image": "/images/topic-covers/topic-food-truck-break-even-calculator-20261215.webp",
+  "alt": "Food truck comparison: a regular stop leaves $502.25 from 65 orders, while a paid event needs 100 orders to leave $510 after $450 of day costs"
+ },
+ "blogs/flexible-budget-variance-analysis": {
+  "image": "/images/topic-covers/topic-flexible-budget-variance-analysis-20261215.webp",
+  "alt": "Flexible budget variance: $6,000 budgeted profit falls $2,000 from fewer visits and $1,920 from performance at 180 visits, to $2,080 actual"
+ },
+ "resources/job-estimate-template": {
+  "image": "/images/topic-covers/topic-job-estimate-template-20261215.webp",
+  "alt": "Job estimate: $640 labor and $660 materials, rental and disposal make $1,300; 15% overhead brings it to $1,495 and 10% profit to $1,644.50"
+ },
+ "calculators/fire-calculator": {
+  "image": "/images/topic-covers/topic-fire-calculator-20261215.webp",
+  "alt": "FIRE chart: $150,000 invested at age 35 plus $1,500 a month reaches a $1,000,000 FIRE number, $40,000 spending at 4%, at age 57"
+ },
+ "calculators/photography-cost-of-doing-business-calculator": {
+  "image": "/images/topic-covers/topic-photography-cost-of-doing-business-calculator-20261215.webp",
+  "alt": "Photography pricing: $18,000 of costs plus a $66,667 pre-tax salary divided by 100 sessions, plus $60 direct cost, gives a $906.67 minimum price and a $180 cost of doing business"
+ },
+ "blogs/working-capital-loans": {
+  "image": "/images/topic-covers/topic-working-capital-loans-20261215.webp",
+  "alt": "Working-capital loan sizing: cash falls to −$10,000, a $3,000 reserve makes a $13,000 need, and 28 days at 12% plus a $100 fee costs $219.67"
+ },
+ "blogs/how-much-does-it-cost-to-start-a-photography-business": {
+  "image": "/images/topic-covers/topic-how-much-does-it-cost-to-start-a-photography-business-20261215.webp",
+  "alt": "Photography startup budget of $8,340: $3,700 camera and lenses, $1,400 computer, $850 lights and accessories, $600 website and setup, and a $1,790 cash cushion"
+ },
+ "calculators/tiktok-shop-fee-calculator": {
+  "image": "/images/topic-covers/topic-tiktok-shop-fee-calculator-20261215.webp",
+  "alt": "A $30 TikTok Shop order: $1.80 referral fee, $4.50 creator commission and $15 product, label and packaging leave $8.70"
+ },
+ "calculators/future-value-calculator": {
+  "image": "/images/topic-covers/topic-future-value-calculator-20261215.webp",
+  "alt": "Future value of $50,403.17: a $10,000 starting amount and $24,000 of monthly deposits, plus $16,403.17 of growth at 6% over 10 years"
+ },
+ "blogs/present-value-vs-future-value": {
+  "image": "/images/topic-covers/topic-present-value-vs-future-value-20261215.webp",
+  "alt": "Present and future value: $10,000 today grows to $10,500 after one year and $11,025 after two at 5%, and $11,025 discounted back is $10,000"
+ },
+ "calculators/mobile-detailing-break-even-calculator": {
+  "image": "/images/topic-covers/topic-mobile-detailing-break-even-calculator-20261215.webp",
+  "alt": "Mobile detailing plan: each $240 job leaves $101.04, so $8,500 a month needs 85 jobs, exactly what a team of three can do"
+ },
+ "resources/financial-statement-template": {
+  "image": "/images/topic-covers/topic-financial-statement-template-20261215.webp",
+  "alt": "Financial statements for a print shop: $24,000 net income on $240,000 sales, $120,000 assets equal to $52,000 liabilities plus $68,000 equity, and $28,000 closing cash"
+ },
+ "blogs/operating-leverage-small-business": {
+  "image": "/images/topic-covers/topic-operating-leverage-small-business-20261215.webp",
+  "alt": "Operating leverage: 120 jobs give $2,400 profit and 132 jobs give $3,840, a 60% rise from 10% more jobs, because the degree of operating leverage is 6"
+ },
+ "calculators/lawn-route-profit-calculator": {
+  "image": "/images/topic-covers/topic-lawn-route-profit-calculator-20261215.webp",
+  "alt": "Lawn route: 12 stops at $55 bring $660; after $220 crew labor, $30 vehicle, $36 materials and $40 overhead, profit is $334 or $66.80 per route hour"
+ },
+ "calculators/business-expense-calculator": {
+  "image": "/images/topic-covers/topic-business-expense-calculator-20261215.webp",
+  "alt": "Business expenses as yearly costs: $14,400 rent, $7,800 weekly cleaning and $240 software make $22,440, or $1,870 a month, plus a $900 one-time purchase"
+ },
+ "calculators/sales-mix-break-even-calculator": {
+  "image": "/images/topic-covers/topic-sales-mix-break-even-calculator-20261215.webp",
+  "alt": "Sales mix break-even for a café: $9,000 fixed costs divided by a $4.00 weighted contribution is 2,250 items: 1,350 coffees, 675 sandwiches and 225 cakes"
+ },
+ "calculators/mobile-detailing-travel-profit-calculator": {
+  "image": "/images/topic-covers/topic-mobile-detailing-travel-profit-calculator-20261215.webp",
+  "alt": "Mobile detailing comparison: a $220 job taking 3.25 hours earns $49.05 an hour, while a nearby $180 job taking 2.58 hours earns $53.65"
+ },
+ "blogs/photography-business-profit-margin": {
+  "image": "/images/topic-covers/topic-photography-business-profit-margin-20261215.webp",
+  "alt": "Photography month: $5,000 of sales minus $1,650 session costs, $700 overhead and $1,800 owner income leaves $850, a 17% margin"
+ },
+ "blogs/small-business-inventory-management": {
+  "image": "/images/topic-covers/topic-small-business-inventory-management-20261215.webp",
+  "alt": "Weekly stock reconciliation: 120 opening units plus 80 received minus 140 sold plus 5 returned minus 3 damaged leaves 62 units, worth $744 at $12 each"
+ },
+ "blogs/restaurant-covers-per-night-break-even": {
+  "image": "/images/topic-covers/topic-restaurant-covers-per-night-break-even-20261215.webp",
+  "alt": "Restaurant covers: $24,000 of fixed costs divided by $22.80 left per guest is 1,053 guests, or 41 a night over 26 nights, and 51 with owner pay"
+ },
+ "blogs/ecommerce-shipping-costs": {
+  "image": "/images/topic-covers/topic-ecommerce-shipping-costs-20261215.webp",
+  "alt": "Shipping cost of $10 per order split into $6 the buyer pays and $4 the store absorbs from its margin"
+ },
+ "blogs/restaurant-labor-cost-percentage": {
+  "image": "/images/topic-covers/topic-restaurant-labor-cost-percentage-20261215.webp",
+  "alt": "Restaurant labor cost: $16,000 wages plus $2,000 employer costs is $18,000 of $60,000 sales, a 30% labor cost"
+ },
+ "blogs/cleaning-business-monthly-expenses": {
+  "image": "/images/topic-covers/topic-cleaning-business-monthly-expenses-20261215.webp",
+  "alt": "Cleaning business budget: 40 visits at $180 bring $7,200; after $2,880 visit costs and $1,320 overhead, $3,000 is left for owner income"
  }
 };
 export const topicFeatureCaption = 'Worked example from this page, in USD.';
