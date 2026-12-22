@@ -415,9 +415,14 @@ export const topicFeatureImages = {
  "blogs/cleaning-business-monthly-expenses": {
   "image": "/images/topic-covers/topic-cleaning-business-monthly-expenses-20261215.webp",
   "alt": "Cleaning business budget: 40 visits at $180 bring $7,200; after $2,880 visit costs and $1,320 overhead, $3,000 is left for owner income"
+ },
+ "blogs/restaurant-break-even-calculator-malaysia-user-review": {
+  "image": "/images/topic-covers/topic-restaurant-break-even-calculator-malaysia-user-review-20261215.webp",
+  "alt": "Bar chart of break-even planning time reported by five restaurant users in Malaysia: 120 minutes by hand and 15 minutes with the calculator",
+  "caption": "Planning times are the estimates of the five people in this case study."
  }
 };
 export const topicFeatureCaption = 'Worked example from this page, in USD.';
 export const topicFeatureImageFor = route => topicFeatureImages[String(route || '').replace(/^\/+|\/+$/g, '')];
 // Returns the record with the topic image and alt text when its page is in the topic-image batch.
-export const withTopicFeatureImage = (route, record) => { const topic = topicFeatureImageFor(route); return topic && record ? {...record, image: topic.image, alt: topic.alt, ...(record.caption ? {caption: topicFeatureCaption} : {})} : record; };
+export const withTopicFeatureImage = (route, record) => { const topic = topicFeatureImageFor(route); return topic && record ? {...record, image: topic.image, alt: topic.alt, ...(record.caption ? {caption: topic.caption || topicFeatureCaption} : {})} : record; };
