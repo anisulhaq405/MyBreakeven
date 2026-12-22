@@ -17,6 +17,7 @@ import {gscWeakPagesGuideReview, gscWeakPagesGuideLinkFixes} from './gscWeakPage
 import {gscInternalLinkFixes} from './gscInternalLinks20261216.js';
 import {untouchedPagesGuideReview, untouchedPagesGuideLinkFixes} from './untouchedPagesReview20261218.js';
 import {oldPagesGuideReview, oldPagesGuideLinkFixes} from './oldPagesReview20261219.js';
+import {ratioGuideMergeReview, ratioGuideMergeLinkFixes} from './ratioGuideMerge20261222.js';
 import {malaysiaCaseStudyReview, malaysiaCaseStudyLinkFixes} from './malaysiaCaseStudy20261222.js';
 import {onPageHeadingFixes, industrySourceFixes, industrySourceAppends} from './onPageReview20261210.js';
 
@@ -166,7 +167,7 @@ export const ctrReview = {
 
 // December 11, 2026: Semrush keyword review, batch 2. Merged into any earlier review of the same
 // guide so earlier titles, answer boxes and FAQ additions are kept.
-for (const [slug, update] of [...Object.entries(semrushBatch2Review), ...Object.entries(semrushBatch3Review), ...Object.entries(semrushBatch4Review), ...Object.entries(semrushN4Review), ...Object.entries(gscWeakPagesGuideReview), ...Object.entries(untouchedPagesGuideReview), ...Object.entries(oldPagesGuideReview), ...Object.entries(malaysiaCaseStudyReview)]) {
+for (const [slug, update] of [...Object.entries(semrushBatch2Review), ...Object.entries(semrushBatch3Review), ...Object.entries(semrushBatch4Review), ...Object.entries(semrushN4Review), ...Object.entries(gscWeakPagesGuideReview), ...Object.entries(untouchedPagesGuideReview), ...Object.entries(oldPagesGuideReview), ...Object.entries(malaysiaCaseStudyReview), ...Object.entries(ratioGuideMergeReview)]) {
   const earlier = ctrReview[slug] || {};
   const faqAdd = [...(earlier.faqAdd || []), ...(update.faqAdd || [])];
   ctrReview[slug] = {...earlier, ...update, ...(faqAdd.length ? {faqAdd} : {})};
@@ -230,7 +231,7 @@ export const ctrLinkFixes = {
 };
 
 // December 10, 2026 on-page review: plain-language headings, added after any earlier fixes.
-for (const [slug, fixes] of [...Object.entries(onPageHeadingFixes), ...Object.entries(industrySourceFixes), ...Object.entries(semrushBatch1LinkFixes), ...Object.entries(semrushBatch2LinkFixes), ...Object.entries(semrushBatch3LinkFixes), ...Object.entries(semrushN1LinkFixes), ...Object.entries(semrushBatch4LinkFixes), ...Object.entries(semrushN2LinkFixes), ...Object.entries(semrushN3LinkFixes), ...Object.entries(semrushN4LinkFixes), ...Object.entries(gscWeakPagesGuideLinkFixes), ...Object.entries(gscInternalLinkFixes), ...Object.entries(untouchedPagesGuideLinkFixes), ...Object.entries(oldPagesGuideLinkFixes), ...Object.entries(malaysiaCaseStudyLinkFixes)]) ctrLinkFixes[slug] = [...(ctrLinkFixes[slug] || []), ...fixes];
+for (const [slug, fixes] of [...Object.entries(onPageHeadingFixes), ...Object.entries(industrySourceFixes), ...Object.entries(semrushBatch1LinkFixes), ...Object.entries(semrushBatch2LinkFixes), ...Object.entries(semrushBatch3LinkFixes), ...Object.entries(semrushN1LinkFixes), ...Object.entries(semrushBatch4LinkFixes), ...Object.entries(semrushN2LinkFixes), ...Object.entries(semrushN3LinkFixes), ...Object.entries(semrushN4LinkFixes), ...Object.entries(gscWeakPagesGuideLinkFixes), ...Object.entries(gscInternalLinkFixes), ...Object.entries(untouchedPagesGuideLinkFixes), ...Object.entries(oldPagesGuideLinkFixes), ...Object.entries(malaysiaCaseStudyLinkFixes), ...Object.entries(ratioGuideMergeLinkFixes)]) ctrLinkFixes[slug] = [...(ctrLinkFixes[slug] || []), ...fixes];
 
 export function applyCtrReview(post) {
   const review = ctrReview[post.slug];

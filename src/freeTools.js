@@ -1,3 +1,4 @@
+import {mergedRatioToolLinks} from './content/blogs/retiredGuides.js';
 import {yoyTools} from './yoyTool.js';
 import {fundingTools} from "./fundingTools.js";
 import {businessExpenseTools} from "./businessExpenseTool.js";
@@ -98,6 +99,8 @@ for (const slug of Object.keys(gscWeakTools)) freeTools[slug]=applyGscWeakTool(s
 for (const slug of Object.keys(gscUntouchedTools)) freeTools[slug]=applyGscUntouchedTool(slug,freeTools[slug]);
 // December 19, 2026: pages older than November 20 with low positions and no change since then.
 for (const slug of Object.keys(gscOldPagesTools)) freeTools[slug]=applyGscOldPagesTool(slug,freeTools[slug]);
+// December 22, 2026: the ratio word problems guide was merged into the missing values guide.
+freeTools['equivalent-ratio-calculator']=registerToolOriginal({...freeTools['equivalent-ratio-calculator'],related:mergedRatioToolLinks(freeTools['equivalent-ratio-calculator'].related)},freeTools['equivalent-ratio-calculator']);
 
 // December 15, 2026: each calculator in the topic-image batch shows its own worked example as the featured image.
 for (const [slug, tool] of Object.entries(freeTools)) {

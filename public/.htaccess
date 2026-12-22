@@ -16,6 +16,8 @@ RewriteRule ^blog/(.+)$ https://mybreakeven.com/blogs/$1 [R=301,L,NE]
 # Hub folders without their own page go to the matching directory.
 RewriteRule ^calculators/?$ https://mybreakeven.com/tools/ [R=301,L]
 RewriteRule ^guides/?$ https://mybreakeven.com/blogs/ [R=301,L]
+# December 22, 2026: ratio word problems guide merged into the missing values guide.
+RewriteRule ^blogs/equivalent-ratio-tables-word-problems/?$ https://mybreakeven.com/blogs/find-missing-value-equivalent-ratios/ [R=301,L]
 # November 8, 2026 worksheets replaced earlier editions with the same content
 # plus a review section. Send each earlier edition to its reviewed copy.
 RewriteRule ^downloads/accounting-cycle-worksheet\.html$ https://mybreakeven.com/downloads/accounting-cycle-worksheet-reviewed-20261108.html [R=301,L]

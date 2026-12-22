@@ -1,6 +1,6 @@
 import {eighteenGuideReviewSlugs} from './content/blogs/november10EighteenGuideReview.js';
 import {describe,it,expect} from 'vitest';
-import {blogPostMap} from './content/blogs/index.js';
+import {beforePendingBlogPostMap as blogPostMap} from './content/blogs/index.js';
 import {calculateEquivalent,equivalentDefaults} from './equivalentRatioEngine.js';
 import {applyDay3RatioContent} from './content/blogs/day3RatioContent.js';
 describe('Day 3 C07 G08 G09 content-first ratio acceptance',()=>{

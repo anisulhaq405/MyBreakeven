@@ -4,7 +4,7 @@ import {describe,it,expect} from 'vitest';
 import {renderToStaticMarkup} from 'react-dom/server';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
-import {blogPosts,blogPostMap} from './content/blogs/index.js';
+import {blogPosts,blogPostMap,beforePendingBlogPostMap} from './content/blogs/index.js';
 import {restoreCtrReview} from './content/blogs/ctrReview20261209.js';
 import {freeTools} from './freeTools.js';
 import {guideTopic} from './novemberTopics.js';
@@ -14,7 +14,7 @@ const hash=p=>createHash('sha256').update(JSON.stringify(p)).digest('hex');
 describe('scoped download indexing and existing-page discovery',()=>{
  it('preserves every normalized article and tool, including dates, assets, formulas and original examples',()=>{
   const before=JSON.parse(readFileSync('docs/gsc-batch1-20261127/baseline.json','utf8'));
-  for(const [slug,digest] of Object.entries(before.articles)) expect(hash(restoreCtrReview(blogPostMap[slug])),slug).toBe(digest);
+  for(const [slug,digest] of Object.entries(before.articles)) expect(hash(restoreCtrReview(blogPostMap[slug]||beforePendingBlogPostMap[slug])),slug).toBe(digest);
   expect(blogPosts.filter(p=>!Object.hasOwn(before.articles,p.slug)).map(p=>p.slug).sort()).toEqual([
    'business-plan-for-business-loan','commercial-cleaning-prices','depreciation-journal-entry','ebay-store-subscription-break-even','event-photography-pricing','food-truck-catering-pricing','food-truck-startup-cost','how-much-do-coffee-shop-owners-make','how-much-do-food-truck-owners-make','how-much-to-charge-for-airbnb-cleaning','how-much-to-charge-for-window-cleaning','how-to-start-a-cleaning-business','landscaping-prices','marginal-benefit','market-analysis-example','market-research-for-small-business','operating-income','photoshoot-pricing','printify-etsy-profit-per-sale','profit-margin-formula-excel','salon-booth-renter-break-even','warehouse-automation-roi','wedding-photography-pricing','whatnot-seller-fees',
   ]);

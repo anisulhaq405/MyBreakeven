@@ -9,7 +9,7 @@ import {describe,it,expect} from 'vitest';
 import {readFileSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {renderToStaticMarkup} from 'react-dom/server';
-import {blogPosts,blogPostMap} from './content/blogs/index.js';
+import {blogPosts,blogPostMap,beforePendingBlogPostMap} from './content/blogs/index.js';
 import {restoreFourReview} from './content/blogs/gscFourNovember21.js';
 import {restoreGscReview} from './content/blogs/gscNovember20.js';
 import {restoreFiveReview} from './content/blogs/fiveReview.js';
@@ -19,12 +19,12 @@ import NovemberTopicConnections,{GuideTopicLink} from './NovemberTopicConnection
 const baseline=JSON.parse(readFileSync('docs/november-clusters/baseline.json'));
 describe('November topic organization and discovery',()=>{
  it('preserves all 215 article records, including content, dates, metadata, URLs and images',()=>{
-  expect(blogPosts).toHaveLength(267);expect(baseline).toHaveLength(215);
-  for(const b of baseline)if(!['restaurant-budgeting','fixed-vs-variable-costs','lower-break-even-point','margin-vs-markup','landscaping-business-profit-margin','agency-profit-margin'].includes(b.slug))expect(createHash('sha256').update(JSON.stringify(restoreFiveReview(restoreGscReview(restoreFourReview(restoreExistingBatch1(restoreExistingBatch2(restoreBreakevenCore(restoreExistingBatch4(restorePendingClose(restoreCtrReview(blogPostMap[b.slug]))))))))))).digest('hex'),b.slug).toBe(b.sha256);
+  expect(blogPosts).toHaveLength(266);expect(baseline).toHaveLength(215);
+  for(const b of baseline)if(!['restaurant-budgeting','fixed-vs-variable-costs','lower-break-even-point','margin-vs-markup','landscaping-business-profit-margin','agency-profit-margin'].includes(b.slug))expect(createHash('sha256').update(JSON.stringify(restoreFiveReview(restoreGscReview(restoreFourReview(restoreExistingBatch1(restoreExistingBatch2(restoreBreakevenCore(restoreExistingBatch4(restorePendingClose(restoreCtrReview(blogPostMap[b.slug]||beforePendingBlogPostMap[b.slug]))))))))))).digest('hex'),b.slug).toBe(b.sha256);
  });
  it('assigns each guide exactly one real subject owner and covers all November publications and updates',()=>{
-  const slugs=allGuideTopics.flatMap(t=>t.slugs);expect(slugs).toHaveLength(267);expect(new Set(slugs).size).toBe(267);
-  expect(businessTopics).toHaveLength(15);expect(novemberGuides).toHaveLength(208); // +1: Excel margin guide 2026-12-22; +4: niche new guides 2026-12-20; +1: ecommerce-shipping-costs updated 2026-12-18; +1: Semrush batch N4 new guide 2026-12-14; +1: Semrush batch N4 guide update (price elasticity) 2026-12-14; +7: Semrush batch N2 new guides 2026-12-12; +1: Semrush batch 4 guide update 2026-12-12; +4: Semrush batch N1 new guides 2026-12-11; +1: cash-flow-break-even-vs-profit-break-even updated 2026-12-09; +3: Semrush batch 1 guide updates 2026-12-11; +5: Semrush batch 3 guide updates 2026-12-11
+  const slugs=allGuideTopics.flatMap(t=>t.slugs);expect(slugs).toHaveLength(266);expect(new Set(slugs).size).toBe(266);
+  expect(businessTopics).toHaveLength(15);expect(novemberGuides).toHaveLength(207); // -1: ratio word problems guide merged 2026-12-22; +1: Excel margin guide 2026-12-22; +4: niche new guides 2026-12-20; +1: ecommerce-shipping-costs updated 2026-12-18; +1: Semrush batch N4 new guide 2026-12-14; +1: Semrush batch N4 guide update (price elasticity) 2026-12-14; +7: Semrush batch N2 new guides 2026-12-12; +1: Semrush batch 4 guide update 2026-12-12; +4: Semrush batch N1 new guides 2026-12-11; +1: cash-flow-break-even-vs-profit-break-even updated 2026-12-09; +3: Semrush batch 1 guide updates 2026-12-11; +5: Semrush batch 3 guide updates 2026-12-11
   expect(novemberGuides.filter(p=>p.published.startsWith('2026-11-'))).toHaveLength(81);
   for(const s of slugs)expect(blogPostMap[s],s).toBeDefined();for(const p of novemberGuides)expect(guideTopic(p.slug),p.slug).toBeDefined();
  });
