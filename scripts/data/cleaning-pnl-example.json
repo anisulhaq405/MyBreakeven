@@ -1,0 +1,41 @@
+{
+  "business": "Clear Day Cleaning",
+  "year": 2026,
+  "months": ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"],
+  "sales": {
+    "Recurring home cleaning": [7800, 7900, 8200, 8400, 8600, 8700, 8600, 8500, 8800, 8900, 9000, 9200],
+    "One-time and deep cleaning": [1200, 1300, 2200, 2400, 1800, 1600, 1400, 1500, 1700, 1800, 2400, 2700],
+    "Move-in and move-out cleaning": [600, 600, 900, 1000, 1500, 1800, 1900, 1800, 1200, 900, 700, 600],
+    "Office and commercial cleaning": [2400, 2400, 2400, 2400, 2400, 2400, 2700, 2700, 2700, 2700, 2700, 2700]
+  },
+  "refunds": {
+    "Refunds and discounts": [100, 80, 200, 120, 150, 140, 160, 120, 130, 100, 140, 190]
+  },
+  "direct": {
+    "Cleaner wages": [5000, 5050, 5500, 5700, 5750, 5850, 5900, 5900, 5850, 5800, 5950, 6150],
+    "Employer payroll taxes": [450, 455, 495, 513, 518, 527, 531, 531, 527, 522, 536, 554],
+    "Subcontractors": [0, 0, 400, 450, 300, 350, 400, 350, 0, 0, 300, 450],
+    "Cleaning supplies": [420, 430, 480, 500, 500, 510, 510, 500, 500, 500, 520, 540],
+    "Mileage and fuel": [520, 525, 560, 580, 580, 590, 610, 600, 590, 585, 600, 620]
+  },
+  "overhead": {
+    "Advertising and lead fees": [450, 450, 600, 500, 400, 400, 350, 350, 400, 400, 450, 400],
+    "Insurance and bonding": [310, 310, 310, 310, 310, 310, 310, 310, 310, 310, 310, 310],
+    "Booking software and office": [120, 120, 120, 120, 120, 120, 120, 120, 120, 120, 120, 120],
+    "Phone and internet": [95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95, 95],
+    "Card processing fees": [280, 285, 320, 335, 335, 340, 345, 340, 340, 335, 345, 355],
+    "Equipment repairs and small tools": [60, 0, 180, 40, 75, 0, 240, 50, 0, 90, 60, 0],
+    "Storage or office rent": [180, 180, 180, 180, 180, 180, 180, 180, 180, 180, 180, 180],
+    "Licenses and permits": [150, 0, 0, 0, 0, 0, 50, 0, 0, 0, 0, 0],
+    "Accounting and legal": [90, 90, 450, 90, 90, 90, 90, 90, 90, 90, 90, 90],
+    "Other costs": [40, 60, 40, 80, 50, 40, 60, 40, 70, 50, 60, 90]
+  },
+  "ownerDraws": [2600, 2600, 2800, 2800, 3000, 3000, 3000, 3000, 3000, 3000, 3000, 3200],
+  "paidHours": [278, 281, 306, 317, 319, 325, 328, 328, 325, 322, 331, 342],
+  "service": {
+    "Recurring home cleaning": {"sales": 102600, "labor": 41800, "supplies": 3700, "travel": 4900},
+    "One-time and deep cleaning": {"sales": 22000, "labor": 10900, "supplies": 1000, "travel": 700},
+    "Move-in and move-out cleaning": {"sales": 13500, "labor": 7300, "supplies": 700, "travel": 460},
+    "Office and commercial cleaning": {"sales": 30600, "labor": 17559, "supplies": 510, "travel": 900}
+  }
+}

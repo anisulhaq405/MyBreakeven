@@ -7,11 +7,8 @@ import {responsiveFeatureProps} from './responsiveFeatureImages.js';
 import {contributionMargin, markupMargin, marginToMarkup, markupToMargin, paybackPeriod, photographyCodb, salesMix, shopifyPlans, shopifyProfit, tiktokShop, yearsAndMonths} from './profitToolsEngine.js';
 import {carpetCleaningPrice, cleaningQuote} from './cleaningPriceEngine.js';
 import {variableCost} from './variableCostEngine.js';
-
-const usd = new Intl.NumberFormat('en-US', {style:'currency', currency:'USD'});
-const money = value => value === null || value === undefined || !Number.isFinite(value) ? '—' : usd.format(value);
-const pct = (value, digits = 1) => value === null || value === undefined || !Number.isFinite(value) ? '—' : (value * 100).toFixed(digits) + '%';
-const count = value => new Intl.NumberFormat('en-US', {maximumFractionDigits:0}).format(value);
+import {Breakdown, Field, Results, count, money, pct} from './profitToolParts.jsx';
+import {nicheCalculators, nicheDefaults, nicheInputs, nichePanelTitles, nicheResults} from './nicheToolViews.jsx';
 
 export const profitToolDefaults = {
   contribution: {price:'50', variableCost:'30', units:'400', fixedCosts:'6000'},
@@ -30,9 +27,10 @@ export const profitToolDefaults = {
   cleaningQuote: {property:'house', sqft:'2000', sqftPerHour:'500', cleaners:'2', laborRate:'25', supplies:'10', travel:'10', overhead:'30', margin:'25', addOns:'0', visits:'2'},
   variableCost: {mode:'perUnit', units:'500', materials:'6', labor:'4', packaging:'1.50', other:'0.50', totalVariable:'6000', fixedCosts:'4000'},
   payback: {mode:'even', investment:'50000', annualCash:'15000', years:'6', discountRate:'8', flows:['10000','15000','20000','20000','20000','','','','','']},
+  ...nicheDefaults,
 };
 
-const calculators = {contribution:contributionMargin, markup:markupMargin, codb:photographyCodb, tiktok:tiktokShop, shopify:shopifyProfit, salesMix, payback:paybackPeriod, carpet:carpetCleaningPrice, cleaningQuote, variableCost};
+const calculators = {contribution:contributionMargin, markup:markupMargin, codb:photographyCodb, tiktok:tiktokShop, shopify:shopifyProfit, salesMix, payback:paybackPeriod, carpet:carpetCleaningPrice, cleaningQuote, variableCost, ...nicheCalculators};
 const panelTitles = {
   contribution:['Your product','Contribution margin'], markup:['Your cost and price','Price, markup and margin'],
   codb:['Your yearly numbers','Your cost of doing business'], tiktok:['Your TikTok Shop order','Fees and profit per order'],
@@ -40,24 +38,9 @@ const panelTitles = {
   payback:['Your investment','Payback period'],
   carpet:['Your carpet job','Carpet cleaning price'], cleaningQuote:['Your cleaning job','Your cleaning quote'],
   variableCost:['Your units and costs','Variable, fixed and total cost'],
+  ...nichePanelTitles,
 };
 export const officeQuoteDefaults = {property:'office', sqft:'5000', sqftPerHour:'2000', cleaners:'1', laborRate:'25', supplies:'10', travel:'10', overhead:'30', margin:'25', addOns:'0', visits:'4'};
-
-function Field({id, label, help, value, onChange, step = '0.01', min = '0'}) {
-  return <label className="tool-field" htmlFor={id}>
-    <span>{label}</span>
-    <input id={id} type="number" inputMode="decimal" min={min} step={step} value={value} onChange={event => onChange(event.target.value)} aria-describedby={help ? id + '-help' : undefined}/>
-    {help && <small id={id + '-help'}>{help}</small>}
-  </label>;
-}
-
-function Results({rows}) {
-  return <dl aria-live="polite" aria-atomic="true">{rows.map(([label, value]) => <React.Fragment key={label}><dt>{label}</dt><dd><strong>{value}</strong></dd></React.Fragment>)}</dl>;
-}
-
-function Breakdown({caption, rows}) {
-  return <div className="tool-table-wrap"><table><caption>{caption}</caption><thead><tr><th scope="col">Line</th><th scope="col">Amount</th></tr></thead><tbody>{rows.map(([label, value]) => <tr key={label}><th scope="row">{label}</th><td>{value}</td></tr>)}</tbody></table></div>;
-}
 
 function ContributionInputs({values, set}) {
   return <div className="tool-inputs">
@@ -384,8 +367,8 @@ function VariableCostResults({r}) {
   </>;
 }
 
-const inputs = {contribution:ContributionInputs, markup:MarkupInputs, codb:CodbInputs, tiktok:TiktokInputs, shopify:ShopifyInputs, carpet:CarpetInputs, variableCost:VariableCostInputs};
-const results = {contribution:ContributionResults, markup:MarkupResults, codb:CodbResults, tiktok:TiktokResults, shopify:ShopifyResults, salesMix:SalesMixResults, payback:PaybackResults, carpet:CarpetResults, cleaningQuote:CleaningQuoteResults, variableCost:VariableCostResults};
+const inputs = {contribution:ContributionInputs, markup:MarkupInputs, codb:CodbInputs, tiktok:TiktokInputs, shopify:ShopifyInputs, carpet:CarpetInputs, variableCost:VariableCostInputs, ...nicheInputs};
+const results = {contribution:ContributionResults, markup:MarkupResults, codb:CodbResults, tiktok:TiktokResults, shopify:ShopifyResults, salesMix:SalesMixResults, payback:PaybackResults, carpet:CarpetResults, cleaningQuote:CleaningQuoteResults, variableCost:VariableCostResults, ...nicheResults};
 
 export default function ProfitToolCalculator({tool, slug}) {
   const kind = tool.kind;
