@@ -1,3 +1,4 @@
+import {restoreCtrReview} from './content/blogs/ctrReview20261209.js';
 import React from 'react';
 import {describe,it,expect} from 'vitest';
 import {renderToStaticMarkup} from 'react-dom/server';
@@ -22,7 +23,7 @@ describe('New plan Day 1 release package',()=>{
  });
  it('preserves the flexible-budget calculator and adds a single distinct static-report path',()=>{
   const p=blogPostMap['flexible-budget-variance-analysis'];
-  expect(p.html.split(varianceReportAddition).length-1).toBe(1);
+  expect(restoreCtrReview(p).html.split(varianceReportAddition).length-1).toBe(1);
   const h=renderToStaticMarkup(<LongformArticle article={p}/>);
   expect(h).toContain('id="flexible-budget-calculator"');
   expect(h).toContain('href="/resources/budget-vs-actual-template/"');

@@ -1,6 +1,7 @@
 // December 9, 2026 CTR review. Search Console (last 28 days) showed these guides on page 1
 // with hundreds of impressions and no clicks. Titles and descriptions now lead with the
 // formula and the worked-example answer already on each page. Two guides gain an answer box.
+import {removeInternalNotes} from './internalNotes20261222.js';
 import {oldPagesReview, oldPagesLinkFixes} from './oldPagesReview20261210.js';
 import {topicFeatureImageFor, topicFeatureCaption} from '../../topicFeatureImages.js';
 import {semrushBatch1Review, semrushBatch1LinkFixes} from './semrushBatch1Review20261211.js';
@@ -235,6 +236,12 @@ export const ctrLinkFixes = {
 for (const [slug, fixes] of [...Object.entries(onPageHeadingFixes), ...Object.entries(industrySourceFixes), ...Object.entries(semrushBatch1LinkFixes), ...Object.entries(semrushBatch2LinkFixes), ...Object.entries(semrushBatch3LinkFixes), ...Object.entries(semrushN1LinkFixes), ...Object.entries(semrushBatch4LinkFixes), ...Object.entries(semrushN2LinkFixes), ...Object.entries(semrushN3LinkFixes), ...Object.entries(semrushN4LinkFixes), ...Object.entries(gscWeakPagesGuideLinkFixes), ...Object.entries(gscInternalLinkFixes), ...Object.entries(untouchedPagesGuideLinkFixes), ...Object.entries(oldPagesGuideLinkFixes), ...Object.entries(malaysiaCaseStudyLinkFixes), ...Object.entries(ratioGuideMergeLinkFixes), ...Object.entries(nichePagesLinkFixes)]) ctrLinkFixes[slug] = [...(ctrLinkFixes[slug] || []), ...fixes];
 
 export function applyCtrReview(post) {
+  const reviewed = removeInternalNotes(applyReviewFields(post));
+  if (reviewed !== post) originals.set(reviewed, post);
+  return reviewed;
+}
+
+function applyReviewFields(post) {
   const review = ctrReview[post.slug];
   const linkFixes = ctrLinkFixes[post.slug];
   const sourceAppend = industrySourceAppends[post.slug];
@@ -250,7 +257,6 @@ export function applyCtrReview(post) {
   if (sourceAppend) reviewed.queryReviewHtml = (post.queryReviewHtml || '') + sourceAppend;
   // December 15, 2026: topic-specific featured image built from this guide's worked example.
   if (topicImage) Object.assign(reviewed, {image: topicImage.image, alt: topicImage.alt, imageCaption: topicFeatureCaption});
-  originals.set(reviewed, post);
   return reviewed;
 }
 

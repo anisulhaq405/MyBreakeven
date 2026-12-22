@@ -1,3 +1,4 @@
+import {restoreCtrReview} from './content/blogs/ctrReview20261209.js';
 import {it,expect} from 'vitest';
 import {calculateBudgetBridge,calculateDriverAllocation,calculateJobCost} from './day3PlanningEngine.js';
 import {blogPostMap} from './content/blogs/index.js';
@@ -25,7 +26,7 @@ it('reconciles estimate, actual and accepted-output denominator cases',()=>{
 });
 it('retains exactly one copy of each new section and valid navigation targets',()=>{
  for(const [slug,extra]of Object.entries(day3DepthSections)){
-  const p=blogPostMap[slug];expect(p.html.split(extra).length-1).toBe(1);
+  const p=blogPostMap[slug];expect(restoreCtrReview(p).html.split(extra).length-1).toBe(1);
   const ids=[...p.html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);expect(ids.length).toBe(new Set(ids).size);
   for(const [,id]of extra.matchAll(/<h2 id="([^"]+)"/g)){expect(p.sectionLinks.some(([target])=>target===id)).toBe(true);expect(p.html).toContain(`id="${id}"`);}
  }
