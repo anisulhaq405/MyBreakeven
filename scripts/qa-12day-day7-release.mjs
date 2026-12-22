@@ -4,13 +4,16 @@ import fs from 'node:fs/promises';
 import assert from 'node:assert/strict';
 import path from 'node:path';
 import sharp from 'sharp';
+import {topicFeatureImageFor} from '../src/topicFeatureImages.js';
+// December 22, 2026: guides in the topic-image batches show a topic-specific featured image.
+const featured=p=>topicFeatureImageFor('blogs/'+p.slug)?.image||p.image;
 import {twelveDayDay7Posts as posts} from '../src/content/blogs/twelveDayDay7.js';
 const sitemap=await fs.readFile('dist/sitemap.xml','utf8'),report=[];
 for(const p of posts){
  const h=await fs.readFile(`dist/blogs/${p.slug}/index.html`,'utf8'),url=`https://mybreakeven.com/blogs/${p.slug}/`;
  assert(h.includes(`rel="canonical" href="${url}"`));assert(sitemap.includes(url));
  assert.equal((h.match(/<h1\b/g)||[]).length,1);assert(h.includes('name="robots" content="index,follow'));
- assert(h.includes(oldPagesReview[p.slug]?.answerHtml??p.answerHtml));assert(h.includes(p.image));
+ assert(h.includes(oldPagesReview[p.slug]?.answerHtml??p.answerHtml));assert(h.includes(featured(p)));
  const nodes=[...h.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap(m=>{const j=JSON.parse(m[1]);return j['@graph']||[j]});
  const article=nodes.find(n=>n['@type']==='BlogPosting'),faq=nodes.find(n=>n['@type']==='FAQPage');
  assert.equal(article.datePublished,'2026-11-17');assert.equal(article.dateModified,oldPagesReview[p.slug]?.modified??expectedGrowthDate(p.slug,'2026-11-17'));

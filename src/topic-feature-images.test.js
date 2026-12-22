@@ -8,13 +8,14 @@ import {financialRatiosHub} from './content/blogs/financeCompletionGuides.js';
 import {calculatorDirectory} from './calculatorDirectory.js';
 import {restoreToolCtr} from './netCashFlowCtrReview.js';
 import {restoreCtrReview} from './content/blogs/ctrReview20261209.js';
+import {n3Resources} from './n3Templates20261213.js';
 
-// December 15, 2026: topic-specific featured images, batch 1.
+// December 15, 2026: topic-specific featured images, batch 1 (54 pages); December 22: batch 2 (50 pages).
 describe('topic-specific featured images', () => {
   const routes = Object.entries(topicFeatureImages);
 
   it('has one unique image and a specific alt text for every page in the batch', () => {
-    expect(routes).toHaveLength(54);
+    expect(routes).toHaveLength(104);
     expect(new Set(routes.map(([, v]) => v.image)).size).toBe(routes.length);
     for (const [route, {image, alt}] of routes) {
       expect(image, route).toBe(`/images/topic-covers/topic-${route.split('/').pop()}-20261215.webp`);
@@ -43,6 +44,9 @@ describe('topic-specific featured images', () => {
           expect(freeTools[slug].image, route).toBe(image);
           expect(restoreToolCtr(freeTools[slug]).image, route).not.toBe(image);
         }
+      } else if (kind === 'resources') {
+        // Template pages keep their download preview; the topic image is their share image (scripts/create-pages.mjs).
+        expect(n3Resources[route], route).toBeTruthy();
       } else {
         expect(financialRatiosHub.image).toBe(image);
         expect(financialRatiosHub.alt).toBe(alt);

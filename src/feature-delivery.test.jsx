@@ -8,13 +8,15 @@ import { featureDeliveryAssets } from './featureDeliveryAssets.js';
 import { blogPosts } from './content/blogs/index.js';
 import { responsiveFeatureProps } from './responsiveFeatureImages.js';
 import LongformArticle from './LongformArticle.jsx';
+import { restoreCtrReview } from './content/blogs/ctrReview20261209.js';
 
 describe('Heavy article image delivery', () => {
   it('serves real, smaller correctly sized copies for all ten flagged articles', async () => {
     expect(Object.keys(featureDeliveryAssets)).toHaveLength(10);
     for (const [original, previousImage] of Object.entries(featureDeliveryAssets)) {
       const image=manifest.find(r=>r.image===previousImage)?.output || previousImage;
-      const article = blogPosts.find(post => post.image === image);
+      // Articles in the topic-image batches now show a topic graphic; check the earlier delivery asset.
+      const article = blogPosts.map(restoreCtrReview).find(post => post.image === image);
       expect(article, image).toBeTruthy();
       expect(statSync('public'+image).size).toBeLessThan(statSync('public'+original).size);
       for (const [path, width, height] of [[image,1200,675],[image.replace('.webp','-800.webp'),800,450]]) {

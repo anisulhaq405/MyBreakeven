@@ -22,6 +22,12 @@ const industryCovers = {
   'landscaping-break-even-calculator': 'Landscaping',
   'photography-business-break-even-calculator': 'Photography',
   'salon-break-even-calculator': 'Salon',
+  // December 22, 2026 (batch 2).
+  'agency-break-even-calculator': 'Agencies',
+  'cleaning-business-break-even-calculator': 'Cleaning',
+  'ecommerce-break-even-calculator': 'E-commerce',
+  'mobile-detailing-break-even-calculator': 'Mobile Detailing',
+  'restaurant-break-even-calculator': 'Restaurant',
 };
 function beforeTopicFeatureImage(figure) {
   for (const [slug, short] of Object.entries(industryCovers)) {

@@ -283,6 +283,17 @@ for (const [route, [title, originalDescription, heading, privatePage = false]] o
       .replace(/<meta property="og:image:alt" content="[^"]*"\s*\/?>/,'<meta property="og:image:alt" content="Budget versus actual workbook: January operating result of 7000 against a 10000 budget" />');
   }
   if(route===thaiCaseRoute){publicHtml=publicHtml.replace(/<meta property="og:image" content="[^"]*"\s*\/?>/,`<meta property="og:image" content="https://mybreakeven.com${thaiCaseImage}" />`).replace(/<meta name="twitter:image" content="[^"]*"\s*\/?>/,`<meta name="twitter:image" content="https://mybreakeven.com${thaiCaseImage}" />`).replace(/<meta property="og:image:alt" content="[^"]*"\s*\/?>/,`<meta property="og:image:alt" content="${thaiCaseAlt}" />`).replace(/<meta property="og:image:height" content="[^"]*"\s*\/?>/,'<meta property="og:image:height" content="675" />').replace(/<meta property="og:image:width" content="[^"]*"\s*\/?>/,'<meta property="og:image:width" content="1200" />').replace(/<meta property="og:image:type" content="[^"]*"\s*\/?>/,'<meta property="og:image:type" content="image/webp" />');}
+  // Template pages keep the download preview in the page; their share image becomes the topic graphic.
+  const resourceTopicImage = route.startsWith('resources/') && topicFeatureImageFor(route);
+  if (resourceTopicImage) {
+    publicHtml = publicHtml
+      .replace(/<meta property="og:image" content="[^"]*"\s*\/?>/, `<meta property="og:image" content="https://mybreakeven.com${resourceTopicImage.image}" />`)
+      .replace(/<meta name="twitter:image" content="[^"]*"\s*\/?>/, `<meta name="twitter:image" content="https://mybreakeven.com${resourceTopicImage.image}" />`)
+      .replace(/<meta property="og:image:alt" content="[^"]*"\s*\/?>/, `<meta property="og:image:alt" content="${resourceTopicImage.alt}" />`)
+      .replace(/<meta property="og:image:type" content="[^"]*"\s*\/?>/, '<meta property="og:image:type" content="image/webp" />')
+      .replace(/<meta property="og:image:width" content="[^"]*"\s*\/?>/, '<meta property="og:image:width" content="1200" />')
+      .replace(/<meta property="og:image:height" content="[^"]*"\s*\/?>/, '<meta property="og:image:height" content="675" />');
+  }
   const socialImage = publicHtml.match(/<meta property="og:image" content="([^"]+)"/)[1];
   publicHtml = publicHtml.replace(/<meta property="og:image:secure_url" content="[^"]*"\s*\/?>/, `<meta property="og:image:secure_url" content="${socialImage}" />`);
   await mkdir(new URL(`../dist/${route}/`, import.meta.url), { recursive: true });
