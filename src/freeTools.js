@@ -8,6 +8,7 @@ import {marketplaceTools} from './marketplaceTools.js';
 import {profitTools} from './profitTools.js';
 import {cleaningPriceTools} from './cleaningPriceTools.js';
 import {variableCostTools} from './variableCostTool.js';
+import {nichePriceTools} from './nichePriceTools.js';
 import {mortgageTools} from './mortgageTool.js';
 import {householdTools} from './householdTools.js';
 import {depositTools} from './depositTools.js';
@@ -89,7 +90,7 @@ freeTools['discount-break-even-calculator']=reviewDiscount(freeTools['discount-b
 // Combined sprint Day 1 adds only two distinct deposit-rate owners.
 Object.assign(freeTools,depositTools,householdTools);
 export const beforePendingTools={...freeTools};
-Object.assign(freeTools,mortgageTools,marketplaceTools,sellerAssetTools,foodTruckTools,businessExpenseTools,fundingTools,yoyTools,profitTools,cleaningPriceTools,variableCostTools);
+Object.assign(freeTools,mortgageTools,marketplaceTools,sellerAssetTools,foodTruckTools,businessExpenseTools,fundingTools,yoyTools,profitTools,cleaningPriceTools,variableCostTools,nichePriceTools);
 for (const slug of Object.keys(toolCtrTitles)) freeTools[slug]=reviewToolTitle(slug,freeTools[slug]);
 freeTools['paypal-fee-calculator']=reviewPayPalCtr(freeTools['paypal-fee-calculator']);
 for (const slug of [...Object.keys(semrushBatch2Tools), ...Object.keys(semrushBatch3Tools)]) freeTools[slug]=applySemrushBatch2Tool(slug,freeTools[slug]);
@@ -101,6 +102,8 @@ for (const slug of Object.keys(gscUntouchedTools)) freeTools[slug]=applyGscUntou
 for (const slug of Object.keys(gscOldPagesTools)) freeTools[slug]=applyGscOldPagesTool(slug,freeTools[slug]);
 // December 22, 2026: the ratio word problems guide was merged into the missing values guide.
 freeTools['equivalent-ratio-calculator']=registerToolOriginal({...freeTools['equivalent-ratio-calculator'],related:mergedRatioToolLinks(freeTools['equivalent-ratio-calculator'].related)},freeTools['equivalent-ratio-calculator']);
+// December 22, 2026: bakers can go from ingredient cost to a full cake price.
+freeTools['recipe-cost-calculator']=registerToolOriginal({...freeTools['recipe-cost-calculator'],related:[...(freeTools['recipe-cost-calculator'].related||[]),['Price a finished cake with your hours and servings','/calculators/cake-pricing-calculator/']]},freeTools['recipe-cost-calculator']);
 
 // December 15, 2026: each calculator in the topic-image batch shows its own worked example as the featured image.
 for (const [slug, tool] of Object.entries(freeTools)) {

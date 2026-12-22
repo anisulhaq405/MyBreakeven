@@ -12,3 +12,7 @@
 .profit-tool .tool-panel caption{text-align:left;font-weight:700;margin-bottom:8px}
 .profit-tool .tool-panel th,.profit-tool .tool-panel td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--marketplace-border)}
 @media (max-width:600px){.profit-tool .profit-mix-row{grid-template-columns:repeat(2,minmax(0,1fr))}.profit-tool .profit-mix-row .tool-field:first-of-type{grid-column:1/-1}}
+
+@media (max-width:600px){.profit-tool .tool-method table:not(:has(th:nth-child(4))){min-width:0}.profit-tool .tool-method table:not(:has(th:nth-child(4))) :is(th,td){padding-inline:8px}}
+.profit-tool .tool-method .tool-table-wrap table{width:100%;border-collapse:collapse}.profit-tool .tool-method .tool-table-wrap caption{text-align:left;font-weight:700;padding-bottom:8px}.profit-tool .tool-method .tool-table-wrap :is(th,td){text-align:left;padding-block:9px;border-bottom:1px solid var(--marketplace-border)}
+.profit-tool .tool-panel table :is(th,td):not(:first-child){white-space:nowrap;overflow-wrap:normal;word-break:normal}

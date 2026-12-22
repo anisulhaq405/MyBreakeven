@@ -115,7 +115,7 @@ const sectorSources = {
   Photography: bls('https://www.bls.gov/ooh/media-and-communication/photographers.htm#tab-5', 'a median pay of $44,660 a year ($21.47 an hour) for photographers'),
   Restaurant: bls('https://www.bls.gov/ooh/food-preparation-and-serving/cooks.htm#tab-5', 'a median wage of $17.98 an hour for restaurant cooks'),
   Agency: bls('https://www.bls.gov/ooh/business-and-financial/market-research-analysts.htm#tab-5', 'a median pay of $78,760 a year ($37.87 an hour) for market research analysts and marketing specialists'),
-  'Mobile Detailing': '<strong>Official driving cost check:</strong> The <a href="https://www.irs.gov/newsroom/irs-sets-2026-business-standard-mileage-rate-at-725-cents-per-mile-up-25-cents">IRS 2026 standard mileage rate</a> for business driving is 72.5 cents a mile. It is a tax deduction rate, not your actual cost, but it gives a quick check: compare it with what your travel fee earns for each mile you drive to and from a job.',
+  'Mobile Detailing': '<strong>Official driving cost check:</strong> The <a href="https://www.irs.gov/instructions/i1040sc">IRS 2026 standard mileage rate</a> for business driving was 72.5 cents a mile until June 30, 2026 and is 76 cents a mile from July 1, 2026. It is a tax deduction rate, not your actual cost, but it gives a quick check: compare it with what your travel fee earns for each mile you drive to and from a job.',
 };
 export const industrySourceSlugs = {
   Cleaning: ['cleaning-estimate-vs-actual-job-cost', 'how-many-cleaning-clients-5000', 'cleaning-business-client-churn-cost'],
