@@ -27,7 +27,7 @@ describe('Malaysia restaurant owner review',()=>{
  const ids=[...html.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);expect(new Set(ids).size).toBe(ids.length);
  for(const [,id] of html.matchAll(/href="#([^"]+)"/g))expect(ids).toContain(id);
  for(const [,href] of post.html.matchAll(/href="(\/downloads\/[^"?]+)"/g))expect(existsSync('public'+href)).toBe(true);
- for(const label of ['not figures from their restaurant','a chicken rice restaurant in the state of Selangor','not a statement from the restaurant','not the restaurant in this case study','past colleagues of the owner of MyBreakeven','not word-for-word quotes','We have no written messages, timing records or worksheets','did not measure whether sales or profit changed','CASE STUDY'])expect(html).toContain(label);
+ for(const label of ['not figures from their restaurant','a chicken rice restaurant in the state of Selangor','not a statement from the restaurant','not the restaurant in this case study','past colleagues of the owner of MyBreakeven, and they got the Pro version free for 30 days','not word-for-word quotes','We have no written messages, timing records or worksheets','did not measure whether sales or profit changed','CASE STUDY'])expect(html).toContain(label);
  expect(html).not.toMatch(/NaN|undefined|Infinity/);
  expect(articleFaq(post).items).toEqual(post.faq);
  expect(post.image).toContain('malaysia-case-study-kuala-lumpur-cafe');
@@ -43,6 +43,6 @@ describe('Malaysia restaurant owner review',()=>{
  expect(costProfiles.restaurant.materials).toContain('Food waste allowance');
  });
  it('discloses the relationship in the box on four restaurant guides',()=>{
- for(const slug of ['restaurant-break-even','restaurant-covers-per-night-break-even','restaurant-budgeting','restaurant-food-cost-percentage']){const {html}=blogPostMap[slug];expect(html,slug).toContain('all past colleagues of the owner of MyBreakeven');expect(html,slug).not.toContain('Five restaurant owners reported');}
+ for(const slug of ['restaurant-break-even','restaurant-covers-per-night-break-even','restaurant-budgeting','restaurant-food-cost-percentage']){const {html}=blogPostMap[slug];expect(html,slug).toContain('All five are past colleagues of the owner of MyBreakeven and got the Pro version free for 30 days.');expect(html,slug).not.toContain('Five restaurant owners reported');}
  });
 });
