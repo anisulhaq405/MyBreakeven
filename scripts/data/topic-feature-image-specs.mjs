@@ -427,4 +427,10 @@ export const topicFeatureImageSpecs = {
   'blogs/cleaning-business-monthly-expenses': {theme: T.teal, layout: 'waterfall', kicker: 'Cleaning business monthly expenses', title: 'A cleaning budget built from 40 visits',
     data: {start: {value: 7200, amount: '$7,200', name: '40 visits × $180'}, steps: [{value: 2880, amount: '− $2,880', name: 'Visit costs $72 each'}, {value: 1320, amount: '− $1,320', name: 'Monthly overhead'}], end: {value: 3000, amount: '$3,000', name: 'Owner income'}},
     alt: 'Cleaning business budget: 40 visits at $180 bring $7,200; after $2,880 visit costs and $1,320 overhead, $3,000 is left for owner income'},
+  // December 22, 2026: replaces promotional artwork that claimed "Real Results from 5 Restaurant Owners".
+  'blogs/restaurant-break-even-calculator-malaysia-user-review': {theme: T.teal, layout: 'columns', kicker: 'Restaurant case study: Malaysia', title: 'Break-even planning: 2 hours to 15 minutes',
+    data: {heading: 'Planning time in minutes, as reported by 5 users', panel: true, bars: [{name: 'Before, by hand', value: 120, amount: '120 min', color: '#94a3b8'}, {name: 'With the calculator', value: 15, amount: '15 min'}]},
+    panel: {label: 'Who used it', lines: [['1 franchise owner', 'head'], ['4 operational managers', 'head'], ['October 12 to 27, 2026', 'body'], ['Their request', 'label'], ['Include food wastage', 'body'], ['Time saved', 'label'], ['1 hr 45 min', 'big']]},
+    caption: 'Planning times are the estimates of the five people in this case study.',
+    alt: 'Bar chart of break-even planning time reported by five restaurant users in Malaysia: 120 minutes by hand and 15 minutes with the calculator'},
 };

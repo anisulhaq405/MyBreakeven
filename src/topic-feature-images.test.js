@@ -10,12 +10,12 @@ import {restoreToolCtr} from './netCashFlowCtrReview.js';
 import {restoreCtrReview} from './content/blogs/ctrReview20261209.js';
 import {n3Resources} from './n3Templates20261213.js';
 
-// December 15, 2026: topic-specific featured images, batch 1 (54 pages); December 22: batch 2 (50 pages).
+// December 15, 2026: topic-specific featured images, batch 1 (54 pages); December 22: batch 2 (50 pages) and the Malaysia case study.
 describe('topic-specific featured images', () => {
   const routes = Object.entries(topicFeatureImages);
 
   it('has one unique image and a specific alt text for every page in the batch', () => {
-    expect(routes).toHaveLength(104);
+    expect(routes).toHaveLength(105);
     expect(new Set(routes.map(([, v]) => v.image)).size).toBe(routes.length);
     for (const [route, {image, alt}] of routes) {
       expect(image, route).toBe(`/images/topic-covers/topic-${route.split('/').pop()}-20261215.webp`);
@@ -29,12 +29,12 @@ describe('topic-specific featured images', () => {
   });
 
   it('applies the image to guides, calculators and the financial ratios hub', () => {
-    for (const [route, {image, alt}] of routes) {
+    for (const [route, {image, alt, caption}] of routes) {
       const [kind, slug] = route.split('/');
       if (kind === 'blogs') {
         expect(blogPostMap[slug].image, route).toBe(image);
         expect(blogPostMap[slug].alt, route).toBe(alt);
-        expect(blogPostMap[slug].imageCaption, route).toBe(topicFeatureCaption);
+        expect(blogPostMap[slug].imageCaption, route).toBe(caption || topicFeatureCaption);
         expect(restoreCtrReview(blogPostMap[slug]).image, route).not.toBe(image);
       } else if (kind === 'calculators') {
         const entry = calculatorDirectory.find(([s]) => s === slug)?.[1];
