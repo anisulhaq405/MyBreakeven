@@ -27,10 +27,11 @@ describe('Malaysia restaurant owner review',()=>{
  const ids=[...html.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);expect(new Set(ids).size).toBe(ids.length);
  for(const [,id] of html.matchAll(/href="#([^"]+)"/g))expect(ids).toContain(id);
  for(const [,href] of post.html.matchAll(/href="(\/downloads\/[^"?]+)"/g))expect(existsSync('public'+href)).toBe(true);
- for(const label of ['not figures from Chicken and Rice','past colleagues of the owner of MyBreakeven','not word-for-word quotes','We have no written messages, timing records or worksheets','did not measure whether sales or profit changed','CASE STUDY'])expect(html).toContain(label);
+ for(const label of ['not figures from The Chicken Rice Shop','not a statement from The Chicken Rice Shop','not the restaurant in this case study','past colleagues of the owner of MyBreakeven','not word-for-word quotes','We have no written messages, timing records or worksheets','did not measure whether sales or profit changed','CASE STUDY'])expect(html).toContain(label);
  expect(html).not.toMatch(/NaN|undefined|Infinity/);
  expect(articleFaq(post).items).toEqual(post.faq);
- expect(post.image).toContain('topic-restaurant-break-even-calculator-malaysia-user-review');
+ expect(post.image).toContain('malaysia-case-study-kuala-lumpur-cafe');
+ for(const size of ['','-800','-400'])expect(existsSync('public'+post.image.replace('.webp',size+'.webp'))).toBe(true);
  const csv=readFileSync('public/downloads/malaysia-restaurant-review-scenarios.csv','utf8');expect(csv).toContain('MYR');expect(csv.trim().split('\n')).toHaveLength(6);
  });
  it('names the five people with their real roles and never calls them all owners',()=>{

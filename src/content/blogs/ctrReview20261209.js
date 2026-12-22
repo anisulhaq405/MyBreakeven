@@ -247,7 +247,7 @@ export function applyCtrReview(post) {
   }
   if (sourceAppend) reviewed.queryReviewHtml = (post.queryReviewHtml || '') + sourceAppend;
   // December 15, 2026: topic-specific featured image built from this guide's worked example.
-  if (topicImage) Object.assign(reviewed, {image: topicImage.image, alt: topicImage.alt, imageCaption: topicImage.caption || topicFeatureCaption});
+  if (topicImage) Object.assign(reviewed, {image: topicImage.image, alt: topicImage.alt, imageCaption: topicFeatureCaption});
   originals.set(reviewed, post);
   return reviewed;
 }
