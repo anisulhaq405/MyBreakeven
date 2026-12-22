@@ -47,7 +47,7 @@ export const growthUpdates = {
     followup: ['A missing $12,500 accrual would make the example appear to have a CPI of 1.00 ($50,000 ÷ $50,000). Including the cost moves it to 0.80 and reveals a $12,500 unfavorable cost variance. Match scope and cutoff before interpreting the ratio.'],
     links: [
       ['Compare estimate-at-completion scenarios', '#forecast'],
-      ['Read the source-backed application and limits', '#evidence-and-application'],
+      ['Test the efficiency needed to finish on budget', '#evidence-and-application'],
       ['See the U.S. Department of Energy earned-value formulas', 'https://www.energy.gov/sites/default/files/maprod/documents/EVMModule6.pdf#page=7'],
     ],
   },

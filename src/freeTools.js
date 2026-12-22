@@ -20,6 +20,8 @@ import {topicFeatureImageFor, withTopicFeatureImage} from './topicFeatureImages.
 import {gscWeakTools, applyGscWeakTool} from './gscWeakPages20261215.js';
 import {gscUntouchedTools, applyGscUntouchedTool} from './gscUntouchedPages20261218.js';
 import {gscOldPagesTools, applyGscOldPagesTool} from './gscOldPages20261219.js';
+import {internalToolNoteFixes, removeInternalToolNote} from './content/blogs/internalNotes20261222.js';
+import {repeatedTextTools, applyRepeatedTextReview} from './repeatedTextReview20261222.js';
 import {reviewFoodPeriod} from './foodPeriodReview.js';
 import {reviewSalonNoShow} from './salonNoShowContent.js';
 import {applyRoasContentReview} from './roasContentReview.js';
@@ -109,3 +111,8 @@ freeTools['recipe-cost-calculator']=registerToolOriginal({...freeTools['recipe-c
 for (const [slug, tool] of Object.entries(freeTools)) {
   if (topicFeatureImageFor(`calculators/${slug}`)) freeTools[slug] = registerToolOriginal(withTopicFeatureImage(`calculators/${slug}`, tool), tool);
 }
+
+// December 22, 2026: remove example and limits text that repeated on seven calculators.
+for (const slug of Object.keys(repeatedTextTools)) freeTools[slug] = applyRepeatedTextReview(slug, freeTools[slug]);
+// December 22, 2026: remove internal planning notes from three calculators.
+for (const slug of Object.keys(internalToolNoteFixes)) freeTools[slug] = registerToolOriginal(removeInternalToolNote(slug, freeTools[slug]), freeTools[slug]);
