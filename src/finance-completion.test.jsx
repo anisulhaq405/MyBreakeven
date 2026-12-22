@@ -1,4 +1,5 @@
 import {eighteenGuideReviewSlugs} from './content/blogs/november10EighteenGuideReview.js';
+import {retiredGuides} from './content/blogs/retiredGuides.js';
 import React from 'react';
 import {describe,it,expect} from 'vitest';
 import {renderToStaticMarkup} from 'react-dom/server';
@@ -21,7 +22,7 @@ describe('Nine pending blueprint owners',()=>{
   const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(x=>x[1]);expect(new Set(ids).size).toBe(ids.length);
   for(const [id]of p.sectionLinks)expect(ids).toContain(id);
   expect(p.html).toContain('/calculators/'+p.calculatorSlug+'/');
-  expect(freeTools[p.calculatorSlug].related.some(([,url])=>url===`/blogs/${p.slug}/`)).toBe(true);
+  expect(freeTools[p.calculatorSlug].related.some(([,url])=>url.split('#')[0]===`/blogs/${retiredGuides[p.slug]||p.slug}/`)).toBe(true);
   for(const[,slug]of p.html.matchAll(/href="\/blogs\/([^/]+)\//g))expect(blogPostMap[slug],slug).toBeTruthy();
   expect(p.html).not.toContain('/calculators/financial-leverage-ratio-calculator/');
   expect(p.html).toContain('<caption>');expect(p.html).toContain('https://');

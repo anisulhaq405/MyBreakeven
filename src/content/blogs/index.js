@@ -299,6 +299,7 @@ export const beforePendingBlogPostMap=Object.fromEntries(beforePendingBlogPosts.
 import {pendingOCIPost} from './pendingCloseOCI.js';
 import {applyPendingClose} from './pendingCloseReview.js';
 import {applyCtrReview} from './ctrReview20261209.js';
+import {isPublishedGuide} from './retiredGuides.js';
 import {sellerAndWarehouseGuides} from './sellerAndWarehouseGuides.js';
 import {salonBoothRenterGuide} from './salonBoothRenter.js';
 import {marketAnalysisExample} from './marketAnalysisExample.js';
@@ -309,7 +310,7 @@ import {semrushN2Guides} from './semrushN2Guides20261212.js';
 import {semrushN4Guides} from './semrushN4Guides20261214.js';
 import {nicheGuides20261220} from './nicheGuides20261220.js';
 import {excelGuides20261222} from './excelGuides20261222.js';
-export const blogPosts = [...excelGuides20261222,...nicheGuides20261220,...semrushN4Guides,...semrushN2Guides,...semrushN1Guides,marketResearchSmallBusiness,businessPlanForLoan,marketAnalysisExample,salonBoothRenterGuide,...sellerAndWarehouseGuides,pendingOCIPost,...beforePendingBlogPosts.map(applyPendingClose)].map(applyCtrReview);
+export const blogPosts = [...excelGuides20261222,...nicheGuides20261220,...semrushN4Guides,...semrushN2Guides,...semrushN1Guides,marketResearchSmallBusiness,businessPlanForLoan,marketAnalysisExample,salonBoothRenterGuide,...sellerAndWarehouseGuides,pendingOCIPost,...beforePendingBlogPosts.map(applyPendingClose)].filter(isPublishedGuide).map(applyCtrReview);
 
 export const blogModels = Object.freeze(
   [...new Set(blogPosts.map(post => post.tag).filter(tag => tag && tag !== "Break-Even Concepts"))],
