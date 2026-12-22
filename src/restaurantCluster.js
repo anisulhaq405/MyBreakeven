@@ -72,7 +72,8 @@ export const restaurantClusters = [
       "restaurant-profit-margin-average",
       "restaurant-break-even",
       "restaurant-covers-per-night-break-even",
-      "restaurant-break-even-calculator-malaysia-user-review"
+      "restaurant-break-even-calculator-malaysia-user-review",
+      "how-much-do-food-truck-owners-make"
     ]
   }
 ];
