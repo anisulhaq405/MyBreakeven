@@ -1,5 +1,6 @@
 import {guideTagLabel} from './guideTagLabel.js';
 import WorkedPageReview from './WorkedPageReview.jsx';
+import ArticleVideo from './ArticleVideo.jsx';
 import {batchTwoDate} from "./batchTwoDate.js";
 import {batchOneRevisions} from "./batchOneRevisions.js";
 import BatchOneRevision from "./BatchOneRevision.jsx";
@@ -100,6 +101,7 @@ export default function LongformArticle({ article: a }) {
     {slug==='make-or-buy-decision'&&<MakeOrBuyWidget/>}
     {slug==='break-even-analysis-example'&&<BreakEvenChartWidget/>}
     <figure className="article-featured"><img src={a.image} {...responsiveFeatureProps(a.image)} alt={a.alt} width={blogImageDimensions[a.image]?.width || 1200} height={blogImageDimensions[a.image]?.height || 675} fetchPriority={hasIntroWidget?undefined:'high'} loading={hasIntroWidget?'lazy':undefined} decoding="async"/><figcaption>{a.imageCaption}</figcaption></figure>
+    <ArticleVideo slug={slug}/>
     <WorkedPageReview review={a.workedReview} showDate={false}/>
     <div className="day1-markdown" dangerouslySetInnerHTML={{ __html: bodyHtml.replaceAll('support@mybreakeven.com','mybreakeven1@gmail.com') }} />
     <BatchOneRevision slug={slug} addition={a.batchTwoRevision}/>
