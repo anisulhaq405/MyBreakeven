@@ -45,6 +45,8 @@ for (const name of ['variable-cost-calculator','marginal-benefit','how-to-start-
 optimized.add('how-much-do-coffee-shop-owners-make-20261214.webp');
 // December 20, 2026 niche guides.
 for (const name of ['how-much-to-charge-for-airbnb-cleaning','how-much-to-charge-for-window-cleaning','how-much-do-food-truck-owners-make','whatnot-seller-fees']) optimized.add(`${name}-20261220.webp`);
+// December 22, 2026 Excel margin guide.
+optimized.add('profit-margin-formula-excel-20261222.webp');
 optimized.add('restaurant-cash-flow-forecast-editorial.webp');
 for(const slug of ['cash-flow-statement','operating-cash-flow','cash-flow-problems']) optimized.add(`${slug}-editorial-20261025.webp`);
 for (const image of Object.values(featureDeliveryAssets)) optimized.add(image.split('/').pop());

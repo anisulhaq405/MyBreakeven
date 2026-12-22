@@ -308,7 +308,8 @@ import {semrushN1Guides} from './semrushN1Guides20261211.js';
 import {semrushN2Guides} from './semrushN2Guides20261212.js';
 import {semrushN4Guides} from './semrushN4Guides20261214.js';
 import {nicheGuides20261220} from './nicheGuides20261220.js';
-export const blogPosts = [...nicheGuides20261220,...semrushN4Guides,...semrushN2Guides,...semrushN1Guides,marketResearchSmallBusiness,businessPlanForLoan,marketAnalysisExample,salonBoothRenterGuide,...sellerAndWarehouseGuides,pendingOCIPost,...beforePendingBlogPosts.map(applyPendingClose)].map(applyCtrReview);
+import {excelGuides20261222} from './excelGuides20261222.js';
+export const blogPosts = [...excelGuides20261222,...nicheGuides20261220,...semrushN4Guides,...semrushN2Guides,...semrushN1Guides,marketResearchSmallBusiness,businessPlanForLoan,marketAnalysisExample,salonBoothRenterGuide,...sellerAndWarehouseGuides,pendingOCIPost,...beforePendingBlogPosts.map(applyPendingClose)].map(applyCtrReview);
 
 export const blogModels = Object.freeze(
   [...new Set(blogPosts.map(post => post.tag).filter(tag => tag && tag !== "Break-Even Concepts"))],
