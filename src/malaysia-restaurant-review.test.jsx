@@ -27,7 +27,7 @@ describe('Malaysia restaurant owner review',()=>{
  const ids=[...html.matchAll(/\sid="([^"]+)"/g)].map(m=>m[1]);expect(new Set(ids).size).toBe(ids.length);
  for(const [,id] of html.matchAll(/href="#([^"]+)"/g))expect(ids).toContain(id);
  for(const [,href] of post.html.matchAll(/href="(\/downloads\/[^"?]+)"/g))expect(existsSync('public'+href)).toBe(true);
- for(const label of ['not figures from The Chicken Rice Shop','not a statement from The Chicken Rice Shop','not the restaurant in this case study','past colleagues of the owner of MyBreakeven','not word-for-word quotes','We have no written messages, timing records or worksheets','did not measure whether sales or profit changed','CASE STUDY'])expect(html).toContain(label);
+ for(const label of ['not figures from their restaurant','a chicken rice restaurant in the state of Selangor','not a statement from the restaurant','not the restaurant in this case study','past colleagues of the owner of MyBreakeven','not word-for-word quotes','We have no written messages, timing records or worksheets','did not measure whether sales or profit changed','CASE STUDY'])expect(html).toContain(label);
  expect(html).not.toMatch(/NaN|undefined|Infinity/);
  expect(articleFaq(post).items).toEqual(post.faq);
  expect(post.image).toContain('malaysia-case-study-kuala-lumpur-cafe');
@@ -39,6 +39,7 @@ describe('Malaysia restaurant owner review',()=>{
  const text=JSON.stringify(post);
  expect(text).not.toMatch(/five (Malaysian )?restaurant owners|5 (Malaysian )?(restaurant )?owners/i);
  expect(text).not.toContain('No individual restaurant names');
+ expect(text).not.toMatch(/Chicken Rice Shop|Chicken and Rice/);
  expect(costProfiles.restaurant.materials).toContain('Food waste allowance');
  });
  it('discloses the relationship in the box on four restaurant guides',()=>{
