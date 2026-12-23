@@ -1,5 +1,6 @@
 import {calculatorFeatureCovers} from './calculatorFeatureCovers.js';
 import React, {useState} from 'react';
+import CalculatorAside from './CalculatorAside.jsx';
 import {dateLabel} from './authorityResources.js';
 import FreeToolGuide from './FreeToolGuide.jsx';
 import CalculatorQuickAnswer from './CalculatorQuickAnswer.jsx';
@@ -105,7 +106,7 @@ export default function SellerAssetCalculator({tool, slug}) {
     </section>
     <CalculatorQuickAnswer slug={slug}/>
     {tool.mode === 'paypalFee' ? <PayPalForm/> : <DepreciationForm/>}
-    <figure className="tool-image"><img {...responsiveFeatureProps(cover.image)} src={cover.image} alt={cover.alt} width="1200" height="675" loading="lazy"/></figure>
+    <CalculatorAside slug={slug} tool={tool}><figure className="tool-image"><img {...responsiveFeatureProps(cover.image)} src={cover.image} alt={cover.alt} width="1200" height="675" loading="lazy"/></figure></CalculatorAside>
     <FreeToolGuide tool={tool} slug={slug}/>
   </div>;
 }

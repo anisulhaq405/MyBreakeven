@@ -1,4 +1,5 @@
 import React, {useState} from 'react';
+import CalculatorAside from './CalculatorAside.jsx';
 import CurrencySelector from './CurrencySelector.jsx';
 import FreeToolGuide from './FreeToolGuide.jsx';
 import CalculatorQuickAnswer from './CalculatorQuickAnswer.jsx';
@@ -36,6 +37,15 @@ export default function FundingCalculator({tool,slug}) {
       ['Annualized scheduled debt service',money(result.debtService)],['Closing cash (down payment plus fee)',money(result.closingCash)],
     ]:[['Net proceeds after fee',money(result.net)]]),
   ];
+  const schedule=!result.error&&<details className={credit?undefined:"tool-method"} open={credit}><summary>{credit?'Show daily-interest intervals':'Show repayment schedule'}</summary>
+      <div className="tool-table-wrap"><table>
+        <caption>{credit?'Balances after transactions on each interval start date':'Monthly values shown rounded. The maturity balloon is reported separately.'}</caption>
+        <thead><tr>{(credit?['Start','Days','Principal','Interest']:['Month','Payment','Principal paid','Interest','Balance']).map(h=><th scope="col" key={h}>{h}</th>)}</tr></thead>
+        <tbody>{result.schedule.map((row,i)=><tr key={i}><th scope="row">{credit?row.date:row.month}</th>
+          {(credit?[row.days,money(row.balance),money(row.charge)]:[money(row.paid),money(row.principalPaid),money(row.interest),money(row.balance)]).map((value,j)=><td key={j}>{value}</td>)}
+        </tr>)}</tbody>
+      </table></div>
+    </details>;
   return <article className="free-tool-page startup-cost-page" style={tool.theme}>
     <nav className="tool-breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/tools/">Business calculators</a> / Funding</nav>
     <section className="sc-hero" aria-labelledby="funding-title"><h1 id="funding-title">{tool.name}</h1><p>{tool.intro}</p></section><CalculatorQuickAnswer slug={slug}/>
@@ -63,17 +73,9 @@ export default function FundingCalculator({tool,slug}) {
     </section><section><h2>Estimated financing results</h2>
       <div role="status">{result.error?<p>{result.error}</p>:<dl>{results.map(([label,value])=><div key={label}><dt>{label}</dt><dd>{value}</dd></div>)}</dl>}</div>
       {property&&<p>Annualized DSCR excludes the balloon. Plan the maturity payment separately.</p>}
-    </section></div>
-    {!result.error&&<details className="tool-method"><summary>{credit?'Show daily-interest intervals':'Show repayment schedule'}</summary>
-      <div className="tool-table-wrap"><table>
-        <caption>{credit?'Balances after transactions on each interval start date':'Monthly values shown rounded. The maturity balloon is reported separately.'}</caption>
-        <thead><tr>{(credit?['Start','Days','Principal','Interest']:['Month','Payment','Principal paid','Interest','Balance']).map(h=><th scope="col" key={h}>{h}</th>)}</tr></thead>
-        <tbody>{result.schedule.map((row,i)=><tr key={i}><th scope="row">{credit?row.date:row.month}</th>
-          {(credit?[row.days,money(row.balance),money(row.charge)]:[money(row.paid),money(row.principalPaid),money(row.interest),money(row.balance)]).map((value,j)=><td key={j}>{value}</td>)}
-        </tr>)}</tbody>
-      </table></div>
-    </details>}
-    <figure className="tool-feature"><img src={tool.image} {...responsiveFeatureProps(tool.image)} alt={tool.alt} width="1200" height="675" loading="lazy" decoding="async"/><figcaption>{tool.caption}</figcaption></figure>
+      {credit&&schedule}
+    </section><CalculatorAside slug={slug} tool={tool}><figure className="tool-feature"><img src={tool.image} {...responsiveFeatureProps(tool.image)} alt={tool.alt} width="1200" height="675" loading="lazy" decoding="async"/><figcaption>{tool.caption}</figcaption></figure></CalculatorAside></div>
+    {!credit&&schedule}
     <FreeToolGuide tool={tool} slug={slug}/>
   </article>;
 }

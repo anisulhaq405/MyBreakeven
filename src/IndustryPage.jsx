@@ -1,3 +1,4 @@
+import './calculator-aside.css';
 import GscCalculatorReview from './GscCalculatorReview.jsx';
 import {industryQuickAnswers} from './industryQuickAnswers.js';
 import AgencyDetailedCalculator from './AgencyDetailedCalculator.jsx';
@@ -178,10 +179,12 @@ export default function IndustryPage({ slug }) {
           <div><b>{example.wholeCapacity}</b> whole {industry.unit} capacity</div>
         </aside>}
       </section>
+      <div className="calc-pair industry-pair">
       <figure className="industry-tool-feature"><img src={(topicFeatureImageFor(`calculators/${Object.keys(industryPages).find(key=>industryPages[key].key===page.key)}`)?.image || titledFeatureImage(Object.keys(industryPages).find(key=>industryPages[key].key===page.key),`/images/tools/${page.key}-break-even-feature-20261016.webp`,'calculator'))} {...responsiveFeatureProps((topicFeatureImageFor(`calculators/${Object.keys(industryPages).find(key=>industryPages[key].key===page.key)}`)?.image || titledFeatureImage(Object.keys(industryPages).find(key=>industryPages[key].key===page.key),`/images/tools/${page.key}-break-even-feature-20261016.webp`,'calculator')))} alt={topicFeatureImageFor(`calculators/${Object.keys(industryPages).find(key=>industryPages[key].key===page.key)}`)?.alt || `${industry.short} break-even planning: direct costs, contribution, monthly sales target and working capacity.`} width="1200" height="675" decoding="async"/><figcaption>{page.key === 'agency' ? 'An agency' : `A ${industry.short.toLowerCase()}`} planning model: use your own price, costs and delivery capacity.</figcaption></figure>
+      <IndustryQuickAnswer industryKey={page.key}/>
+      </div>
 
       <nav className="tool-guide-nav industry-page-nav" aria-label="Calculator page sections"><a href="#industry-calculator">Calculator</a><a href="#input-records">Input records</a>{page.key === 'landscaping' && <a href="#landscaping-target-check">Price and capacity examples</a>}<a href={page.key === 'agency' ? '#agency-detailed-method' : page.key === 'landscaping' ? '#landscaping-detailed-method' : page.key === 'cleaning' ? '#cleaning-detailed-method' : page.key === 'ecommerce' ? '#ecommerce-detailed-method' : '#calculation-method'}>Formula</a><a href="#industry-questions">FAQs</a></nav>
-      <IndustryQuickAnswer industryKey={page.key}/>
       {page.key === 'agency' ? <AgencyDetailedCalculator><IndustryQuickCalculator key={page.key} industry={industry} industryKey={page.key}/></AgencyDetailedCalculator> : page.key === 'landscaping' ? <LandscapingDetailedCalculator><IndustryQuickCalculator key={page.key} industry={industry} industryKey={page.key}/></LandscapingDetailedCalculator> : page.key === 'cleaning' ? <CleaningDetailedCalculator><IndustryQuickCalculator key={page.key} industry={industry} industryKey={page.key}/></CleaningDetailedCalculator> : page.key === 'ecommerce' ? <EcommerceDetailedCalculator><IndustryQuickCalculator key={page.key} industry={industry} industryKey={page.key}/></EcommerceDetailedCalculator> : <IndustryQuickCalculator key={page.key} industry={industry} industryKey={page.key}/>}
       <section className="industry-content">
       {page.key === 'agency' && <AgencyDetailedMethod/>}

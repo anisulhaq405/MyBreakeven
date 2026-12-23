@@ -17,8 +17,8 @@ try{
    try{
     const response=await page.goto(origin+route,{waitUntil:'networkidle'});assert.equal(response.status(),200);
     await page.locator('h1').waitFor();
-    const feature=page.locator('img[src*="topic-20261026"]').first();await feature.scrollIntoViewIfNeeded();await feature.evaluate(i=>i.decode());
-    const metrics=await page.evaluate(()=>({width:innerWidth,scroll:document.documentElement.scrollWidth,h1:document.querySelectorAll('h1').length,image:[...document.images].filter(i=>i.src.includes('topic-20261026')).some(i=>i.complete&&i.naturalWidth>0),canonical:document.querySelector('link[rel="canonical"]')?.href}));
+    const feature=page.locator(`img[src*="topic"][src*="${slug}"]`).first();await feature.scrollIntoViewIfNeeded();await feature.evaluate(i=>i.decode());
+    const metrics=await page.evaluate(slug=>({width:innerWidth,scroll:document.documentElement.scrollWidth,h1:document.querySelectorAll('h1').length,image:[...document.images].filter(i=>i.src.includes('topic')&&i.src.includes(slug)).some(i=>i.complete&&i.naturalWidth>0),canonical:document.querySelector('link[rel="canonical"]')?.href}),slug);
     assert.equal(metrics.width,width);assert.ok(metrics.scroll<=width+3,JSON.stringify(metrics));assert.equal(metrics.h1,1);assert.ok(metrics.image);assert.equal(metrics.canonical,'https://mybreakeven.com'+route);
     if(route.startsWith('/calculators/')){
      const summary=page.locator('.fd-summary');

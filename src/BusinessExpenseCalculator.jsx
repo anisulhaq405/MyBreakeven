@@ -1,5 +1,6 @@
 import {responsiveFeatureProps} from "./responsiveFeatureImages.js";
 import React, {useState} from 'react';
+import CalculatorAside from './CalculatorAside.jsx';
 import Decimal from 'decimal.js';
 import CurrencySelector from './CurrencySelector.jsx';
 import FreeToolGuide from './FreeToolGuide.jsx';
@@ -39,8 +40,7 @@ export default function BusinessExpenseCalculator({tool,slug}) {
       <dt>One-time spending</dt><dd>{money(once)}</dd>
       <dt>Modeled year spending</dt><dd>{money(annual.plus(once))}</dd>
     </dl> : <p>Enter each amount from zero to 1 billion, with up to two decimal places.</p>}</div>
-    <p>Use actual bill dates in a <a href="/calculators/cash-flow-forecast-template/">cash forecast</a> before planning payments.</p></section></div>
-    <figure className="tool-feature"><img src={tool.image} {...responsiveFeatureProps(tool.image)} alt={tool.alt} width="1200" height="675" loading="lazy" decoding="async"/><figcaption>{tool.caption}</figcaption></figure>
+    <p>Use actual bill dates in a <a href="/calculators/cash-flow-forecast-template/">cash forecast</a> before planning payments.</p></section><CalculatorAside slug={slug} tool={tool}><figure className="tool-feature"><img src={tool.image} {...responsiveFeatureProps(tool.image)} alt={tool.alt} width="1200" height="675" loading="lazy" decoding="async"/><figcaption>{tool.caption}</figcaption></figure></CalculatorAside></div>
     <FreeToolGuide tool={tool} slug={slug} nextStep={{title:'Turn expense estimates into a budget',description:'Allocate sales, direct costs and channel spend across the year.',href:'/resources/small-business-budget-template/',label:'Open the monthly budget template'}}/>
   </article>;
 }

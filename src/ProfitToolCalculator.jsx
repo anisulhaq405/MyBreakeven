@@ -1,4 +1,5 @@
 import React, {useMemo, useState} from 'react';
+import CalculatorAside from './CalculatorAside.jsx';
 import './marketplace-tool.css';
 import './profit-tools.css';
 import {dateLabel} from './authorityResources.js';
@@ -401,8 +402,7 @@ export default function ProfitToolCalculator({tool, slug}) {
           <h2 id="profit-tool-result-title">{resultTitle}</h2>
           {result.error ? <p role="status">{result.error}</p> : <Output r={result}/>}
         </section>
-      </div>
-      <figure className="tool-image"><img {...responsiveFeatureProps(tool.image)} src={tool.image} width="1200" height="675" loading="lazy" decoding="async" alt={tool.alt}/></figure>
+      <CalculatorAside slug={slug} tool={tool}><figure className="tool-image"><img {...responsiveFeatureProps(tool.image)} src={tool.image} width="1200" height="675" loading="lazy" decoding="async" alt={tool.alt}/></figure></CalculatorAside></div>
       <FreeToolGuide tool={tool} slug={slug} nextStep={tool.nextStep}/>
     </div>
   </div>;

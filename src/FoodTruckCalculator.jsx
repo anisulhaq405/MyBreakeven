@@ -1,4 +1,5 @@
 import React, {useState} from 'react';
+import CalculatorAside from './CalculatorAside.jsx';
 import CurrencySelector from './CurrencySelector.jsx';
 import FreeToolGuide from './FreeToolGuide.jsx';
 import {responsiveFeatureProps} from './responsiveFeatureImages.js';
@@ -78,8 +79,7 @@ export default function FoodTruckCalculator({tool, slug}) {
             : <>At least <strong>{count(result.eventMatchOrders)} event orders</strong> match the forecast regular stop. {result.eventMatchOrders.gt(result.event.capacity) ? 'That exceeds the entered event capacity.' : 'That fits the entered event capacity.'}</>}</p>
         </>}
       </section>
-    </div>
-    <figure className="tool-feature"><img src={tool.image} alt={tool.alt} {...responsiveFeatureProps(tool.image)} width="1200" height="675" loading="lazy"/><figcaption>{tool.caption}</figcaption></figure>
+    <CalculatorAside slug={slug} tool={tool}><figure className="tool-feature"><img src={tool.image} alt={tool.alt} {...responsiveFeatureProps(tool.image)} width="1200" height="675" loading="lazy"/><figcaption>{tool.caption}</figcaption></figure></CalculatorAside></div>
     <FreeToolGuide tool={tool} slug={slug} nextStep={{title:"Plan the cash needed to launch", description:"Build a separate budget for truck acquisition, fit-out, deposits and early trading shortfalls.", href:"/calculators/business-startup-cost-calculator/", label:"Estimate launch funding →"}}/>
   </article>;
 }

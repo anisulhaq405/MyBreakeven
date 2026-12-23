@@ -6,7 +6,11 @@ export function beforeKeywordIntentMarkup(html) {
   // December 10, 2026: related calculator links moved from above the hero to the
   // "Check the next business decision" section; put them back for the old hashes.
   let movedLinks = '';
+  // December 23, 2026: the featured image and quick answer share one wrapper, with the section nav after it.
   return html
+    .replace(/<div class="calc-pair industry-pair">(<figure class="industry-tool-feature">[\s\S]*?<\/figure>)([\s\S]*?)<\/div>(<nav class="tool-guide-nav industry-page-nav")/, '$1$2$3')
+    // The break-even chart moved from below the two panels into the shorter column.
+    .replace(/<div class="calc-aside calc-aside-(?:left|right)">(<figure class="ec-chart">[\s\S]*?<\/figure>)<\/div><\/div>/, '</div>$1')
     .replace(/<section class="industry-copy" id="(?:residential-commercial-break-even|salon-capacity-check)">[\s\S]*?<\/section>/g, '')
     .replace(/<section class="industry-quick-answer" id="quick-answer" aria-labelledby="industry-quick-answer-title">[\s\S]*?<\/section>/g, '')
     .replace(/<div class="industry-related-tools">([\s\S]*?)<\/div>/, (_, links) => { movedLinks = links; return ''; })
