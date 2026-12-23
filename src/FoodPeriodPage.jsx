@@ -1,4 +1,5 @@
 import React,{useMemo,useState} from 'react';
+import CalculatorAside from './CalculatorAside.jsx';
 import CurrencySelector from './CurrencySelector';
 import FreeToolGuide from './FreeToolGuide';
 import {responsiveFeatureProps} from './responsiveFeatureImages.js';
@@ -30,5 +31,5 @@ export default function FoodPeriodPage({tool,slug}){
  <section className="fcp-comparison"><h3>Your target comparison</h3>{r.budget===null?<p>No target supplied; target comparison is not calculated.</p>:<><dl className="fcp-bridge">{metric('Your chosen target',pct(Number(input.target)))}{metric('Cost allowance at current sales',money(r.budget))}{metric('Actual less target allowance',money(r.targetGap))}{metric('Actual less target, percentage points',num(r.targetPoints)+' pp')}{metric('Sales at unchanged total usage',money(r.salesAtTarget))}</dl><p className="fcp-note">Positive is above allowance; negative is below. Sales at unchanged usage is algebra only: extra sales usually require extra ingredients. No savings or demand forecast.</p></>}</section>
  {r.warnings.map(x=><p key={x} className="fcp-warning">{x}</p>)}<div className="fcp-actions"><button onClick={exportCSV}>Download reconciliation CSV</button><button onClick={()=>window.print()}>Print / save PDF</button></div><p className="fcp-note">CSV includes every input, unrounded results and assumptions. Printing includes the current scenario and guide.</p></>}</div></section>
  {r.valid&&<section id="food-sensitivity" className="fcp-sensitivity"><h2>How the ratio changes when cost or sales moves</h2><p>Hypothetical changes holding the other input constant. These are separate scenarios, not a demand model.</p><div>{r.sensitivity.map(s=><article key={s.label}><h3>{s.label}</h3><strong>{pct(s.pct)}</strong><dl className="fcp-bridge">{metric('Adjusted usage',money(s.cost))}{metric('Net food sales',money(s.sales))}</dl></article>)}</div></section>}
- <figure className="tool-feature"><img src={tool.image} {...responsiveFeatureProps(tool.image)} alt={tool.alt} width="1200" height="675" loading="lazy" decoding="async"/><figcaption>{tool.caption}</figcaption></figure><FreeToolGuide tool={tool} slug={slug}/></div>;
+ <CalculatorAside slug={slug} tool={tool}><figure className="tool-feature"><img src={tool.image} {...responsiveFeatureProps(tool.image)} alt={tool.alt} width="1200" height="675" loading="lazy" decoding="async"/><figcaption>{tool.caption}</figcaption></figure></CalculatorAside><FreeToolGuide tool={tool} slug={slug}/></div>;
 }

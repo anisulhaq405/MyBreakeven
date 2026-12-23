@@ -1,4 +1,5 @@
 import React,{useMemo,useState} from 'react';
+import CalculatorAside from './CalculatorAside.jsx';
 import CurrencySelector from './CurrencySelector.jsx';
 import FreeToolGuide from './FreeToolGuide.jsx';
 import {calculateRoas,roasDefaults,roasCsv} from './roasEngine.js';
@@ -51,10 +52,9 @@ export default function RoasCalculator({tool,slug='break-even-roas-calculator'})
           <div className="roas-actions"><button className="tool-reset" onClick={download}>Download result CSV</button><button className="tool-reset" onClick={()=>window.print()}>Print / save PDF</button></div><p className="tool-reviewed">Ratios are approximate. Revenue minimums round up and CPA ceilings round down to cents; calculations and CSV retain precision. These ceilings are not recommended bids or proof of incremental sales.</p>
         </>}
       </section>
-    </div>
+    <CalculatorAside slug={slug} tool={tool}><figure className="tool-feature"><img src={tool.image} alt={tool.alt} width="1200" height="675" loading="lazy" decoding="async"/><figcaption>{tool.caption}</figcaption></figure></CalculatorAside></div>
     <section id="roas-scenarios" className="roas-scenarios"><h2>What happens at a different ROAS?</h2><p>Same order mix, media budget and entered period costs. Revenue changes with ROAS; demand and future performance are not predicted.</p>{!r.valid?<p>Correct the input errors to see scenarios.</p>:!r.scenarios.length?<p>Enter a positive ad budget to compare campaign scenarios.</p>:<div className="tool-table-wrap" tabIndex="0" role="region" aria-label="ROAS scenario table"><table><caption>Campaign sensitivity at {money(Number(input.spend))} media spend</caption><thead><tr><th scope="col">Net ROAS</th><th scope="col">Net revenue</th><th scope="col">Remaining after period costs</th><th scope="col">Remaining margin</th><th scope="col">Cost coverage</th></tr></thead><tbody>{r.scenarios.map(s=><tr key={s.roas}><th scope="row">{s.roas}×</th><td>{money(s.revenue)}</td><td>{money(s.surplus)}</td><td>{num(s.margin)}%</td><td>{s.status}</td></tr>)}</tbody></table></div>}</section>
     <section className="tool-quick-answer"><h2>Quick answer</h2><p>{tool.quick}</p></section>
-    <figure className="tool-feature"><img src={tool.image} alt={tool.alt} width="1200" height="675" loading="lazy" decoding="async"/><figcaption>{tool.caption}</figcaption></figure>
     <FreeToolGuide tool={tool} slug={slug} nextStep={{title:'Can these orders fund your whole store?',description:'Use a consistent monthly order plan to reconcile advertising contribution with overhead, owner pay and required sales volume. Enter those assumptions separately in the next calculator.',href:'/calculators/ecommerce-break-even-calculator/',label:'Check ecommerce break-even →'}}/>
   </div>;
 }

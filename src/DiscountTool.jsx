@@ -1,4 +1,5 @@
 import React,{useMemo,useState} from 'react';
+import CalculatorAside from './CalculatorAside.jsx';
 import CurrencySelector from './CurrencySelector.jsx';
 import FreeToolGuide from './FreeToolGuide.jsx';
 import {calculateDiscount,discountCSV} from './discountEngine.js';
@@ -19,7 +20,6 @@ export default function DiscountTool({slug,tool}){
  return <div className="free-tools tool-theme discount-page" style={tool.theme}>
   <nav className="tool-breadcrumb"><a href="/">Home</a> / <a href="/tools/">Business calculators</a> / {tool.name}</nav>
   <section className="tool-hero"><span>FREE · NO SIGNUP · PRIVATE INPUTS</span><h1>{tool.name}</h1><p>{tool.intro}</p><div className="tool-hero-actions"><a className="tool-primary-link" href="#pricing-calculator">Calculate my pricing scenario →</a><a href="#how-to-use">Read the step-by-step guide</a></div></section>
-  <figure className="tool-feature"><img src={tool.image} alt={tool.alt} width="1200" height="675" fetchPriority="high" decoding="async"/><figcaption>{tool.caption}</figcaption></figure>
   <section className="tool-quick-answer"><h2>Quick answer</h2><p>{tool.quick}</p></section>
   <nav className="tool-guide-nav" aria-label="Tool page sections">{[['pricing-calculator','Calculator'],['discount-scenarios','Compare discounts'],['how-to-use','How to use'],['formula','Formula'],['worked-examples','Worked examples'],['faqs','FAQs']].map(([id,label])=><a key={id} href={'#'+id}>{label}</a>)}</nav>
   <div className="tool-layout" id="pricing-calculator">
@@ -49,7 +49,7 @@ export default function DiscountTool({slug,tool}){
      <details><summary>See the calculation</summary><p>Baseline: {money(r.oldContribution)} contribution × {count(r.volume)} sales = {money(r.baseline)}.</p><p>Discounted contribution = {money(r.salePrice)} × (1 − {pct(r.fee)}) − {money(r.revisedCost)} = {money(r.contribution)}.</p>{r.target!==null&&<p>Required sales = ceiling[({money(r.baseline)} + {money(r.campaignCost)}) ÷ {money(r.contribution)}] = {count(r.target)}. Continuous sales lift before whole-sale rounding: {pct(r.exactLift)}.</p>}<p>Expected contribution: {money(r.projected)}. Profit change = {money(r.projected)} − {money(r.baseline)} − {money(r.campaignCost)} = {money(r.profitChange)}.</p><p>Contribution margin changes from {pct(r.oldMargin)} to {r.newMargin===null?'undefined at a zero selling price':pct(r.newMargin)}. This is not net profit margin.</p><p>Calculations retain precision; displayed money and percentages round to two decimals. Required sales round up and expected completed sales round down.</p></details>
     </>}
    </section>
-  </div>
+  <CalculatorAside slug={slug} tool={tool}><figure className="tool-feature"><img src={tool.image} alt={tool.alt} width="1200" height="675" loading="lazy" decoding="async"/><figcaption>{tool.caption}</figcaption></figure></CalculatorAside></div>
   <section className="discount-decisions" id="discount-scenarios" aria-labelledby="discount-scenarios-heading"><h2 id="discount-scenarios-heading">Compare the offer before you launch</h2>{r.valid?<>
    <div className="discount-summary"><div><h3>Discount supported by expected sales</h3>{limit(r.maxDiscountAtExpected,r.expectedFloorQuote)}<p>Uses {count(r.expectedVolume)} completed sales, revised costs and the campaign expense. This is a mathematical limit, not a recommended promotion.</p></div><div><h3>Discount supported by capacity</h3>{r.capacity===null?<p>Enter available monthly capacity to calculate this limit.</p>:r.capacity===0?<p>Zero capacity cannot recover a positive baseline.</p>:limit(r.maxDiscountAtCapacity,r.capacityFloorQuote)}<p>A capacity limit describes what you can deliver, not what customers will buy.</p></div></div>
    <p>Each card keeps your expected sales at {count(r.expectedVolume)} and changes only the discount. Revised costs, fees and campaign expense stay the same.</p>

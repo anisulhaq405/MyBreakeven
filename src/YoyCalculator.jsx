@@ -1,4 +1,5 @@
 import {calculatorFeatureCovers} from './calculatorFeatureCovers.js';
+import './calculator-aside.css';
 import React, {useState} from 'react';
 import {calculateYoy, yoySlug, yoyTools} from './yoyTool.js';
 import {semrushBatch2Tools} from './semrushBatch2Tools.js';
@@ -21,6 +22,7 @@ export default function YoyCalculator() {
   return <div className="free-tools tool-theme yoy-tool" style={tool.theme}>
     <nav className="breadcrumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/tools/">Calculators</a> / Year-over-Year Growth</nav>
     <section className="tool-hero"><h1>{tool.name}</h1><p>{tool.intro}</p></section>
+    <div className="calc-pair">
     <section className="tool-quick-answer" aria-labelledby="yoy-inputs">
       <h2 id="yoy-inputs">Compare two equivalent reporting periods</h2>
       <p id="yoy-help">Use the same unit. Enter plain numbers, with up to six decimal places and a magnitude of at most one trillion.</p>
@@ -34,6 +36,7 @@ export default function YoyCalculator() {
       </div>
     </section>
     <figure className="tool-feature"><img src={cover.image} {...responsiveFeatureProps(cover.image)} alt={cover.alt} width="1200" height="675" loading="lazy" decoding="async"/></figure>
+    </div>
     <article className="tool-method">
       <section><h2>Year-over-year growth formula</h2><p><strong>YoY growth (%) = (current-period value − prior-year period value) ÷ prior-year period value × 100.</strong> Use a positive prior-year value for the standard interpretation. Absolute change is current minus prior in the original units.</p></section>
       <section><h2>Worked example</h2><p>Revenue in Q2 rose from $80,000 to $92,000. The change is $12,000, and $12,000 ÷ $80,000 × 100 = 15%. A drop from $80,000 to $72,000 is −$8,000, or −10%. A loss narrowing from −$20,000 to −$5,000 is a $15,000 improvement.</p></section>

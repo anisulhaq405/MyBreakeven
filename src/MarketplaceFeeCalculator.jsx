@@ -1,4 +1,5 @@
 import React, {useMemo, useState} from 'react';
+import CalculatorAside from './CalculatorAside.jsx';
 import './marketplace-tool.css';
 import {dateLabel} from './authorityResources.js';
 import FreeToolGuide from './FreeToolGuide.jsx';
@@ -118,10 +119,9 @@ export default function MarketplaceFeeCalculator({tool, slug}) {
             <p>Price floors hold the effective tax rate and seller costs constant{digital ? '.' : ', including shipping.'} Fees are estimated at full precision and displayed to cents. Compare against your order statement before setting a live price.</p>
           </>}
         </section>
+        <CalculatorAside slug={slug} tool={tool}>{cover}</CalculatorAside>
       </div>
-      {etsy && cover}
       <FreeToolGuide tool={tool} slug={slug} nextStep={{title:'Check your monthly order target', description:'Use the contribution left per order to estimate how many orders cover your overhead and profit goal.', href:'/calculators/ecommerce-break-even-calculator/', label:'Calculate ecommerce break-even'}}/>
-      {!etsy && cover}
     </div>
   </div>;
 }
