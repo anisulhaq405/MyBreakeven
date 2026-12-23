@@ -1,8 +1,8 @@
 import { homeFaq as faqs } from "./homeFaq.js";
 import React from "react";
 import BreakevenReference from "./BreakevenReference.jsx";
-import { calculatorDirectory } from './calculatorDirectoryData.js';
-const decisionTools = calculatorDirectory.filter(([, tool]) => tool.mode !== 'industry');
+import { ArrowRight } from 'lucide-react';
+import { CalculatorGroups } from './HomeCalculators.jsx';
 
 const models = [
   ["Cleaning business", "Estimate jobs, contribution margin, team capacity and cleaning leads required each month.", "cleaning-business-break-even-calculator"],
@@ -37,6 +37,7 @@ export default function HomeSEO() {
           <article key={name}>
             <h3><a href={`/calculators/${slug}/`}>{name} break-even calculator</a></h3>
             <p>{description}</p>
+            <span className="seo-model-open" aria-hidden="true">Open calculator <ArrowRight /></span>
           </article>
         ))}
       </div>
@@ -88,7 +89,7 @@ export default function HomeSEO() {
           <div><dt>Whole jobs the team can deliver</dt><dd>43</dd></div>
         </dl>
       </div>
-      <div className="seo-section"><h2>Free business planning tools</h2><p>Check pricing, ad returns, billable hours and cash before building your full business plan.</p><ul>{decisionTools.map(([slug,tool]) => <li key={slug}><a href={`/calculators/${slug}/`}>{tool.name}</a></li>)}</ul><a href="/tools/">Explore business calculators</a></div>
+      <div className="seo-section"><h2>Free business planning tools</h2><p>Check pricing, ad returns, billable hours and cash before building your full business plan.</p><CalculatorGroups /><a className="home-tools-all" href="/tools/">Explore business calculators <ArrowRight aria-hidden="true" /></a></div>
       <div className="faq" aria-labelledby="faq-heading">
         <span>FREQUENTLY ASKED QUESTIONS</span>
         <h2 id="faq-heading">Small business break-even calculator FAQs</h2>

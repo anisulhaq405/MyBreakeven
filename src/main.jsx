@@ -4,6 +4,7 @@ import { toolThemes } from './toolThemes.js';
 import './tool-themes.css';
 import React, { lazy, Suspense, useEffect, useLayoutEffect, useMemo, useState } from "react";
 import {
+  ArrowDown,
   BarChart3,
   BriefcaseBusiness,
   ChevronDown,
@@ -21,10 +22,10 @@ import { builtFields } from "./costBuilder";
 import HomeBlogShowcase from "./HomeBlogShowcase";
 import { SiteFooter, SiteHeader } from "./SiteChrome";
 import HomeSEO from "./HomeSEO";
+import { PopularCalculators } from "./HomeCalculators";
 import { POLAR_CHECKOUT_URL } from "./billing";
 import "./styles.css";
 import "./fonts.css";
-import "./industries.css";
 import "./visuals.css";
 import "./home-presentation.css";
 const ScenarioTools = lazy(() => import("./ScenarioTools"));
@@ -156,7 +157,7 @@ export default function App() {
               <div className="hero-proof-line"><span>Assumption-led planning</span><span>Transparent calculations</span></div>
             </div>
           </div>
-          <div className="hero-calculator-panel" id="calculator-inputs">
+          <div className="hero-calculator-panel">
             <div className="hero-calculator-heading">
               <div>
                 <span>FREE INDUSTRY CALCULATOR</span>
@@ -168,6 +169,7 @@ export default function App() {
                   A $1,000 profit goal raises the target to 50 jobs. With capacity for 43 jobs per month, the business is 7 jobs short of that profit target.
                   {" "}<a href="#seo-example-heading">See the full calculation</a>.
                 </p>
+                <a className="hero-start-cta" href="#calculator-inputs">Start calculating <ArrowDown aria-hidden="true" /></a>
               </div>
               <span className="live-pill"><i /> Live</span>
             </div>
@@ -194,7 +196,7 @@ export default function App() {
                 </div>
               </label>
             </div>
-            <div className="inputs hero-inputs">
+            <div className="inputs hero-inputs" id="calculator-inputs">
               <div className="panel-head">
                 <div>
                   <span className="step">01</span>
@@ -238,6 +240,7 @@ export default function App() {
             </div>
           </div>
         </section>
+        <PopularCalculators />
         <Insights result={result} input={input} industry={industry} currency={currency} />
         <div id="scenario-tools-anchor">
           {showTools && <Suspense fallback={<section className="scenario-tools" aria-label="Loading planning tools" />}>
