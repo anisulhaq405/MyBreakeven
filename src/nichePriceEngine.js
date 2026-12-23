@@ -2,22 +2,22 @@
 // car detailing price, vending machine profit and cake pricing.
 // Pure functions: inputs in, numbers out. Money stays unrounded until display.
 
-const num = value => {
+export const num = value => {
   if (value === '' || value === null || value === undefined) return NaN;
   const parsed = Number(value);
   return Number.isFinite(parsed) ? parsed : NaN;
 };
-const readAll = (input, keys) => Object.fromEntries(keys.map(key => [key, num(input[key])]));
-const invalid = values => Object.values(values).some(value => !Number.isFinite(value) || value < 0);
-const blank = value => value === '' || value === null || value === undefined;
-const roundUpTo = (value, step) => Math.ceil(Math.round(value * 100) / 100 / step) * step;
+export const readAll = (input, keys) => Object.fromEntries(keys.map(key => [key, num(input[key])]));
+export const invalid = values => Object.values(values).some(value => !Number.isFinite(value) || value < 0);
+export const blank = value => value === '' || value === null || value === undefined;
+export const roundUpTo = (value, step) => Math.ceil(Math.round(value * 100) / 100 / step) * step;
 
-const ZERO_OR_MORE = 'Enter zero or more in every box.';
-const MARGIN_LIMIT = 'Profit margin and card fee together must stay below 100%.';
+export const ZERO_OR_MORE = 'Enter zero or more in every box.';
+export const MARGIN_LIMIT = 'Profit margin and card fee together must stay below 100%.';
 
 // Price that leaves the target margin after a percentage and a fixed card fee.
-const priceForMargin = (cost, margin, feeRate, feeFixed) => (cost + feeFixed) / (1 - margin - feeRate);
-const atPrice = (price, cost, feeRate, feeFixed) => {
+export const priceForMargin = (cost, margin, feeRate, feeFixed) => (cost + feeFixed) / (1 - margin - feeRate);
+export const atPrice = (price, cost, feeRate, feeFixed) => {
   const fee = price > 0 ? price * feeRate + feeFixed : 0;
   const profit = price - fee - cost;
   return {price, fee, profit, margin: price > 0 ? profit / price : null};
