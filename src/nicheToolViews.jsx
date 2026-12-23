@@ -3,10 +3,10 @@ import React from 'react';
 import {Breakdown, Field, Results, money, pct} from './profitToolParts.jsx';
 import {cakePrice, cakeServings, detailingConditions, detailingMarket, detailingPrice, detailingServices, detailingSizes, vendingProfit} from './nichePriceEngine.js';
 
-const hoursText = value => Number(value.toFixed(2)) + (Math.abs(value - 1) < 0.005 ? ' hour' : ' hours');
+export const hoursText = value => Number(value.toFixed(2)) + (Math.abs(value - 1) < 0.005 ? ' hour' : ' hours');
 const oneDecimal = value => value === null ? '—' : (Math.ceil(value * 10 - 1e-9) / 10).toFixed(1);
 const monthsText = value => value === null ? 'Not at these numbers' : value.toFixed(1) + ' months';
-const whole = value => money(value).replace(/\.00$/, '');
+export const whole = value => money(value).replace(/\.00$/, '');
 
 export const nicheDefaults = {
   detailing: {service:'full', size:'medium', condition:'normal', hours:'3', sizeExtra:'20', conditionExtra:'0', addOnHours:'0', laborRate:'25', products:'15', miles:'20', mileCost:'0.76', driveHours:'0.5', overhead:'25', margin:'30', feeRate:'2.6', feeFixed:'0.15', currentPrice:'180'},
@@ -23,7 +23,7 @@ export const nichePanelTitles = {
   cake:['Your cake', 'Price to charge'],
 };
 
-function Choice({id, label, help, value, onChange, options}) {
+export function Choice({id, label, help, value, onChange, options}) {
   return <label className="tool-field" htmlFor={id}>
     <span>{label}</span>
     <select id={id} value={value} onChange={event => onChange(event.target.value)} aria-describedby={help ? id + '-help' : undefined}>
@@ -33,7 +33,7 @@ function Choice({id, label, help, value, onChange, options}) {
   </label>;
 }
 
-function PriceCheck({current, minimum, children}) {
+export function PriceCheck({current, minimum, children}) {
   if (!current) return null;
   return <p className="profit-tool-note" role="status">
     <strong>Your current price of {whole(current.price)}:</strong> {current.profit >= 0

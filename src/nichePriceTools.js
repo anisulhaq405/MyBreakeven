@@ -241,6 +241,7 @@ export const nichePriceTools = {
       ['Work out the ingredient cost of one recipe', '/calculators/recipe-cost-calculator/'],
       ['Turn a cost into a price with markup or margin', '/calculators/markup-calculator/'],
       ['Start a home-based business', '/blogs/start-home-based-business/'],
+      ['Price candles for Etsy, fairs and shops', '/calculators/candle-pricing-calculator/'],
     ],
     nextStep:{title:'Not sure what your ingredients cost?', description:'Enter pack sizes and prices to get the exact ingredient cost of your cake recipe, then bring that number back here.', href:'/calculators/recipe-cost-calculator/', label:'Calculate recipe cost →'},
   },
