@@ -1,7 +1,7 @@
 import React from 'react';
 import {describe, it, expect} from 'vitest';
 import {renderToStaticMarkup} from 'react-dom/server';
-import {existsSync} from 'node:fs';
+import {existsSync, readFileSync} from 'node:fs';
 import {janitorialBid} from './janitorialBidEngine.js';
 import {axisTicks, breakEvenChart, chartCsv} from './breakEvenChartEngine.js';
 import {foodTruckCatering} from './foodTruckCateringEngine.js';
@@ -115,4 +115,10 @@ it('renders each page with its own image, valid internal links and search-ready 
     const html = renderToStaticMarkup(<ProfitToolCalculator tool={tool} slug={slug}/>);
     expect(html).toContain(`<h1>${tool.name}</h1>`); expect(html).not.toMatch(/NaN|undefined|Infinity/);
   }
+});
+
+it('keeps result labels readable on a phone when a value is long', () => {
+  expect(readFileSync('src/marketplace-tool.css', 'utf8')).toMatch(/\.marketplace-tool dl \{[^}]*fit-content\(60%\)/);
+  const html = renderToStaticMarkup(<ProfitToolCalculator tool={bidChartCateringTools['janitorial-bid-calculator']} slug="janitorial-bid-calculator"/>);
+  expect(html).toContain('<dt>Cleaning time per visit</dt><dd><strong>6.97 hours</strong></dd><dt>Time on site with 2 cleaners</dt><dd><strong>3.49 hours</strong></dd>');
 });
