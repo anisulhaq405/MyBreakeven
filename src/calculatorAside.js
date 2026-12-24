@@ -59,4 +59,7 @@ export const calculatorAside = {
   'ebitda-calculator': at('row'),
   'net-cash-flow-calculator': at('right', false),
   'vending-machine-profit-calculator': at('right'),
+  'janitorial-bid-calculator': at('row'),
+  'break-even-chart-maker': at('left'),
+  'food-truck-catering-price-calculator': at('right'),
 };

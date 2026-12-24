@@ -11,6 +11,7 @@ import {variableCost} from './variableCostEngine.js';
 import {Breakdown, Field, Results, count, money, pct} from './profitToolParts.jsx';
 import {nicheCalculators, nicheDefaults, nicheInputs, nichePanelTitles, nicheResults} from './nicheToolViews.jsx';
 import {sellerMakerCalculators, sellerMakerDefaults, sellerMakerInputs, sellerMakerPanelTitles, sellerMakerResults} from './sellerMakerToolViews.jsx';
+import {bidChartCateringCalculators, bidChartCateringDefaults, bidChartCateringInputs, bidChartCateringPanelTitles, bidChartCateringResults} from './bidChartCateringViews.jsx';
 
 export const profitToolDefaults = {
   contribution: {price:'50', variableCost:'30', units:'400', fixedCosts:'6000'},
@@ -31,9 +32,10 @@ export const profitToolDefaults = {
   payback: {mode:'even', investment:'50000', annualCash:'15000', years:'6', discountRate:'8', flows:['10000','15000','20000','20000','20000','','','','','']},
   ...nicheDefaults,
   ...sellerMakerDefaults,
+  ...bidChartCateringDefaults,
 };
 
-const calculators = {contribution:contributionMargin, markup:markupMargin, codb:photographyCodb, tiktok:tiktokShop, shopify:shopifyProfit, salesMix, payback:paybackPeriod, carpet:carpetCleaningPrice, cleaningQuote, variableCost, ...nicheCalculators, ...sellerMakerCalculators};
+const calculators = {contribution:contributionMargin, markup:markupMargin, codb:photographyCodb, tiktok:tiktokShop, shopify:shopifyProfit, salesMix, payback:paybackPeriod, carpet:carpetCleaningPrice, cleaningQuote, variableCost, ...nicheCalculators, ...sellerMakerCalculators, ...bidChartCateringCalculators};
 const panelTitles = {
   contribution:['Your product','Contribution margin'], markup:['Your cost and price','Price, markup and margin'],
   codb:['Your yearly numbers','Your cost of doing business'], tiktok:['Your TikTok Shop order','Fees and profit per order'],
@@ -43,6 +45,7 @@ const panelTitles = {
   variableCost:['Your units and costs','Variable, fixed and total cost'],
   ...nichePanelTitles,
   ...sellerMakerPanelTitles,
+  ...bidChartCateringPanelTitles,
 };
 export const officeQuoteDefaults = {property:'office', sqft:'5000', sqftPerHour:'2000', cleaners:'1', laborRate:'25', supplies:'10', travel:'10', overhead:'30', margin:'25', addOns:'0', visits:'4'};
 
@@ -371,8 +374,8 @@ function VariableCostResults({r}) {
   </>;
 }
 
-const inputs = {contribution:ContributionInputs, markup:MarkupInputs, codb:CodbInputs, tiktok:TiktokInputs, shopify:ShopifyInputs, carpet:CarpetInputs, variableCost:VariableCostInputs, ...nicheInputs, ...sellerMakerInputs};
-const results = {contribution:ContributionResults, markup:MarkupResults, codb:CodbResults, tiktok:TiktokResults, shopify:ShopifyResults, salesMix:SalesMixResults, payback:PaybackResults, carpet:CarpetResults, cleaningQuote:CleaningQuoteResults, variableCost:VariableCostResults, ...nicheResults, ...sellerMakerResults};
+const inputs = {contribution:ContributionInputs, markup:MarkupInputs, codb:CodbInputs, tiktok:TiktokInputs, shopify:ShopifyInputs, carpet:CarpetInputs, variableCost:VariableCostInputs, ...nicheInputs, ...sellerMakerInputs, ...bidChartCateringInputs};
+const results = {contribution:ContributionResults, markup:MarkupResults, codb:CodbResults, tiktok:TiktokResults, shopify:ShopifyResults, salesMix:SalesMixResults, payback:PaybackResults, carpet:CarpetResults, cleaningQuote:CleaningQuoteResults, variableCost:VariableCostResults, ...nicheResults, ...sellerMakerResults, ...bidChartCateringResults};
 
 export default function ProfitToolCalculator({tool, slug}) {
   const kind = tool.kind;

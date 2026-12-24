@@ -51,6 +51,8 @@ optimized.add('profit-margin-formula-excel-20261222.webp');
 for (const name of ['car-detailing-price-calculator','vending-machine-profit-calculator','cake-pricing-calculator']) optimized.add(`${name}-20261222.webp`);
 // December 23, 2026 seller, candle and grooming calculators.
 for (const name of ['poshmark-fee-calculator','mercari-fee-calculator','candle-pricing-calculator','dog-grooming-pricing-calculator']) optimized.add(`${name}-20261223.webp`);
+// December 24, 2026 janitorial bid, chart maker and food truck catering calculators.
+for (const name of ['janitorial-bid-calculator','break-even-chart-maker','food-truck-catering-price-calculator']) optimized.add(`${name}-20261224.webp`);
 optimized.add('restaurant-cash-flow-forecast-editorial.webp');
 for(const slug of ['cash-flow-statement','operating-cash-flow','cash-flow-problems']) optimized.add(`${slug}-editorial-20261025.webp`);
 for (const image of Object.values(featureDeliveryAssets)) optimized.add(image.split('/').pop());
