@@ -61,7 +61,7 @@ function JanitorialInputs({values, set}) {
 
 function JanitorialResults({r}) {
   return <>
-    <Results rows={[['Bid per month', whole(r.price)], ['Contract value per year', whole(r.annual)], ['Price per sq ft per month', perFoot(r.perSqFt)], ['Cleaning time per visit', `${hoursText(r.visitHours)}${r.crew > 1 ? ` (${hoursText(r.hoursOnSite)} with ${count(r.crew)} cleaners)` : ''}`]]}/>
+    <Results rows={[['Bid per month', whole(r.price)], ['Contract value per year', whole(r.annual)], ['Price per sq ft per month', perFoot(r.perSqFt)], ['Cleaning time per visit', hoursText(r.visitHours)], ...(r.crew > 1 ? [[`Time on site with ${count(r.crew)} cleaners`, hoursText(r.hoursOnSite)]] : [])]}/>
     <p className="profit-tool-note">Your cost is {money(r.cost)} a month. Below that you lose money. If every visit takes 30 minutes longer than planned, profit goes from {money(r.profit)} to <strong>{money(r.slowProfit)}</strong>.</p>
     {r.current && <p className="profit-tool-note" role="status"><strong>At {whole(r.current.price)} a month:</strong> {r.current.profit >= 0 ? <>you keep {money(r.current.profit)} ({pct(r.current.margin)}).</> : <>you lose {money(-r.current.profit)} a month.</>} {r.current.hoursAllowed < r.visitHours - 0.005 && <>To reach your margin at that price, the work must fit in {hoursText(r.current.hoursAllowed)} a visit. Cut tasks or visits, not only the price.</>}</p>}
     <Table caption="Offer the client a choice of visits" headers={['Visits a week', 'Per month', 'Per sq ft']} rows={r.options.map(o => [o.visitsPerWeek, whole(o.price), perFoot(o.perSqFt)])}/>

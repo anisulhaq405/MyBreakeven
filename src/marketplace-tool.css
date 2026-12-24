@@ -67,7 +67,8 @@
 }
 .marketplace-tool dl {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  /* Long values wrap at 60% so they can never squeeze the labels on a phone. */
+  grid-template-columns: minmax(0, 1fr) fit-content(60%);
   margin-block: 18px;
   gap: 8px 12px;
   padding: 12px;
