@@ -10,6 +10,7 @@ import {cleaningPriceTools} from './cleaningPriceTools.js';
 import {variableCostTools} from './variableCostTool.js';
 import {nichePriceTools} from './nichePriceTools.js';
 import {sellerMakerTools} from './sellerMakerTools.js';
+import {bidChartCateringTools} from './bidChartCateringTools.js';
 import {mortgageTools} from './mortgageTool.js';
 import {householdTools} from './householdTools.js';
 import {depositTools} from './depositTools.js';
@@ -93,7 +94,7 @@ freeTools['discount-break-even-calculator']=reviewDiscount(freeTools['discount-b
 // Combined sprint Day 1 adds only two distinct deposit-rate owners.
 Object.assign(freeTools,depositTools,householdTools);
 export const beforePendingTools={...freeTools};
-Object.assign(freeTools,mortgageTools,marketplaceTools,sellerAssetTools,foodTruckTools,businessExpenseTools,fundingTools,yoyTools,profitTools,cleaningPriceTools,variableCostTools,nichePriceTools,sellerMakerTools);
+Object.assign(freeTools,mortgageTools,marketplaceTools,sellerAssetTools,foodTruckTools,businessExpenseTools,fundingTools,yoyTools,profitTools,cleaningPriceTools,variableCostTools,nichePriceTools,sellerMakerTools,bidChartCateringTools);
 for (const slug of Object.keys(toolCtrTitles)) freeTools[slug]=reviewToolTitle(slug,freeTools[slug]);
 freeTools['paypal-fee-calculator']=reviewPayPalCtr(freeTools['paypal-fee-calculator']);
 for (const slug of [...Object.keys(semrushBatch2Tools), ...Object.keys(semrushBatch3Tools)]) freeTools[slug]=applySemrushBatch2Tool(slug,freeTools[slug]);

@@ -16,3 +16,6 @@
 @media (max-width:600px){.profit-tool .tool-method table:not(:has(th:nth-child(4))){min-width:0}.profit-tool .tool-method table:not(:has(th:nth-child(4))) :is(th,td){padding-inline:8px}}
 .profit-tool .tool-method .tool-table-wrap table{width:100%;border-collapse:collapse}.profit-tool .tool-method .tool-table-wrap caption{text-align:left;font-weight:700;padding-bottom:8px}.profit-tool .tool-method .tool-table-wrap :is(th,td){text-align:left;padding-block:9px;border-bottom:1px solid var(--marketplace-border)}
 .profit-tool .tool-panel table :is(th,td):not(:first-child){white-space:nowrap;overflow-wrap:normal;word-break:normal}
+.profit-tool .break-even-chart svg{display:block;width:100%;height:auto;border:1px solid var(--marketplace-border);border-radius:10px;touch-action:pan-y}
+.profit-tool .break-even-chart input[type=range]{padding:0;accent-color:var(--tool-accent)}
+.profit-tool .chart-downloads{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
