@@ -98,6 +98,7 @@ try {
   for (const entry of new Set(paths.map(routeEntryForPath))) {
     serverRoutes.set(entry, (await renderer.ssrLoadModule('/' + entry)).default);
   }
+  await (await renderer.ssrLoadModule("/src/articleWidgets.js")).loadAllArticleWidgets();
   HomeContent = (await renderer.ssrLoadModule("/src/main.jsx")).default;
 }
 finally { await renderer.close(); }
@@ -450,6 +451,8 @@ for(const slug of Object.keys(batchOneRevisions)) articleModified.set(`https://m
 for (const slug of ["business-roi-calculator","business-startup-cost-calculator","financial-ratios-calculator"]) articleModified.set(`https://mybreakeven.com/calculators/${slug}/`,batchTwoDate);
 articleModified.set("https://mybreakeven.com/resources/five-year-business-plan-template/", batchTwoDate);
 for (const [route, review] of Object.entries(batchThreeReviews)) articleModified.set(`https://mybreakeven.com/${route}/`, review.updated || batchThreeDate);
+// Guides revised after the early-December batches keep their later review date.
+for (const [slug, update] of Object.entries(growthUpdates)) if (update.updated > batchThreeDate) articleModified.set(`https://mybreakeven.com/blogs/${slug}/`, expectedGrowthDate(slug));
 const sitemap = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${publicUrls.map(url => `  <url><loc>${escapeHtml(url)}</loc>${articleModified.has(url) ? `<lastmod>${escapeHtml(articleModified.get(url))}</lastmod>` : ""}</url>`).join("\n")}\n</urlset>\n`;
 await writeFile(new URL("../dist/sitemap.xml", import.meta.url), sitemap);
 

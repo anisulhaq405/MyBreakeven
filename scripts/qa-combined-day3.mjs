@@ -1,6 +1,7 @@
 import {oldPagesReview as oldPagesReview1210} from '../src/content/blogs/oldPagesReview20261210.js';
 import {oldPagesGuideReview} from '../src/content/blogs/oldPagesReview20261219.js';
-const oldPagesReview = {...oldPagesReview1210, ...oldPagesGuideReview};
+import {gscFastRankGuideReview} from '../src/content/blogs/gscFastRank20261226.js';
+const oldPagesReview = {...oldPagesReview1210, ...oldPagesGuideReview, ...gscFastRankGuideReview};
 import {restoreToolCtr} from '../src/netCashFlowCtrReview.js';
 import fs from'node:fs/promises';import assert from'node:assert/strict';import{createHash}from'node:crypto';import sharp from'sharp';import{beforeGscBlogPosts as blogPosts}from'../src/content/blogs/index.js';import{combinedDay3Posts as posts}from'../src/content/blogs/combinedDay3.js';import{beforePendingTools as freeTools}from'../src/freeTools.js';
 import {semrushBatch2Review} from '../src/content/blogs/semrushBatch2Review20261211.js';

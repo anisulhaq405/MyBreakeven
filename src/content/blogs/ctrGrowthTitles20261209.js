@@ -23,11 +23,13 @@ export const ctrGrowthTitles = {
     description: 'Units needed = (fixed costs + target profit) ÷ contribution per unit. Example: ($7,500 + $3,000) ÷ $150 = 70 jobs and $16,800 sales. Free calculator included.',
   },
   'break-even-formula-units-dollars': {
+    updated: '2026-12-26',
     heading: 'Quick example: break-even revenue and units',
     title: 'Break-Even Formula: Units, Dollars + Examples',
     description: 'Units = fixed costs ÷ (price − variable cost). Sales dollars = fixed costs ÷ contribution margin ratio. Example: $12,000 ÷ $20 = 600 units, or ÷ 0.40 = $30,000.',
   },
   'fixed-vs-variable-costs': {
+    updated: '2026-12-26',
     heading: 'What is the difference between fixed and variable costs?',
     title: 'Fixed vs Variable Costs: Formulas + Examples',
     description: 'Variable cost per unit = total variable cost ÷ units. Fixed cost = total cost − variable cost. Example: $6,480 ÷ 80 = $81 per unit; $9,680 − $6,480 = $3,200.',

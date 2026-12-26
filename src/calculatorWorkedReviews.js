@@ -1,7 +1,8 @@
 export const calculatorWorkedReviews = {
   'calculators/apy-calculator': {
+    updated: '2026-12-26',
     heading: 'Convert a nominal savings rate to APY',
-    description: 'Calculate APY from a nominal savings rate and compounding frequency, or convert APY back to a nominal rate. Check a 5% monthly compounding example.',
+    description: 'Convert APR to APY for savings: 4.5% added monthly is 4.594% APY. See what 3% to 5% APY earns on $1,000, $10,000 and $25,000 in one year.',
     answer: 'For a fixed nominal annual interest rate r expressed as a decimal and n equally spaced compounding periods per year, APY = (1 + r ÷ n)ⁿ − 1. Convert the result to a percentage.',
     steps: [
       'At 5% nominal with monthly compounding, (1 + 0.05 ÷ 12)¹² − 1 gives approximately 5.1162% APY. A $10,000 deposit grows to $10,511.62 after one modeled year with no transfers or fees.',

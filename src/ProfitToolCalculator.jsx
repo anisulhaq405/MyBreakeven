@@ -26,7 +26,7 @@ export const profitToolDefaults = {
     {name:'', price:'', variableCost:'', mix:''},
     {name:'', price:'', variableCost:'', mix:''},
   ]},
-  carpet: {method:'rooms', rooms:'4', roomPrice:'50', sqft:'1000', sqftPrice:'0.30', steps:'13', stepPrice:'3', stains:'1', stainPrice:'30', protector:'0', upholstery:'0', upholsteryPrice:'65', minimum:'125', laborHours:'3', laborRate:'25', supplies:'30', overhead:'45'},
+  carpet: {method:'rooms', rugLength:'10', rugWidth:'8', rugPrice:'3', rugPickup:'35', rugMinimum:'75', rooms:'4', roomPrice:'50', sqft:'1000', sqftPrice:'0.30', steps:'13', stepPrice:'3', stains:'1', stainPrice:'30', protector:'0', upholstery:'0', upholsteryPrice:'65', minimum:'125', laborHours:'3', laborRate:'25', supplies:'30', overhead:'45'},
   cleaningQuote: {property:'house', sqft:'2000', sqftPerHour:'500', cleaners:'2', laborRate:'25', supplies:'10', travel:'10', overhead:'30', margin:'25', addOns:'0', visits:'2'},
   variableCost: {mode:'perUnit', units:'500', materials:'6', labor:'4', packaging:'1.50', other:'0.50', totalVariable:'6000', fixedCosts:'4000'},
   payback: {mode:'even', investment:'50000', annualCash:'15000', years:'6', discountRate:'8', flows:['10000','15000','20000','20000','20000','','','','','']},
@@ -41,7 +41,7 @@ const panelTitles = {
   codb:['Your yearly numbers','Your cost of doing business'], tiktok:['Your TikTok Shop order','Fees and profit per order'],
   shopify:['Your Shopify order','Fees and profit per order'], salesMix:['Your products and sales mix','Break-even by product'],
   payback:['Your investment','Payback period'],
-  carpet:['Your carpet job','Carpet cleaning price'], cleaningQuote:['Your cleaning job','Your cleaning quote'],
+  carpet:['Your carpet or rug job','Your cleaning price'], cleaningQuote:['Your cleaning job','Your cleaning quote'],
   variableCost:['Your units and costs','Variable, fixed and total cost'],
   ...nichePanelTitles,
   ...sellerMakerPanelTitles,
@@ -264,27 +264,34 @@ function PaybackResults({r}) {
 }
 
 function CarpetInputs({values, set}) {
+  const rug = values.method === 'rug';
   return <>
-    <label className="tool-field" htmlFor="cc-method"><span>How do you price the carpet?</span>
+    <label className="tool-field" htmlFor="cc-method"><span>What are you pricing?</span>
       <select id="cc-method" value={values.method} onChange={event => set('method', event.target.value)}>
-        <option value="rooms">Per room</option>
-        <option value="sqft">Per square foot</option>
+        <option value="rooms">Carpet, per room</option>
+        <option value="sqft">Carpet, per square foot</option>
+        <option value="rug">Area rug by size</option>
       </select>
     </label>
     <div className="tool-inputs">
       {values.method === 'rooms'
         ? <><Field id="cc-rooms" label="Number of rooms" help="Count a large or open-plan room as two." step="1" value={values.rooms} onChange={v => set('rooms', v)}/>
           <Field id="cc-room-price" label="Price per room ($)" help="Angi 2025: often $25–$75 a room." value={values.roomPrice} onChange={v => set('roomPrice', v)}/></>
+        : rug
+        ? <><Field id="cc-rug-length" label="Rug length (ft)" value={values.rugLength} onChange={v => set('rugLength', v)}/>
+          <Field id="cc-rug-width" label="Rug width (ft)" value={values.rugWidth} onChange={v => set('rugWidth', v)}/>
+          <Field id="cc-rug-price" label="Price per square foot ($)" help="HomeAdvisor 2026: synthetic $1–$4, wool $3–$8." value={values.rugPrice} onChange={v => set('rugPrice', v)}/>
+          <Field id="cc-rug-pickup" label="Pickup and delivery ($)" help="Enter 0 if you clean at the customer’s home. HomeAdvisor 2026: $25–$50." value={values.rugPickup} onChange={v => set('rugPickup', v)}/></>
         : <><Field id="cc-sqft" label="Carpeted square feet" help="Length × width of each carpeted area, added together." step="1" value={values.sqft} onChange={v => set('sqft', v)}/>
           <Field id="cc-sqft-price" label="Price per square foot ($)" help="Angi 2025: about $0.20–$0.40." value={values.sqftPrice} onChange={v => set('sqftPrice', v)}/></>}
-      <Field id="cc-steps" label="Stair steps" step="1" value={values.steps} onChange={v => set('steps', v)}/>
-      <Field id="cc-step-price" label="Price per step ($)" help="Angi 2025: $2–$5 a step." value={values.stepPrice} onChange={v => set('stepPrice', v)}/>
+      {!rug && <><Field id="cc-steps" label="Stair steps" step="1" value={values.steps} onChange={v => set('steps', v)}/>
+      <Field id="cc-step-price" label="Price per step ($)" help="Angi 2025: $2–$5 a step." value={values.stepPrice} onChange={v => set('stepPrice', v)}/></>}
       <Field id="cc-stains" label="Stain or pet spots to treat" step="1" value={values.stains} onChange={v => set('stains', v)}/>
       <Field id="cc-stain-price" label="Price per spot ($)" help="Angi 2025: $25–$40 a spot." value={values.stainPrice} onChange={v => set('stainPrice', v)}/>
-      <Field id="cc-protector" label="Carpet protector ($)" help="Enter 0 if not included. Angi 2025: $20–$40 a job." value={values.protector} onChange={v => set('protector', v)}/>
-      <Field id="cc-upholstery" label="Upholstery pieces" help="Sofas, chairs or mattresses cleaned on the same visit." step="1" value={values.upholstery} onChange={v => set('upholstery', v)}/>
-      <Field id="cc-upholstery-price" label="Price per upholstery piece ($)" value={values.upholsteryPrice} onChange={v => set('upholsteryPrice', v)}/>
-      <Field id="cc-minimum" label="Minimum job charge ($)" help="The lowest price you accept for any visit." value={values.minimum} onChange={v => set('minimum', v)}/>
+      <Field id="cc-protector" label={rug ? 'Rug protector ($)' : 'Carpet protector ($)'} help={rug ? 'Enter 0 if not included.' : 'Enter 0 if not included. Angi 2025: $20–$40 a job.'} value={values.protector} onChange={v => set('protector', v)}/>
+      {!rug && <><Field id="cc-upholstery" label="Upholstery pieces" help="Sofas, chairs or mattresses cleaned on the same visit." step="1" value={values.upholstery} onChange={v => set('upholstery', v)}/>
+      <Field id="cc-upholstery-price" label="Price per upholstery piece ($)" value={values.upholsteryPrice} onChange={v => set('upholsteryPrice', v)}/></>}
+      <Field id="cc-minimum" label="Minimum job charge ($)" help="The lowest price you accept for any visit." value={rug ? values.rugMinimum : values.minimum} onChange={v => set(rug ? 'rugMinimum' : 'minimum', v)}/>
     </div>
     <h3 className="profit-tool-subhead">Cleaner’s job cost (optional)</h3>
     <div className="tool-inputs">
@@ -297,13 +304,14 @@ function CarpetInputs({values, set}) {
 }
 
 function CarpetResults({r}) {
+  const rug = r.method === 'rug';
   const unit = r.method === 'rooms' ? ['Price per room (with extras)', r.perRoom === null ? '—' : money(r.perRoom)] : ['Price per square foot (with extras)', r.perSqFt === null ? '—' : '$' + r.perSqFt.toFixed(3)];
   return <>
-    <Results rows={[['Carpet cleaning price', money(r.price)], unit, ['Cleaner’s profit on the job', money(r.profit)], ['Profit margin', pct(r.margin)]]}/>
+    <Results rows={[[rug ? 'Rug cleaning price' : 'Carpet cleaning price', money(r.price)], unit, ['Cleaner’s profit on the job', money(r.profit)], ['Profit margin', pct(r.margin)]]}/>
     {r.minimumApplied && <p className="profit-tool-note" role="status">The items add up to {money(r.subtotal)}, which is below your minimum, so the minimum charge of {money(r.price)} applies.</p>}
     {r.market && <p className="profit-tool-note">Angi’s 2025 range of $0.20–$0.40 per square foot puts this area at about {money(r.market.low)}–{money(r.market.high)} for carpet alone.</p>}
     {r.price > 0 && r.profit < 0 && <p className="profit-tool-note" role="status">This price does not cover the job cost you entered. Raise the price or the minimum charge.</p>}
-    <Breakdown caption="How the price adds up" rows={[['Carpet', money(r.carpet)], ['Stairs', money(r.stairs)], ['Stain and pet spots', money(r.stainTotal)], ['Carpet protector', money(r.protector)], ['Upholstery', money(r.upholsteryTotal)], ['Total before minimum', money(r.subtotal)], ['Job cost', money(r.jobCost)]]}/>
+    <Breakdown caption="How the price adds up" rows={[...(rug ? [[`Rug, ${r.area.toLocaleString('en-US')} sq ft`, money(r.carpet)], ['Pickup and delivery', money(r.pickup)]] : [['Carpet', money(r.carpet)], ['Stairs', money(r.stairs)]]), ['Stain and pet spots', money(r.stainTotal)], [rug ? 'Rug protector' : 'Carpet protector', money(r.protector)], ...(rug ? [] : [['Upholstery', money(r.upholsteryTotal)]]), ['Total before minimum', money(r.subtotal)], ['Job cost', money(r.jobCost)]]}/>
   </>;
 }
 

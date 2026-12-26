@@ -1,6 +1,7 @@
 import {oldPagesReview as oldPagesReview1210} from '../src/content/blogs/oldPagesReview20261210.js';
 import {oldPagesGuideReview} from '../src/content/blogs/oldPagesReview20261219.js';
-const oldPagesReview = {...oldPagesReview1210, ...oldPagesGuideReview};
+import {gscFastRankGuideReview} from '../src/content/blogs/gscFastRank20261226.js';
+const oldPagesReview = {...oldPagesReview1210, ...oldPagesGuideReview, ...gscFastRankGuideReview};
 import {ctrReview} from '../src/content/blogs/ctrReview20261209.js';
 import {expectedGrowthDate as expectedDate} from '../src/organicGrowthUpdates.js';
 import {pendingReviewedSlugs} from '../src/content/blogs/pendingCloseReview.js';

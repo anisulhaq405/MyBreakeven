@@ -1,4 +1,5 @@
 import { blogListingData } from "./blogListingData.js";
+import { loadArticleWidget } from "./articleWidgets.js";
 
 const metadata = Object.fromEntries(blogListingData.posts.map(post => [post.slug, post]));
 const articleLoaders = import.meta.glob("./content/generated/*.json", { import: "default" });
@@ -11,7 +12,7 @@ export async function loadBlogPost(slug) {
   if (pendingPosts.has(slug)) return pendingPosts.get(slug);
   const loader = articleLoaders[`./content/generated/${slug}.json`];
   if (!loader) throw new Error(`Missing blog content for ${slug}`);
-  const pending = loader().then(article => {
+  const pending = Promise.all([loader(), loadArticleWidget(slug)]).then(([article]) => {
     if (article.slug !== slug) throw new Error(`Incorrect blog content for ${slug}`);
     loadedPosts.set(slug, article);
     return article;
