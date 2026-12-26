@@ -1,12 +1,12 @@
 // Semrush Batch N1 (2026-12-11): owns "how much does it cost to hire a food truck" / "food truck catering cost".
 // catering-quote-profit keeps the operator-side quote profit intent.
 const title = 'How Much Does It Cost to Hire a Food Truck? Food Truck Catering Prices';
-const description = 'How much does it cost to hire a food truck? See catering prices per person, event minimums, deposits and extra fees, with 100-guest and 40-guest examples.';
+const description = 'Renting a food truck for an event costs about $1,500–$2,800, or $22–$38 per guest. See prices for birthdays, weddings and company events, plus minimums.';
 export const foodTruckCateringPricingGuide = {
   id:'food-truck-catering-pricing',
   slug:'food-truck-catering-pricing',
   title,
-  seoTitle:'How Much Does It Cost to Hire a Food Truck?',
+  seoTitle:'Cost to Rent or Hire a Food Truck for Events',
   description,
   metaDescription:description,
   primaryKeyword:'how much does it cost to hire a food truck',
@@ -14,16 +14,19 @@ export const foodTruckCateringPricingGuide = {
   tags:['Food truck catering','Event catering','Catering prices'],
   cluster:'restaurant',
   published:'2026-12-11',
-  modified:'2026-12-11',
+  modified:'2026-12-26',
   editorialStatus:'published',
   image:'/images/blog/food-truck-catering-pricing-20261211.webp',
   alt:'Food truck catering price card showing $22 to $38 per guest and a 100-guest party example',
   imageCaption:'Prices from Best Food Trucks and Roaming Hunger. Party examples are illustrative, in USD.',
   sectionLinks:[
+    ['rent-for-event','Rent for an event'],['who-pays','Who pays the truck'],
     ['cost-per-person','Cost per person'],['minimums','Minimum spend'],['examples','Price examples'],
     ['how-many-trucks','How many trucks'],['extra-fees','Extra fees'],['truck-owners','For truck owners'],
   ],
   faq:[
+    {q:'Do food trucks charge to come to an event?',a:'For private events, yes. You pay for the food, and most trucks set a minimum of about $800–$2,000. At a busy public event a truck may come without charging you, because visitors buy their own food. For smaller events, you may have to guarantee an amount of sales.'},
+    {q:'How much does it cost to rent a food truck for a day?',a:'For an event, expect about $1,500–$2,800 for one truck, which usually covers about two hours of serving, not a full day. Extra hours cost more. Renting an empty truck to run your own food business is a different deal and usually costs about $2,000–$3,000 a month.'},
     {q:'How much does it cost to hire a food truck per person?',a:'Most food truck catering costs $22–$38 per guest, according to Best Food Trucks, with an average of $28.88. Tacos are at the lower end. Barbecue, burgers and seafood such as lobster cost more.'},
     {q:'What is a food truck catering minimum?',a:'It is the lowest amount the truck will accept for the booking, even if fewer guests eat. Best Food Trucks lists $800–$1,200 for events under 75 guests and $1,200–$2,000 for 75–150 guests.'},
     {q:'How much does a food truck cost for 100 people?',a:'Expect about $2,000–$3,000 for food for 100 guests with one truck. At $28 a guest, food comes to $2,800. Sales tax, a service charge or travel can be added on top.'},
@@ -33,6 +36,14 @@ export const foodTruckCateringPricingGuide = {
   ],
   html:`
 <p><strong>Quick answer.</strong> Hiring a food truck usually costs <strong>$22–$38 per guest</strong>, according to <a href="https://www.bestfoodtrucks.com/blog/how-much-does-it-cost-to-hire-a-food-truck-2026">Best Food Trucks</a>, with most events between <strong>$1,500 and $2,800</strong> for one truck serving for about two hours. The median event costs $1,900. Most trucks also set a <strong>minimum spend of $800–$2,000</strong>, depending on guest count. Example: 100 guests at $28 each cost about <strong>$2,800</strong> before tax and fees.</p>
+<h2 id="rent-for-event">How much does it cost to rent a food truck for an event?</h2>
+<p>Renting a food truck for a party means hiring the truck, its staff and the food together. Best Food Trucks lists these averages from its bookings:</p>
+<div class="article-table-scroll" role="region" aria-label="Average food truck rental cost by event (Best Food Trucks, 2026)" tabindex="0"><table><caption>Average food truck rental cost by event (Best Food Trucks, 2026)</caption><thead><tr><th scope="col">Event</th><th scope="col">Per guest</th><th scope="col">Average total</th></tr></thead><tbody><tr><th scope="row">Birthday party</th><td>$38.17</td><td>$1,822</td></tr><tr><th scope="row">Wedding reception</th><td>$31.12</td><td>$2,468</td></tr><tr><th scope="row">Company event</th><td>$30.17</td><td>$2,961</td></tr><tr><th scope="row">Graduation party</th><td>$29.33</td><td>$2,008</td></tr><tr><th scope="row">School event</th><td>$21.85</td><td>$3,457</td></tr></tbody></table></div>
+<p>For your own event, multiply guests by the price per guest. A 100-guest wedding at $31.12 is about <strong>$3,112</strong>. A 40-guest birthday at $38.17 is about <strong>$1,527</strong>.</p>
+<p><strong>Want to rent an empty truck to start a business?</strong> That is a monthly lease, usually about $2,000–$3,000. See <a href="/blogs/food-truck-startup-cost/">food truck startup costs</a>.</p>
+<h2 id="who-pays">Do food trucks charge to come to an event?</h2>
+<p>It depends on who pays for the food. <a href="https://foodtrucksin.com/blog/find-food-trucks-your-next-event-food-truck-fee-structures">Food Trucks In</a> describes three common ways:</p>
+<ul><li><strong>You pay for everything.</strong> The usual choice for private parties and weddings. Guests eat free and you pay the truck’s total or its minimum.</li><li><strong>Guests pay.</strong> The truck sells food as it does on the street. This works at big or busy events, where a truck can make about 45–60 sales an hour.</li><li><strong>Guests pay, but you guarantee an amount.</strong> If you promise $1,000 of sales and guests buy $700, you pay the $300 difference.</li></ul>
 <h2 id="cost-per-person">Food truck catering cost per person</h2>
 <p>The menu changes the price most. <a href="https://roaminghunger.com/blog/14754/cost-to-rent-a-food-truck-for-party">Roaming Hunger</a> lists these typical prices per guest:</p>
 <ul><li><strong>Tacos:</strong> $12–$15</li><li><strong>Pizza, barbecue or burgers:</strong> $15–$25</li><li><strong>Ice cream or drinks:</strong> $8–$20</li><li><strong>Lobster:</strong> $35–$45</li></ul>
@@ -53,5 +64,5 @@ export const foodTruckCateringPricingGuide = {
 <ul><li><strong>Sales tax</strong> on the food total, depending on your state.</li><li><strong>Service charge</strong>, sometimes 15% or more. Ask whether it goes to staff or the business.</li><li><strong>Travel fee</strong> if your venue is outside the truck’s service area.</li><li><strong>Extra hours</strong> beyond the standard two-hour service.</li><li><strong>Drinks or dessert</strong>, often $1–$5 more per guest.</li><li><strong>Venue fees or permits</strong> if the venue charges vendors or the city needs a permit.</li></ul>
 <h2 id="truck-owners">For food truck owners: pricing catering jobs</h2>
 <p>Catering can be steadier than street service because you know the guest count and the price before you cook. Set your minimum so that a small booking still covers food, staff hours, fuel, commissary time and the street sales you give up that day.</p>
-<p>Use the <a href="/blogs/catering-quote-profit/">catering quote profit guide</a> to price a quote from guest count and labor, and the <a href="/calculators/food-truck-break-even-calculator/">food truck break-even calculator</a> to see how catering changes your monthly target.</p>`,
+<p>Build a quote with the <a href="/calculators/food-truck-catering-price-calculator/">food truck catering price calculator</a>. Use the <a href="/blogs/catering-quote-profit/">catering quote profit guide</a> to price a quote from guest count and labor, and the <a href="/calculators/food-truck-break-even-calculator/">food truck break-even calculator</a> to see how catering changes your monthly target.</p>`,
 };

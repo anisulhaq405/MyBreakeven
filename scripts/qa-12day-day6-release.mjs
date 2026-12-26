@@ -1,6 +1,7 @@
 import {oldPagesReview as oldPagesReview1210} from '../src/content/blogs/oldPagesReview20261210.js';
 import {oldPagesGuideReview} from '../src/content/blogs/oldPagesReview20261219.js';
-const oldPagesReview = {...oldPagesReview1210, ...oldPagesGuideReview};
+import {gscFastRankGuideReview} from '../src/content/blogs/gscFastRank20261226.js';
+const oldPagesReview = {...oldPagesReview1210, ...oldPagesGuideReview, ...gscFastRankGuideReview};
 import {gscWeakPagesGuideReview} from '../src/content/blogs/gscWeakPagesReview20261215.js';
 // December 15, 2026 GSC review updated the inventory guide (date and three FAQs).
 const laterReview = slug => oldPagesReview[slug] ?? gscWeakPagesGuideReview[slug];

@@ -17,7 +17,6 @@ import './restaurant-budget-layout.css';
 import NovemberTopicConnections, {GuideTopicLink} from './NovemberTopicConnections.jsx';
 import './malaysia-review.css';
 import SalonBoothComparison from './SalonBoothComparison.jsx';
-import OperatingCashFlowWidget from './OperatingCashFlowWidget.jsx';
 import {BudgetBridgeWidget,DriverAllocationWidget,JobCostWidget} from './Day3PlanningWidgets.jsx';
 import ScenarioAnalysis, {ScenarioAnalysisLink} from './ScenarioAnalysis.jsx';
 import { RestaurantExampleLink } from './ClusterLinks.jsx';
@@ -39,6 +38,7 @@ import { articleFaq } from "./articleFaq.js";
 import { responsiveFeatureProps } from './responsiveFeatureImages.js';
 import './new-content-navigation.css';
 import MarginMarkupWidget from './MarginMarkupWidget.jsx';
+import {getArticleWidget} from './articleWidgets.js';
 import {FlexibleBudgetWidget,MakeOrBuyWidget,BreakEvenChartWidget} from './Day2PlanningWidgets.jsx';
 import HighLowWidget from './HighLowWidget.jsx';
 import ContributionMarginWidget from './ContributionMarginWidget.jsx';
@@ -47,6 +47,7 @@ const dateLabel = value => new Date(`${value}T12:00:00Z`).toLocaleDateString("en
 
 export default function LongformArticle({ article: a }) {
   const slug = a?.slug;
+  const ArticleWidget = getArticleWidget(slug);
   const growthUpdate = growthUpdates[slug];
   const updatedSection = growthUpdate?.section;
   const presentedBody = updatedSection
@@ -56,7 +57,7 @@ export default function LongformArticle({ article: a }) {
     ? presentedBody.replace('divide monthly fixed costs and desired profit by the contribution from each appointment', 'divide monthly fixed costs and desired profit by the expected number of paid appointments')
     : presentedBody;
   const editorialExample = slug === latestBlogCredit.slug;
-  const hasIntroWidget = ['cash-flow-statement','how-to-analyze-financial-statements','marginal-cost','average-cost-per-unit','salon-booth-rent-vs-commission-owner','operating-cash-flow', 'master-budget', 'cost-drivers-small-business', 'job-order-costing', 'margin-vs-markup', 'calculate-contribution-margin', 'high-low-method', 'flexible-budget-variance-analysis', 'make-or-buy-decision', 'break-even-analysis-example'].includes(slug);
+  const hasIntroWidget = ['profitability-index','cash-flow-statement','how-to-analyze-financial-statements','marginal-cost','average-cost-per-unit','salon-booth-rent-vs-commission-owner','operating-cash-flow', 'master-budget', 'cost-drivers-small-business', 'job-order-costing', 'margin-vs-markup', 'calculate-contribution-margin', 'high-low-method', 'flexible-budget-variance-analysis', 'make-or-buy-decision', 'break-even-analysis-example'].includes(slug);
   const guideType = articleGuideType(a);
   useEffect(() => {
     if (!a) return;
@@ -85,7 +86,6 @@ export default function LongformArticle({ article: a }) {
     {a.answerHtml&&!growthUpdate?.replaceSummary&&<section className="article-summary" id={slug === "retail-break-even-analysis" ? "quick-answer" : undefined} dangerouslySetInnerHTML={{__html:presentClickAnswer(a)}} />}
     {slug==='working-capital-loans'&&<GrowthArticleUpdate slug={slug} update={growthUpdate}/>}
     {slug==='salon-booth-rent-vs-commission-owner'&&<SalonBoothComparison/>}
-    {slug==='operating-cash-flow'&&<OperatingCashFlowWidget/>}
     {slug==='margin-vs-markup'&&<><ReviewConnections kind="margin"/><MarginMarkupWidget/></>}
     {slug==='how-to-analyze-financial-statements'&&<Day2Review kind="analysis"/>}
     {slug==='cash-flow-statement'&&<><Day2Review kind="statement"/><CashBridgeWidget/></>}
@@ -99,6 +99,7 @@ export default function LongformArticle({ article: a }) {
     {slug==='flexible-budget-variance-analysis'&&<FlexibleBudgetWidget/>}
     {slug==='make-or-buy-decision'&&<MakeOrBuyWidget/>}
     {slug==='break-even-analysis-example'&&<BreakEvenChartWidget/>}
+    {ArticleWidget&&<ArticleWidget/>}
     <figure className="article-featured"><img src={a.image} {...responsiveFeatureProps(a.image)} alt={a.alt} width={blogImageDimensions[a.image]?.width || 1200} height={blogImageDimensions[a.image]?.height || 675} fetchPriority={hasIntroWidget?undefined:'high'} loading={hasIntroWidget?'lazy':undefined} decoding="async"/><figcaption>{a.imageCaption}</figcaption></figure>
     <WorkedPageReview review={a.workedReview} showDate={false}/>
     <div className="day1-markdown" dangerouslySetInnerHTML={{ __html: bodyHtml.replaceAll('support@mybreakeven.com','mybreakeven1@gmail.com') }} />

@@ -18,28 +18,33 @@ export const cleaningBenchmarks = {
 // Carpet cleaning price: rooms or square feet, plus stairs and add-ons, with a minimum job charge.
 // Optional job cost shows the cleaner's profit on the same quote.
 export function carpetCleaningPrice(input) {
-  const method = input.method === 'sqft' ? 'sqft' : 'rooms';
+  const method = ['sqft', 'rug'].includes(input.method) ? input.method : 'rooms';
+  const rug = method === 'rug';
   const rooms = num(input.rooms), roomPrice = num(input.roomPrice), sqft = num(input.sqft), sqftPrice = num(input.sqftPrice);
-  const steps = num(input.steps), stepPrice = num(input.stepPrice), stains = num(input.stains), stainPrice = num(input.stainPrice);
-  const protector = num(input.protector), upholstery = num(input.upholstery), upholsteryPrice = num(input.upholsteryPrice), minimum = num(input.minimum);
+  const rugLength = num(input.rugLength), rugWidth = num(input.rugWidth), rugPrice = num(input.rugPrice), rugPickup = num(input.rugPickup);
+  // A rug job has no stairs or upholstery and usually its own, lower minimum.
+  const steps = rug ? 0 : num(input.steps), stepPrice = num(input.stepPrice), stains = num(input.stains), stainPrice = num(input.stainPrice);
+  const protector = num(input.protector), upholstery = rug ? 0 : num(input.upholstery), upholsteryPrice = num(input.upholsteryPrice), minimum = num(rug ? input.rugMinimum : input.minimum);
   const laborHours = num(input.laborHours), laborRate = num(input.laborRate), supplies = num(input.supplies), overhead = num(input.overhead);
   const all = [steps, stepPrice, stains, stainPrice, protector, upholstery, upholsteryPrice, minimum, laborHours, laborRate, supplies, overhead];
-  const main = method === 'rooms' ? [rooms, roomPrice] : [sqft, sqftPrice];
+  const main = rug ? [rugLength, rugWidth, rugPrice, rugPickup] : method === 'rooms' ? [rooms, roomPrice] : [sqft, sqftPrice];
   if (bad(...all, ...main) || [...all, ...main].some(value => value < 0)) return {error:'Enter zero or more in every box.'};
-  const carpet = method === 'rooms' ? rooms * roomPrice : sqft * sqftPrice;
+  const area = rug ? rugLength * rugWidth : sqft;
+  const carpet = rug ? area * rugPrice : method === 'rooms' ? rooms * roomPrice : sqft * sqftPrice;
+  const pickup = rug ? rugPickup : 0;
   const stairs = steps * stepPrice;
   const stainTotal = stains * stainPrice;
   const upholsteryTotal = upholstery * upholsteryPrice;
-  const subtotal = carpet + stairs + stainTotal + protector + upholsteryTotal;
+  const subtotal = carpet + stairs + stainTotal + protector + upholsteryTotal + pickup;
   const minimumApplied = subtotal > 0 && subtotal < minimum;
   const price = subtotal === 0 ? 0 : Math.max(subtotal, minimum);
   const jobCost = laborHours * laborRate + supplies + overhead;
   const profit = price - jobCost;
   const margin = price > 0 ? profit / price : null;
   const perRoom = method === 'rooms' && rooms > 0 ? price / rooms : null;
-  const perSqFt = method === 'sqft' && sqft > 0 ? price / sqft : null;
+  const perSqFt = method !== 'rooms' && area > 0 ? price / area : null;
   const market = method === 'sqft' && sqft > 0 ? {low: sqft * carpetBenchmarks.perSqFtLow, high: sqft * carpetBenchmarks.perSqFtHigh} : null;
-  return {method, carpet, stairs, stainTotal, protector, upholsteryTotal, subtotal, minimumApplied, price, jobCost, profit, margin, perRoom, perSqFt, market};
+  return {method, area, carpet, pickup, stairs, stainTotal, protector, upholsteryTotal, subtotal, minimumApplied, price, jobCost, profit, margin, perRoom, perSqFt, market};
 }
 
 // Cleaning quote: square feet ÷ production rate gives labor hours. Costs ÷ (1 − target margin) gives the price.

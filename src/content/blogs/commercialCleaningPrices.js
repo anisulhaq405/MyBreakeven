@@ -1,12 +1,12 @@
 // Semrush Batch N1 (2026-12-11): owns "commercial cleaning prices" / "office cleaning cost" buyer intent.
 // The existing commercial-cleaning-contract-bid guide keeps "how to bid" intent for cleaning owners.
 const title = 'Commercial Cleaning Prices: Office Cleaning Cost per Sq Ft and per Hour';
-const description = 'Commercial cleaning prices: office cleaning cost per square foot, per hour and per visit, with a 5,000 sq ft example and a checklist for comparing quotes.';
+const description = 'Commercial cleaning price list: $0.09–$0.17 per sq ft a month, $20–$80 an hour and $70–$600 a visit for small offices. Janitorial pricing chart by office size.';
 export const commercialCleaningPricesGuide = {
   id:'commercial-cleaning-prices',
   slug:'commercial-cleaning-prices',
   title,
-  seoTitle:'Commercial Cleaning Prices: Per Sq Ft & Hour',
+  seoTitle:'Commercial Cleaning Prices & Janitorial Costs',
   description,
   metaDescription:description,
   primaryKeyword:'commercial cleaning prices',
@@ -14,16 +14,18 @@ export const commercialCleaningPricesGuide = {
   tags:['Commercial cleaning','Office cleaning cost','Janitorial pricing'],
   cluster:'cleaning',
   published:'2026-12-11',
-  modified:'2026-12-11',
+  modified:'2026-12-26',
   editorialStatus:'published',
   image:'/images/blog/commercial-cleaning-prices-20261211.webp',
   alt:'Commercial cleaning price card showing office rates per square foot, hourly rates and a 5,000 sq ft office example',
   imageCaption:'Price ranges from ISSA and HomeAdvisor. The 5,000 sq ft office is an illustrative example in USD.',
   sectionLinks:[
+    ['janitorial-pricing-chart','Janitorial pricing chart'],['small-office','Small office prices'],
     ['price-per-square-foot','Price per square foot'],['price-per-hour','Price per hour'],['price-per-visit','Price per visit'],
     ['office-example','5,000 sq ft example'],['price-factors','What changes the price'],['compare-quotes','Compare quotes'],
   ],
   faq:[
+    {q:'How much does it cost to clean a small office?',a:'A visit to an office of up to 1,000 sq ft usually costs $70–$250, according to HomeAdvisor. At $80 a visit once a week, that is about $320 a month. Cleaning every two weeks would be about $160 a month.'},
     {q:'How much does office cleaning cost per square foot?',a:'ISSA lists routine general office cleaning at $0.09–$0.17 per square foot per month. A 10,000 sq ft office would pay about $900–$1,700 a month on that basis. Small offices often pay more per square foot because travel and setup cost the same at any size.'},
     {q:'How much do commercial cleaners charge per hour?',a:'HomeAdvisor’s 2025 guide lists $20–$80 an hour for office cleaning. The low end is usually one cleaner. The high end is a crew or a company that supplies all products and equipment. Medical offices run $35–$80 an hour.'},
     {q:'How much does it cost to clean a 5,000 sq ft office?',a:'A routine visit usually costs $150–$600, based on HomeAdvisor’s range for 1,000–5,000 sq ft. In our example, weekly cleaning at $150 a visit comes to $600 a month, which is $0.12 per square foot per month.'},
@@ -33,6 +35,14 @@ export const commercialCleaningPricesGuide = {
   ],
   html:`
 <p><strong>Quick answer.</strong> Most offices pay <strong>$0.09–$0.17 per square foot per month</strong> for routine cleaning, according to <a href="https://www.issa.com/articles/commercial-cleaning-rates-per-square-foot/">ISSA</a>, the cleaning industry association. Hourly office cleaning runs <strong>$20–$80 an hour</strong>, and one visit for a 1,000–5,000 sq ft space usually costs <strong>$150–$600</strong>, according to <a href="https://homeadvisor.com/cost/cleaning-services/commercial-cleaning-rates">HomeAdvisor’s 2025 cost guide</a>. Example: a 5,000 sq ft office cleaned once a week costs about <strong>$150 a visit, or $600 a month</strong>.</p>
+<h2 id="janitorial-pricing-chart">Janitorial services pricing chart</h2>
+<p>Use this commercial cleaning price list to check a quote. The visit prices come from HomeAdvisor. The monthly column is our calculation for one visit a week (visit price × 4).</p>
+<div class="article-table-scroll" role="region" aria-label="Janitorial services prices by office size" tabindex="0"><table><caption>Janitorial services prices by office size</caption><thead><tr><th scope="col">Office size</th><th scope="col">Per visit</th><th scope="col">Per month, weekly visits</th></tr></thead><tbody><tr><th scope="row">Up to 1,000 sq ft</th><td>$70–$250</td><td>$280–$1,000</td></tr><tr><th scope="row">1,000–5,000 sq ft</th><td>$150–$600</td><td>$600–$2,400</td></tr><tr><th scope="row">5,000–20,000 sq ft</th><td>$400–$2,000</td><td>$1,600–$8,000</td></tr><tr><th scope="row">20,000+ sq ft</th><td>$1,000–$2,500+</td><td>$4,000–$10,000+</td></tr></tbody></table></div>
+<p><strong>Paying by the hour?</strong> Office cleaning runs $20–$80 an hour. <strong>Cleaning three or more times a week?</strong> Do not multiply the visit price. Ask for a monthly price per square foot instead, because frequent visits are shorter and cheaper. ISSA’s office range of $0.09–$0.17 works out to $900–$1,700 a month for 10,000 sq ft.</p>
+<h2 id="small-office">Small office cleaning prices</h2>
+<p>Small offices pay more per square foot, because travel and setup take the same time for a small job. Two examples at the lower end of HomeAdvisor’s ranges:</p>
+<ul><li><strong>1,000 sq ft office:</strong> $80 a visit. Weekly cleaning is 4 × $80 = <strong>$320 a month</strong>. Every two weeks is about $160.</li><li><strong>2,000 sq ft office:</strong> $150 a visit. Weekly cleaning is 4 × $150 = <strong>$600 a month</strong>. Every two weeks is about $300.</li></ul>
+<p>That is about $0.30 per square foot a month, higher than the $0.09–$0.17 that ISSA lists for routine office contracts. To pay less, clean every two weeks, or have staff empty bins and wipe the kitchen between visits.</p>
 <h2 id="price-per-square-foot">Commercial cleaning prices per square foot</h2>
 <p>Large contracts are priced per square foot per month. The formula is simple: <strong>monthly price ÷ cleanable square feet = price per square foot</strong>. ISSA gives this example: a 100,000 sq ft building paying $12,000 a month is paying $0.12 per square foot.</p>
 <div class="article-table-scroll" role="region" aria-label="Commercial cleaning rates per square foot" tabindex="0"><table><caption>Routine janitorial rates per square foot per month (ISSA, December 2025)</caption><thead><tr><th scope="col">Type of building</th><th scope="col">Price per sq ft per month</th></tr></thead><tbody><tr><th scope="row">General office</th><td>$0.09–$0.17</td></tr><tr><th scope="row">Medical and healthcare</th><td>$0.14–$0.29</td></tr><tr><th scope="row">Industrial and manufacturing</th><td>$0.08–$0.20</td></tr><tr><th scope="row">Retail</th><td>$0.07–$0.15</td></tr><tr><th scope="row">Schools</th><td>$0.07–$0.14</td></tr></tbody></table></div>

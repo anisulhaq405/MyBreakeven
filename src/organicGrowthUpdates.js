@@ -207,4 +207,5 @@ export const growthUpdates = {
 };
 for (const [slug, ctr] of Object.entries(ctrGrowthTitles)) Object.assign(growthUpdates[slug], ctr);
 
-export const expectedGrowthDate = (slug, currentDate) => (batchThreeBlogSlugs.has(slug) && batchThreeDate) || (batchTwoEditedGuideSlugs.has(slug) && batchTwoDate) || (batchOneRevisions[slug] && batchOneDate) || growthUpdates[slug]?.updated || (growthUpdates[slug] ? growthUpdateDate : currentDate);
+// A guide revised after the early-December batches carries its later review date.
+export const expectedGrowthDate = (slug, currentDate) => (growthUpdates[slug]?.updated > batchThreeDate && growthUpdates[slug].updated) || (batchThreeBlogSlugs.has(slug) && batchThreeDate) || (batchTwoEditedGuideSlugs.has(slug) && batchTwoDate) || (batchOneRevisions[slug] && batchOneDate) || growthUpdates[slug]?.updated || (growthUpdates[slug] ? growthUpdateDate : currentDate);

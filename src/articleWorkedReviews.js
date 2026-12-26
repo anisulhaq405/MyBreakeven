@@ -12,7 +12,7 @@ export const articleWorkedReviews = {
     links: [['Download the editable 12-month restaurant budget workbook','/downloads/restaurant-12-month-budget-template.xlsx'],['Review the budget-to-actual reconciliation','#restaurant-budget-exact-variance'],['Forecast cash by payment date','/calculators/cash-flow-forecast-template/']],
   },
   'blogs/break-even-analysis-example': {
-    updated: '2026-12-07',
+    updated: '2026-12-26',
     heading: 'Break-even analysis example before and after a cost increase',
     description: 'Follow a worked break-even analysis example with a graph, editable Excel template and scenarios for sales below target and rising unit costs.',
     answer: 'At a $40 selling price, $16 variable cost per sale and $12,000 monthly fixed costs, the business breaks even at 500 sales or $20,000 in revenue. Each sale contributes $24 toward fixed costs.',
@@ -24,7 +24,7 @@ export const articleWorkedReviews = {
     links: [['Open the interactive break-even graph','#break-even-chart-maker'],['Download the free Excel example','/downloads/break-even-analysis-example.xlsx'],['Check the units and revenue formulas','/blogs/break-even-formula-units-dollars/']],
   },
   'blogs/break-even-formula-units-dollars': {
-    updated: '2026-12-07',
+    updated: '2026-12-26',
     heading: 'Break-even formula in units and sales dollars',
     description: 'Use the break-even point formula in units and sales dollars. Follow a worked example that shows contribution margin, fractional units and when to round up.',
     answer: 'Break-even units equal fixed costs divided by contribution per unit. Break-even sales revenue equals fixed costs divided by the contribution margin ratio. Both formulas require a positive contribution margin.',

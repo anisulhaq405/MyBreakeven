@@ -22,6 +22,7 @@ import {topicFeatureImageFor, withTopicFeatureImage} from './topicFeatureImages.
 import {gscWeakTools, applyGscWeakTool} from './gscWeakPages20261215.js';
 import {gscUntouchedTools, applyGscUntouchedTool} from './gscUntouchedPages20261218.js';
 import {gscOldPagesTools, applyGscOldPagesTool} from './gscOldPages20261219.js';
+import {gscFastRankTools, applyGscFastRankTool} from './gscFastRank20261226.js';
 import {internalToolNoteFixes, removeInternalToolNote} from './content/blogs/internalNotes20261222.js';
 import {repeatedTextTools, applyRepeatedTextReview} from './repeatedTextReview20261222.js';
 import {reviewFoodPeriod} from './foodPeriodReview.js';
@@ -104,6 +105,8 @@ for (const slug of Object.keys(gscWeakTools)) freeTools[slug]=applyGscWeakTool(s
 for (const slug of Object.keys(gscUntouchedTools)) freeTools[slug]=applyGscUntouchedTool(slug,freeTools[slug]);
 // December 19, 2026: pages older than November 20 with low positions and no change since then.
 for (const slug of Object.keys(gscOldPagesTools)) freeTools[slug]=applyGscOldPagesTool(slug,freeTools[slug]);
+// December 26, 2026: APR to APY and rug cleaning searches these two calculators did not answer.
+for (const slug of Object.keys(gscFastRankTools)) freeTools[slug]=applyGscFastRankTool(slug,freeTools[slug]);
 // December 22, 2026: the ratio word problems guide was merged into the missing values guide.
 freeTools['equivalent-ratio-calculator']=registerToolOriginal({...freeTools['equivalent-ratio-calculator'],related:mergedRatioToolLinks(freeTools['equivalent-ratio-calculator'].related)},freeTools['equivalent-ratio-calculator']);
 // December 22, 2026: bakers can go from ingredient cost to a full cake price.
