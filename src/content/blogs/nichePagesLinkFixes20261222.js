@@ -6,6 +6,8 @@ const vending = '/calculators/vending-machine-profit-calculator/';
 const cake = '/calculators/cake-pricing-calculator/';
 const cleaningPnl = '/resources/cleaning-business-profit-and-loss-template/';
 export const nichePagesLinkFixes = {
+  // December 27, 2026: part-period pay is a calculation, so the paycheck guide links to the proration calculator.
+  'gross-pay-vs-net-pay': [link('<h2 id="annualization">', 'Started or left in the middle of a pay period? Work out the partial paycheck with the <a href="/calculators/proration-calculator/">proration calculator</a>.')],
   'car-detailing-prices-list': [link('<h2 id="four-variables-that-move-the-service-price">', `Get a price for sedans, SUVs, trucks and minivans from your own costs with the <a href="${detailing}">car detailing price calculator</a>.`)],
   'is-mobile-detailing-profitable': [link('<h2>Common mistakes</h2>', `Check if today’s price pays you with the <a href="${detailing}">car detailing price calculator</a>.`)],
   'paint-correction-labor-hours-pricing': [link('<h2 id="where-correction-quotes-lose-money">', `For a standard interior, exterior or full detail, use the <a href="${detailing}">car detailing price calculator</a>.`)],

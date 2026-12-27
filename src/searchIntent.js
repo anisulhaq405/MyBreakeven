@@ -30,6 +30,8 @@ export const decisionIntent = [
   ["janitorial-bid-calculator", "whole-building janitorial bid by area, restroom fixture and visits per week", ["commercial-cleaning-contract-bid","commercial-cleaning-prices"]],
   ["break-even-chart-maker", "draw, read and download a break-even chart or graph", ["break-even-analysis-example"]],
   ["food-truck-catering-price-calculator", "food truck owner catering quote per guest, minimum and deposit", ["food-truck-catering-pricing"]],
+  ["fixed-cost-calculator", "total fixed cost and fixed cost per unit from bills, total cost or two months", ["fixed-vs-variable-costs","high-low-method"]],
+  ["proration-calculator", "prorated bill, subscription change and partial paycheck by days", ["gross-pay-vs-net-pay"]],
   ["variable-cost-calculator", "total and average variable cost and average fixed cost", ["fixed-vs-variable-costs","marginal-cost"]],
   ["payback-period-calculator", "simple and discounted payback period", ["payback-period","capital-budgeting"]],
   ["business-loan-calculator", "Fixed-rate business term loan payments and costs", ["business-plan-for-business-loan"]],

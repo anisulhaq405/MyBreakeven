@@ -33,6 +33,8 @@ const tools = {
   "/calculators/janitorial-bid-calculator": "src/routes/ProfitToolRoute.jsx",
   "/calculators/break-even-chart-maker": "src/routes/ProfitToolRoute.jsx",
   "/calculators/food-truck-catering-price-calculator": "src/routes/ProfitToolRoute.jsx",
+  "/calculators/fixed-cost-calculator": "src/routes/ProfitToolRoute.jsx",
+  "/calculators/proration-calculator": "src/routes/ProfitToolRoute.jsx",
   "/calculators/etsy-fee-calculator": "src/routes/MarketplaceToolRoute.jsx",
   "/calculators/ebay-fee-calculator": "src/routes/MarketplaceToolRoute.jsx",
   "/calculators/mortgage-calculator":"src/routes/MortgageToolRoute.jsx",

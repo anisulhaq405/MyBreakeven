@@ -89,7 +89,7 @@ export const semrushBatch3Tools = {
         'Prorated rent means paying only for the days you live in the property during a partial month. Find a daily rate, then multiply it by the days you are charged for.',
         'Example: rent is $1,500 a month and you move in on April 20. April has 30 days, so the daily rate is $1,500 ÷ 30 = $50. You are charged for April 20 to 30, which is 11 days, so prorated rent is 11 × $50 = $550.',
         'Some leases use a yearly daily rate instead: $1,500 × 12 ÷ 365 = $49.32 a day, or $542.47 for the same 11 days. Your lease decides which method applies, so check it before paying.',
-      ]},
+      ], links: [{href: '/calculators/proration-calculator/', label: 'Prorate a bill, subscription or salary'}]},
     ],
     faq: [
       ['How does prorated rent work?', 'You pay a daily rate only for the days you are charged in a partial month. Monthly rent ÷ days in the month × days charged. For $1,500 rent and 11 days in a 30-day month, that is $550.'],
