@@ -62,4 +62,6 @@ export const calculatorAside = {
   'janitorial-bid-calculator': at('row'),
   'break-even-chart-maker': at('left'),
   'food-truck-catering-price-calculator': at('right'),
+  'fixed-cost-calculator': at('right'),
+  'proration-calculator': at('left'),
 };

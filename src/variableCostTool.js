@@ -58,6 +58,7 @@ export const variableCostTools = {
       ['OpenStax Principles of Economics 3e: costs in the short run','https://openstax.org/books/principles-economics-3e/pages/7-3-costs-in-the-short-run'],
     ],
     related:[
+      ['Add up your bills with the fixed cost calculator','/calculators/fixed-cost-calculator/'],
       ['Find the cost of one more unit (marginal cost)','/blogs/marginal-cost/'],
       ['Calculate contribution margin and break-even','/calculators/contribution-margin-calculator/'],
       ['Work out average cost per unit','/blogs/average-cost-per-unit/'],

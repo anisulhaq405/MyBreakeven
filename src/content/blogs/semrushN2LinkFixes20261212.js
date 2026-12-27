@@ -2,7 +2,7 @@
 // calculator and guides, so every new page is reachable from its cluster.
 const link = (anchor, html) => [anchor, `<p class="guide-tool-link"><strong>Related:</strong> ${html}</p>` + anchor];
 export const semrushN2LinkFixes = {
-  'fixed-vs-variable-costs': [link('<h2 id="gsc-next-fixed-vs-variable-costs">', 'Work out total variable cost, average variable cost and average fixed cost with your own numbers in the <a href="/calculators/variable-cost-calculator/">variable cost calculator</a>.')],
+  'fixed-vs-variable-costs': [link('<h2 id="gsc-next-fixed-vs-variable-costs">', 'Work out total variable cost, average variable cost and average fixed cost with your own numbers in the <a href="/calculators/variable-cost-calculator/">variable cost calculator</a>. To add up your bills and get fixed cost per unit, use the <a href="/calculators/fixed-cost-calculator/">fixed cost calculator</a>.')],
   'average-cost-per-unit': [link('<h2 id="sources">Sources and scope</h2>', 'Split cost per unit into average variable cost and average fixed cost with the <a href="/calculators/variable-cost-calculator/">variable cost calculator</a>.')],
   'marginal-cost': [link('<h2 id="sources">Sources and scope</h2>', 'Compare the cost of the next unit with what it brings in: <a href="/blogs/marginal-benefit/">how to calculate marginal benefit</a>. For total and average variable cost, use the <a href="/calculators/variable-cost-calculator/">variable cost calculator</a>.')],
   'how-much-does-it-cost-to-start-a-cleaning-business': [link('<h2>Common mistakes</h2>', 'Ready to launch? Follow <a href="/blogs/how-to-start-a-cleaning-business/">how to start a cleaning business in 10 steps</a>.')],
