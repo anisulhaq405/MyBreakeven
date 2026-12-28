@@ -38,6 +38,6 @@ export const foodTruckTools = {
       ['Does the event result include owner pay?', 'Event-only contribution covers the event’s entered day costs. Enter additional monthly owner pay once in the monthly planning target, unless the same compensation has already been included in day labor or variable costs.'],
     ],
     sources: [['SBA break-even formula','https://www.sba.gov/business-guide/plan-your-business/calculate-your-startup-costs/break-even-point']],
-    related: [['Restaurant break-even calculator','/calculators/restaurant-break-even-calculator/'],['Work out ingredient cost per portion','/calculators/recipe-cost-calculator/'],['Estimate the cash needed to launch','/calculators/business-startup-cost-calculator/']],
+    related: [['Restaurant break-even calculator','/calculators/restaurant-break-even-calculator/'],['Work out ingredient cost per portion','/calculators/recipe-cost-calculator/'],['Estimate the cash needed to launch','/calculators/business-startup-cost-calculator/'],['Price a food truck catering event','/calculators/food-truck-catering-price-calculator/']],
   },
 };

@@ -1,5 +1,7 @@
 // Semrush Batch N1 (2026-12-11): owns "commercial cleaning prices" / "office cleaning cost" buyer intent.
 // The existing commercial-cleaning-contract-bid guide keeps "how to bid" intent for cleaning owners.
+import {stateRowsHtml, stateExample} from './cleaningStateCosts.js';
+
 const title = 'Commercial Cleaning Prices: Office Cleaning Cost per Sq Ft and per Hour';
 const description = 'Commercial cleaning price list: $0.09–$0.17 per sq ft a month, $20–$80 an hour and $70–$600 a visit for small offices. Janitorial pricing chart by office size.';
 export const commercialCleaningPricesGuide = {
@@ -14,14 +16,14 @@ export const commercialCleaningPricesGuide = {
   tags:['Commercial cleaning','Office cleaning cost','Janitorial pricing'],
   cluster:'cleaning',
   published:'2026-12-11',
-  modified:'2026-12-26',
+  modified:'2026-12-28',
   editorialStatus:'published',
   image:'/images/blog/commercial-cleaning-prices-20261211.webp',
   alt:'Commercial cleaning price card showing office rates per square foot, hourly rates and a 5,000 sq ft office example',
   imageCaption:'Price ranges from ISSA and HomeAdvisor. The 5,000 sq ft office is an illustrative example in USD.',
   sectionLinks:[
     ['janitorial-pricing-chart','Janitorial pricing chart'],['small-office','Small office prices'],
-    ['price-per-square-foot','Price per square foot'],['price-per-hour','Price per hour'],['price-per-visit','Price per visit'],
+    ['price-per-square-foot','Price per square foot'],['price-per-hour','Price per hour'],['by-state','Cost by state'],['price-per-visit','Price per visit'],
     ['office-example','5,000 sq ft example'],['price-factors','What changes the price'],['compare-quotes','Compare quotes'],
   ],
   faq:[
@@ -52,6 +54,11 @@ export const commercialCleaningPricesGuide = {
 <p>Smaller jobs are often priced by the hour. HomeAdvisor’s 2025 guide lists these hourly rates:</p>
 <ul><li><strong>Office cleaning:</strong> $20–$80 an hour. One cleaner is at the low end. A crew is at the high end.</li><li><strong>Medical office:</strong> $35–$80 an hour.</li><li><strong>Retail store:</strong> $20–$50 an hour.</li><li><strong>Post-construction cleanup:</strong> $30–$50 an hour.</li></ul>
 <p>Why is the rate higher than a cleaner’s wage? The <a href="https://www.bls.gov/ooh/building-and-grounds-cleaning/janitors-and-building-cleaners.htm">U.S. Bureau of Labor Statistics</a> lists a median wage of $17.71 an hour for janitors and building cleaners (May 2025). The company’s price also has to pay payroll taxes, insurance, supplies, equipment, travel, supervision and a profit. HomeAdvisor suggests hourly pricing for one or two cleanings a week and per-square-foot pricing for three or more.</p>
+<h2 id="by-state">Commercial cleaning cost by state</h2>
+<p>Wages are the biggest single cost in this job, so prices change by state. This table estimates the monthly price for the same job in every state: a 5,000 sq ft office, cleaned once a week, 2.5 hours a visit. At the US median wage of $17.71 an hour, the estimate is about <strong>${stateExample('US').price} a month</strong>. It runs from ${stateExample('Mississippi').price} in Mississippi to ${stateExample('Massachusetts').price} in Massachusetts.</p>
+<div class="article-table-scroll" role="region" aria-label="Estimated commercial cleaning cost by state" tabindex="0"><table><caption>Estimated monthly cost to clean a 5,000 sq ft office once a week, by state</caption><thead><tr><th scope="col">State</th><th scope="col">Median janitor wage per hour</th><th scope="col">Cleaning company’s cost per month</th><th scope="col">Price per month with 25% profit margin</th><th scope="col">Price per sq ft per month</th></tr></thead><tbody>${stateRowsHtml}</tbody></table></div>
+<p><strong>How we worked it out.</strong> Wages are the May 2025 median for janitors and cleaners from the <a href="https://www.bls.gov/oes/2025/may/oessrcst.htm">U.S. Bureau of Labor Statistics</a>. We add 15% for payroll taxes and workers’ compensation, which is our assumption. Then we add $50 a visit for supplies ($10), travel ($10) and overhead ($30), and multiply by 4 visits. Dividing that cost by 0.75 gives the price with a 25% profit margin.</p>
+<p>These are estimates from wages, not a survey of real quotes. Rent, insurance and wages in a big city can push the price higher than the state figure. The worked example below uses a rounded $25 an hour for labor, so its price is a little higher.</p>
 <h2 id="price-per-visit">Commercial cleaning cost per visit by building size</h2>
 <div class="article-table-scroll" role="region" aria-label="Commercial cleaning cost per visit" tabindex="0"><table><caption>Typical price per visit (HomeAdvisor, 2025)</caption><thead><tr><th scope="col">Building size</th><th scope="col">Price per visit</th></tr></thead><tbody><tr><th scope="row">Up to 1,000 sq ft</th><td>$70–$250</td></tr><tr><th scope="row">1,000–5,000 sq ft</th><td>$150–$600</td></tr><tr><th scope="row">5,000–20,000 sq ft</th><td>$400–$2,000</td></tr><tr><th scope="row">20,000+ sq ft</th><td>$1,000–$2,500+</td></tr></tbody></table></div>
 <p>HomeAdvisor’s average is about $390 a visit. Extras are added on top. For example, interior windows run $2–$10 per window and upholstery $25–$55 per item.</p>
@@ -64,5 +71,5 @@ export const commercialCleaningPricesGuide = {
 <h2 id="compare-quotes">How to compare commercial cleaning quotes</h2>
 <p>A low price is only a good deal if the work is the same. Ask every company to quote the same scope, then check:</p>
 <ol><li><strong>Scope of work:</strong> a written task list for each area and how often each task is done.</li><li><strong>Price basis:</strong> per visit, per month or per hour, and what is extra.</li><li><strong>Insurance:</strong> general liability insurance and, if staff are employed, workers’ compensation.</li><li><strong>Staff and checks:</strong> who will clean, how they are screened and who inspects the work.</li><li><strong>Contract terms:</strong> length, notice period and how price increases are handled.</li></ol>
-<p>Run a cleaning company? Use the <a href="/blogs/commercial-cleaning-contract-bid/">guide to bidding a commercial cleaning contract</a> to build your own bid, the <a href="/calculators/cleaning-contract-profit-calculator/">cleaning contract profit calculator</a> to check the margin, and the <a href="/blogs/commercial-cleaning-contract-price-increase/">contract price increase guide</a> when costs rise.</p>`,
+<p>Run a cleaning company? Get a monthly price from the <a href="/calculators/janitorial-bid-calculator/">janitorial bid calculator</a>. Then use the <a href="/blogs/commercial-cleaning-contract-bid/">guide to bidding a commercial cleaning contract</a> to build your own bid, the <a href="/calculators/cleaning-contract-profit-calculator/">cleaning contract profit calculator</a> to check the margin, and the <a href="/blogs/commercial-cleaning-contract-price-increase/">contract price increase guide</a> when costs rise.</p>`,
 };
