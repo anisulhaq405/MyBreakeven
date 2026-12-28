@@ -1,3 +1,4 @@
+import {authorityToolLinks} from './content/blogs/authorityLinks20261228.js';
 import {mergedRatioToolLinks} from './content/blogs/retiredGuides.js';
 import {yoyTools} from './yoyTool.js';
 import {fundingTools} from "./fundingTools.js";
@@ -112,6 +113,8 @@ for (const slug of Object.keys(gscFastRankTools)) freeTools[slug]=applyGscFastRa
 freeTools['equivalent-ratio-calculator']=registerToolOriginal({...freeTools['equivalent-ratio-calculator'],related:mergedRatioToolLinks(freeTools['equivalent-ratio-calculator'].related)},freeTools['equivalent-ratio-calculator']);
 // December 22, 2026: bakers can go from ingredient cost to a full cake price.
 freeTools['recipe-cost-calculator']=registerToolOriginal({...freeTools['recipe-cost-calculator'],related:[...(freeTools['recipe-cost-calculator'].related||[]),['Price a finished cake with your hours and servings','/calculators/cake-pricing-calculator/']]},freeTools['recipe-cost-calculator']);
+// December 28, 2026: point three calculators to newer calculators for the same business.
+for (const [slug, related] of Object.entries(authorityToolLinks)) freeTools[slug]=registerToolOriginal({...freeTools[slug],related:[...(freeTools[slug].related||[]),related]},freeTools[slug]);
 
 // December 15, 2026: each calculator in the topic-image batch shows its own worked example as the featured image.
 for (const [slug, tool] of Object.entries(freeTools)) {

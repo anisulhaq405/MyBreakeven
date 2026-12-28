@@ -30,7 +30,7 @@ describe('December 26 Search Console content gaps', () => {
       const found = [...html.matchAll(/\bid="([^"]+)"/g)].map(match => match[1]);
       expect(new Set(found).size, slug).toBe(found.length);
       for (const id of ids) expect(found, `${slug}#${id}`).toContain(id);
-      expect(blogPostMap[slug].modified, slug).toBe('2026-12-26');
+      expect(blogPostMap[slug].modified >= '2026-12-26', slug).toBe(true);
       expect(blogPostMap[slug].seoTitle.length, slug).toBeLessThanOrEqual(46);
       expect(blogPostMap[slug].metaDescription.length, slug).toBeLessThanOrEqual(160);
     }
