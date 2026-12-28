@@ -8,7 +8,7 @@ export const homeCalculatorGroups = [
   ['Food & recipes', ['recipe-cost-calculator', 'food-cost-calculator', 'menu-pricing-calculator', 'cake-pricing-calculator', 'food-truck-break-even-calculator', 'food-truck-catering-price-calculator']],
   ['Cash flow, costs & staff', ['net-cash-flow-calculator', 'cash-flow-forecast-template', 'cash-runway-calculator', 'business-startup-cost-calculator', 'business-expense-calculator', 'employee-cost-calculator', 'prorated-rent-calculator', 'proration-calculator']],
   ['Loans & borrowing', ['business-loan-calculator', 'business-line-of-credit-calculator', 'commercial-real-estate-loan-calculator', 'mortgage-calculator', 'refinance-calculator', 'debt-to-income-calculator']],
-  ['Business analysis', ['business-roi-calculator', 'payback-period-calculator', 'ebitda-calculator', 'financial-ratios-calculator', 'business-depreciation-calculator', 'year-over-year-growth-calculator', 'equivalent-ratio-calculator']],
+  ['Business analysis', ['small-business-benchmark-calculator', 'business-roi-calculator', 'payback-period-calculator', 'ebitda-calculator', 'financial-ratios-calculator', 'business-depreciation-calculator', 'year-over-year-growth-calculator', 'equivalent-ratio-calculator']],
   ['Savings & investing', ['apy-calculator', 'cd-calculator', 'future-value-calculator', 'fire-calculator', 'coast-fire-calculator']],
 ];
 

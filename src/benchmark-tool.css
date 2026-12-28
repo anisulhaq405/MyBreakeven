@@ -1,0 +1,13 @@
+.profit-tool .benchmark-hint{margin:4px 0 10px;font-size:15px;line-height:1.5;color:#526274}
+.profit-tool .benchmark-lines{list-style:none;margin:10px 0 0;padding:0}
+.profit-tool .benchmark-lines li{padding:12px 0;border-bottom:1px solid var(--marketplace-border)}
+.profit-tool .benchmark-lines p{display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 12px;margin:0 0 6px;line-height:1.4}
+.profit-tool .benchmark-lines abbr{text-decoration:none}
+.profit-tool .benchmark-bar{display:grid;grid-template-columns:minmax(0,1fr) 112px;align-items:center;gap:10px;font-size:14px;line-height:1.5}
+.profit-tool .benchmark-bar i{display:block;height:10px;border-radius:5px;background:#eef2f6;overflow:hidden}
+.profit-tool .benchmark-bar b{display:block;height:100%;border-radius:5px;background:#94a3b8}
+.profit-tool .benchmark-bar.is-you b{background:var(--tool-accent)}
+.profit-tool .benchmark-bar.is-you span{font-weight:700}
+.profit-tool .benchmark-first{margin:10px 0;padding-left:22px}
+.profit-tool .benchmark-first li{margin-bottom:12px}
+.profit-tool .benchmark-first p{margin:4px 0 0;line-height:1.6}
