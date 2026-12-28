@@ -19,6 +19,7 @@ import {gscInternalLinkFixes} from './gscInternalLinks20261216.js';
 import {untouchedPagesGuideReview, untouchedPagesGuideLinkFixes} from './untouchedPagesReview20261218.js';
 import {oldPagesGuideReview, oldPagesGuideLinkFixes} from './oldPagesReview20261219.js';
 import {gscFastRankGuideReview, gscFastRankLinkFixes} from './gscFastRank20261226.js';
+import {authorityLinkFixes} from './authorityLinks20261228.js';
 import {ratioGuideMergeReview, ratioGuideMergeLinkFixes} from './ratioGuideMerge20261222.js';
 import {malaysiaCaseStudyReview, malaysiaCaseStudyLinkFixes} from './malaysiaCaseStudy20261222.js';
 import {nichePagesLinkFixes} from './nichePagesLinkFixes20261222.js';
@@ -234,7 +235,7 @@ export const ctrLinkFixes = {
 };
 
 // December 10, 2026 on-page review: plain-language headings, added after any earlier fixes.
-for (const [slug, fixes] of [...Object.entries(onPageHeadingFixes), ...Object.entries(industrySourceFixes), ...Object.entries(semrushBatch1LinkFixes), ...Object.entries(semrushBatch2LinkFixes), ...Object.entries(semrushBatch3LinkFixes), ...Object.entries(semrushN1LinkFixes), ...Object.entries(semrushBatch4LinkFixes), ...Object.entries(semrushN2LinkFixes), ...Object.entries(semrushN3LinkFixes), ...Object.entries(semrushN4LinkFixes), ...Object.entries(gscWeakPagesGuideLinkFixes), ...Object.entries(gscInternalLinkFixes), ...Object.entries(untouchedPagesGuideLinkFixes), ...Object.entries(oldPagesGuideLinkFixes), ...Object.entries(malaysiaCaseStudyLinkFixes), ...Object.entries(ratioGuideMergeLinkFixes), ...Object.entries(nichePagesLinkFixes), ...Object.entries(gscFastRankLinkFixes)]) ctrLinkFixes[slug] = [...(ctrLinkFixes[slug] || []), ...fixes];
+for (const [slug, fixes] of [...Object.entries(onPageHeadingFixes), ...Object.entries(industrySourceFixes), ...Object.entries(semrushBatch1LinkFixes), ...Object.entries(semrushBatch2LinkFixes), ...Object.entries(semrushBatch3LinkFixes), ...Object.entries(semrushN1LinkFixes), ...Object.entries(semrushBatch4LinkFixes), ...Object.entries(semrushN2LinkFixes), ...Object.entries(semrushN3LinkFixes), ...Object.entries(semrushN4LinkFixes), ...Object.entries(gscWeakPagesGuideLinkFixes), ...Object.entries(gscInternalLinkFixes), ...Object.entries(untouchedPagesGuideLinkFixes), ...Object.entries(oldPagesGuideLinkFixes), ...Object.entries(malaysiaCaseStudyLinkFixes), ...Object.entries(ratioGuideMergeLinkFixes), ...Object.entries(nichePagesLinkFixes), ...Object.entries(gscFastRankLinkFixes), ...Object.entries(authorityLinkFixes)]) ctrLinkFixes[slug] = [...(ctrLinkFixes[slug] || []), ...fixes];
 
 export function applyCtrReview(post) {
   const reviewed = removeInternalNotes(applyReviewFields(post));
