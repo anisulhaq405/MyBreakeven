@@ -388,14 +388,16 @@ function VariableCostResults({r}) {
 const inputs = {contribution:ContributionInputs, markup:MarkupInputs, codb:CodbInputs, tiktok:TiktokInputs, shopify:ShopifyInputs, carpet:CarpetInputs, variableCost:VariableCostInputs, ...nicheInputs, ...sellerMakerInputs, ...bidChartCateringInputs, ...fixedProrationInputs};
 const results = {contribution:ContributionResults, markup:MarkupResults, codb:CodbResults, tiktok:TiktokResults, shopify:ShopifyResults, salesMix:SalesMixResults, payback:PaybackResults, carpet:CarpetResults, cleaningQuote:CleaningQuoteResults, variableCost:VariableCostResults, ...nicheResults, ...sellerMakerResults, ...bidChartCateringResults, ...fixedProrationResults};
 
-export default function ProfitToolCalculator({tool, slug}) {
+// A kit brings its own form, engine and results, for a tool with data that other calculators should not load.
+export default function ProfitToolCalculator({tool, slug, kit}) {
   const kind = tool.kind;
-  const [values, setValues] = useState(profitToolDefaults[kind]);
-  const result = useMemo(() => calculators[kind](values), [kind, values]);
+  const defaults = kit?.defaults ?? profitToolDefaults[kind], calculate = kit?.calculate ?? calculators[kind];
+  const [values, setValues] = useState(defaults);
+  const result = useMemo(() => calculate(values), [calculate, values]);
   const set = (key, value) => setValues(previous => ({...previous, [key]: value}));
-  const Inputs = inputs[kind];
-  const Output = results[kind];
-  const [inputTitle, resultTitle] = panelTitles[kind];
+  const Inputs = kit?.Inputs ?? inputs[kind];
+  const Output = kit?.Output ?? results[kind];
+  const [inputTitle, resultTitle] = kit?.titles ?? panelTitles[kind];
   return <div className="free-tool-page marketplace-tool profit-tool" style={tool.theme}>
     <div className="tool-wrap">
       <nav className="tool-breadcrumb" aria-label="Breadcrumb"><a href="/tools/">Free business calculators</a></nav>
@@ -410,7 +412,7 @@ export default function ProfitToolCalculator({tool, slug}) {
         <section className="tool-panel" aria-labelledby="profit-tool-input-title">
           <h2 id="profit-tool-input-title">{inputTitle}</h2>
           {kind === 'salesMix' || kind === 'payback' || kind === 'cleaningQuote' ? React.createElement(kind === 'salesMix' ? SalesMixInputs : kind === 'payback' ? PaybackInputs : CleaningQuoteInputs, {values, setValues}) : <Inputs values={values} set={set}/>}
-          <button type="button" onClick={() => setValues(profitToolDefaults[kind])}>Reset example</button>
+          <button type="button" onClick={() => setValues(defaults)}>Reset example</button>
         </section>
         <section className="tool-panel" aria-labelledby="profit-tool-result-title">
           <h2 id="profit-tool-result-title">{resultTitle}</h2>

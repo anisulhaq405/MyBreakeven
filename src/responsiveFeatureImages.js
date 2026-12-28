@@ -53,6 +53,7 @@ for (const name of ['car-detailing-price-calculator','vending-machine-profit-cal
 for (const name of ['poshmark-fee-calculator','mercari-fee-calculator','candle-pricing-calculator','dog-grooming-pricing-calculator']) optimized.add(`${name}-20261223.webp`);
 // December 24, 2026 janitorial bid, chart maker and food truck catering calculators.
 for (const name of ['janitorial-bid-calculator','break-even-chart-maker','food-truck-catering-price-calculator']) optimized.add(`${name}-20261224.webp`);
+optimized.add('small-business-benchmark-calculator-20261228.webp');
 // December 27, 2026 fixed cost and proration calculators.
 for (const name of ['fixed-cost-calculator','proration-calculator']) optimized.add(`${name}-20261227.webp`);
 optimized.add('restaurant-cash-flow-forecast-editorial.webp');
