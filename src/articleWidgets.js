@@ -1,6 +1,7 @@
 // Widgets used by one guide only. They load with that guide, so other guides do not download them.
 const loaders = {
   'operating-cash-flow': () => import('./OperatingCashFlowWidget.jsx'),
+  'whatnot-seller-fees': () => import('./WhatnotFeeWidget.jsx'),
   'profitability-index': () => import('./ProfitabilityIndexWidget.jsx'),
 };
 const loaded = new Map();

@@ -2,14 +2,14 @@
 // Fee schedule from Whatnot's US help article (dated 9 December 2026) and whatnot.com/seller/fees.
 // Other marketplace fee pages (ebay-fee-calculator, etsy-fee-calculator, tiktok-shop-fee-calculator) keep their own platforms.
 const title = 'Whatnot Seller Fees: How Much Does Whatnot Take?';
-const description = 'Whatnot seller fees explained: 8% commission, 2.9% + $0.30 processing, lower tiers for bigger sellers, a worked $50 sale and the price you need to profit.';
+const description = 'Whatnot takes 8% commission plus 2.9% + $0.30 per order in the US. Use the free Whatnot fee calculator to see your profit, break-even bid and lower tiers.';
 const help = 'https://help.whatnot.com/hc/en-us/articles/4847069165965-Whatnot-s-Selling-and-Processing-Fees';
 const feesPage = 'https://www.whatnot.com/seller/fees';
 export const whatnotSellerFeesGuide = {
   id:'whatnot-seller-fees',
   slug:'whatnot-seller-fees',
   title,
-  seoTitle:'Whatnot Seller Fees: How Much Whatnot Takes',
+  seoTitle:'How Much Does Whatnot Take? Fees + Calculator',
   description,
   metaDescription:description,
   primaryKeyword:'whatnot seller fees',
@@ -17,7 +17,7 @@ export const whatnotSellerFeesGuide = {
   tags:['Whatnot fees','Marketplace fees','Reseller profit'],
   cluster:'ecommerce',
   published:'2026-12-20',
-  modified:'2026-12-20',
+  modified:'2026-12-29',
   editorialStatus:'published',
   image:'/images/blog/whatnot-seller-fees-20261220.webp',
   alt:'Whatnot seller fee card showing an 8% commission plus 2.9% and $0.30 processing, and $6.10 total fees on a $50 sale with $8 shipping and $4 tax',
@@ -25,11 +25,12 @@ export const whatnotSellerFeesGuide = {
   answerTitle:'Quick answer',
   answerHtml:`<h2 id="answer-summary">How much does Whatnot take from sellers?</h2><p>In the US, Whatnot charges a <strong>commission of 8%</strong> on the item price for most categories (<strong>4% for coins</strong>), plus a <strong>payment processing fee of 2.9% + $0.30</strong> per order, according to <a href="${help}">Whatnot’s fee schedule</a> (December 2026). The commission falls to as low as 4% for sellers with higher four-week sales.</p><p>On a <strong>$50 item</strong> with $8 shipping and $4 tax paid by the buyer, the fees come to about <strong>$6.10</strong>, or roughly 12% of the item price.</p>`,
   sectionLinks:[
-    ['fee-schedule','Fee schedule'],['seller-tiers','Seller tiers'],['fee-example','$50 sale example'],
+    ['whatnot-fee-calculator','Fee calculator'],['fee-schedule','Fee schedule'],['seller-tiers','Seller tiers'],['fee-example','$50 sale example'],
     ['price-to-profit','Price to make a profit'],['lower-fees','Ways to keep more'],
   ],
   faq:[
     {q:'What percentage does Whatnot take?',a:'For most US categories Whatnot takes an 8% commission on the item price, plus 2.9% + $0.30 per order for payment processing. Coins have a 4% commission. Bigger sellers move to lower commission tiers.'},
+    {q:'How do I use the Whatnot fee calculator?',a:'Pick your category and your sales over the last four weeks, then enter the sale price, the shipping and tax the buyer pays, and what the item cost you. You get the fees, your profit and the lowest price that does not lose money.'},
     {q:'Does Whatnot charge fees on shipping?',a:'The commission does not include shipping or tax paid by the buyer. The 2.9% + $0.30 processing fee is charged on the total the buyer pays, which includes the item price, buyer-paid shipping and tax.'},
     {q:'How do Whatnot seller tiers work?',a:'Your tier is based on your total sales across all categories over a four-week period, and it resets every four weeks. In the Other category, the rate drops from 8% under $15,000 to 7%, 6.5%, 5.5% and then 4% at $100,000 or more.'},
     {q:'How much do I keep from a $50 sale on Whatnot?',a:'With $8 shipping and $4 tax paid by the buyer, the commission is $4.00 and processing is about $2.10, so fees total about $6.10. You keep about $43.90 from the item price before your item cost.'},
@@ -51,7 +52,7 @@ export const whatnotSellerFeesGuide = {
 <h2 id="price-to-profit">What price do you need to make a profit?</h2>
 <p>Ignoring shipping and tax, at the 8% standard rate the fees take 8% + 2.9% = 10.9% of the price, plus $0.30. So:</p>
 <p><strong>Price needed = (item cost + profit you want + $0.30) ÷ 0.891</strong></p>
-<p>Example: an item that cost you $20, where you want $10 profit, needs a price of ($20 + $10 + $0.30) ÷ 0.891 = <strong>about $34.01</strong>. Buyer-paid shipping and tax add a little more processing fee, so round up.</p>
+<p>Example: an item that cost you $20, where you want $10 profit, needs a price of ($20 + $10 + $0.30) ÷ 0.891 = <strong>about $34.01</strong>. Buyer-paid shipping and tax add a little more processing fee, so round up. The <a href="#whatnot-fee-calculator">calculator above</a> includes them for you.</p>
 <p>In auctions the final price is not fixed. Set your starting bid at or above your break-even price, or accept that some items may sell at a loss to draw buyers to your show. Learn more about <a href="/blogs/ecommerce-profit-margin/">ecommerce profit margins</a> and <a href="/blogs/margin-vs-markup/">margin vs markup</a>.</p>
 <h2 id="lower-fees">Ways to keep more of each sale</h2>
 <ol><li><strong>Know your break-even price</strong> for each item before you list it or start the bid.</li><li><strong>Bundle small items</strong> so the $0.30 fixed fee is paid once, not on every cheap item.</li><li><strong>Grow into a lower tier:</strong> once four-week sales pass $15,000, most categories drop to 7% or less.</li><li><strong>Count every cost:</strong> packing supplies, shipping you cover, returns and giveaways.</li><li><strong>Compare platforms</strong> with the <a href="/calculators/ebay-fee-calculator/">eBay fee calculator</a>, <a href="/calculators/poshmark-fee-calculator/">Poshmark fee calculator</a>, <a href="/calculators/mercari-fee-calculator/">Mercari fee calculator</a>, <a href="/calculators/etsy-fee-calculator/">Etsy fee calculator</a> and <a href="/calculators/tiktok-shop-fee-calculator/">TikTok Shop fee calculator</a>.</li></ol>`,

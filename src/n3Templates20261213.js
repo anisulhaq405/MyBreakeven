@@ -2,6 +2,8 @@
 // Every figure comes from the worked example in the matching download (scripts/build-n3-templates.py)
 // and is recalculated in src/n3Templates.test.jsx. Content is kept short and plain on purpose.
 export const n3Date = '2026-12-13';
+// December 29, 2026: filled examples for three trades (Search Console: "examples of estimates for jobs").
+export const jobEstimateUpdated = '2026-12-29';
 
 const FTC = ['FTC: How to avoid a home improvement scam (what a written estimate and contract should include)', 'https://consumer.ftc.gov/how-avoid-home-improvement-scam'];
 const SBA = ['U.S. Small Business Administration: Write your business plan', 'https://www.sba.gov/business-guide/plan-your-business/write-your-business-plan'];
@@ -9,7 +11,7 @@ const SEC = ['U.S. SEC: Beginners’ guide to financial statements', 'https://ww
 const IRS334 = ['IRS Publication 334, Tax Guide for Small Business (cost of goods sold)', 'https://www.irs.gov/publications/p334'];
 
 export const n3ResourceMeta = {
-  'resources/job-estimate-template': ['Job Estimate Template: Free Excel & Word | MyBreakeven', 'Download a free job estimate template in Excel and Word. Add labor, materials, overhead and profit, then send a clear work estimate or contractor proposal.', 'Job Estimate Template (Excel and Word)'],
+  'resources/job-estimate-template': ['Job Estimate Template: Free Excel & Word | MyBreakeven', 'Free work estimate template in Excel and Word, with filled job estimate examples for cleaning, painting and landscaping. Add labor, materials and profit.', 'Job Estimate Template (Excel and Word)'],
   'resources/cleaning-business-plan-template': ['Cleaning Business Plan Template: Word & Excel | MyBreakeven', 'Free cleaning business plan template in Word and Excel for house cleaning, maid service or commercial cleaning. Filled example, break-even and startup costs.', 'Cleaning Business Plan Template'],
   'resources/salon-business-plan-template': ['Salon Business Plan Template: Word & Excel | MyBreakeven', 'Free hair salon and beauty shop business plan template in Word and Excel. Filled example with commission, rent, break-even services and startup costs.', 'Salon Business Plan Template'],
   'resources/financial-statement-template': ['Financial Statement Template: Free Excel | MyBreakeven', 'Free financial statement template in Excel: profit and loss, balance sheet and cash summary in one file, with a filled example and built-in checks.', 'Financial Statement Template (Excel)'],
@@ -19,6 +21,7 @@ export const n3ResourceMeta = {
 
 const resources = {
   'resources/job-estimate-template': {
+    updated: jobEstimateUpdated,
     file: 'job-estimate-template', docx: 'job-estimate-template', image: 'job-estimate-template-preview',
     imageAlt: 'Filled job estimate example showing labor, materials, overhead, profit and a total price of $1,644.50',
     answer: 'A job estimate tells the customer what work you will do, the materials and labor it needs, the price, the start and finish dates and how long the price is valid. Add up your direct costs first, then add overhead and profit, so the final price pays for the whole job.',
@@ -46,6 +49,20 @@ const resources = {
         ['Estimate total (before tax)', '$1,644.50'],
         ['Deposit 20%', '$328.90'],
       ] }, after: ['Profit here is 10% added on top of cost (markup). As a share of the final price it is $149.50 ÷ $1,644.50, about 9.1%. Use the markup calculator below if you think in margin instead.'] },
+      { h2: 'Examples of job estimates: cleaning, painting and landscaping', paras: ['Three more estimates built with the same steps. The prices are fictional, so replace them with your own hours, wages and supplier prices.'], table: { caption: 'Job estimate examples with 20% overhead and 15% profit', head: ['Line', 'Move-out cleaning', 'Painting two bedrooms', 'Mulch and planting'], rows: [
+        ['Labor', '10 h × $24 = $240.00', '24 h × $32 = $768.00', '14 h × $28 = $392.00'],
+        ['Materials', '$25.00', '$285.00', '$504.00'],
+        ['Travel, delivery and disposal', '$15.00', '$27.00', '$84.00'],
+        ['Direct cost', '$280.00', '$1,080.00', '$980.00'],
+        ['Overhead 20%', '$56.00', '$216.00', '$196.00'],
+        ['Profit 15% of cost plus overhead', '$50.40', '$194.40', '$176.40'],
+        ['Estimate total (before tax)', '$386.40', '$1,490.40', '$1,352.40'],
+      ] }, after: ['Painting materials are 5 gallons of paint and primer at $45 ($225) plus $60 of tape, rollers and covers. Landscaping materials are 6 cubic yards of mulch at $40 ($240) plus 12 shrubs at $22 ($264).'] },
+      { h2: 'How to describe the work on an estimate', paras: ['A clear description stops arguments later. Say what is included, what is not, and what would change the price. You can copy and edit these lines.'], list: [
+        'Cleaning: “Move-out clean of an empty two-bedroom apartment: kitchen, bathroom, floors, inside cabinets and oven. Carpet washing and wall repairs are not included.”',
+        'Painting: “Walls of two bedrooms, two coats, one color per room. Includes filling small nail holes. Ceilings, trim and moving furniture are not included.”',
+        'Landscaping: “Supply and spread 6 cubic yards of mulch and plant 12 shrubs in the front beds. Removing old stumps and watering after the job are not included.”',
+      ] },
       { h2: 'Estimate, quote, bid or proposal: which one do you need?', table: { caption: 'Plain-English differences', head: ['Document', 'When to use it'], rows: [
         ['Estimate', 'Early price when the exact scope may still change'],
         ['Quote', 'Fixed price for a clearly defined job'],
