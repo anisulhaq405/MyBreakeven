@@ -194,17 +194,17 @@ export const profitTools = {
   },
 
   'tiktok-shop-fee-calculator': {
-    mode:'profitTool', kind:'tiktok', category:'Marketplace fees', reviewed,
+    mode:'profitTool', kind:'tiktok', category:'Marketplace fees', reviewed:'2026-12-29',
     name:'TikTok Shop Fee & Profit Calculator',
-    title:'TikTok Shop Fee Calculator & Profit per Order',
-    description:'Calculate US TikTok Shop referral fees, creator commission and profit per order. Find your break-even price and the price you need for a target profit.',
-    intro:'See what you keep from a TikTok Shop order after the referral fee, creator commission, product cost and shipping label. Then find the lowest price that still makes money.',
-    answer:'TikTok Shop US charges a referral fee of 6% for most categories (5% for some jewelry and pre-owned items) on the item price after your discount plus the shipping the buyer pays. Example: a $30 item with free shipping pays a $1.80 referral fee. With a 15% creator commission ($4.50) and $15 of product, label and packaging costs, you keep $8.70.',
+    title:'TikTok Shop Fee Calculator: US & UK Profit',
+    description:'Work out TikTok Shop fees, creator commission and profit per order for the US or UK, with VAT for UK sellers. Find your break-even and target price.',
+    intro:'See what you keep from a TikTok Shop order after the platform fee, creator commission, UK VAT, product cost and shipping label. Then find the lowest price that still makes money.',
+    answer:'TikTok Shop US charges a referral fee of 6% for most categories (5% for some jewelry and pre-owned items) on the item price after your discount plus the shipping the buyer pays. Example: a $30 item with free shipping pays a $1.80 referral fee. With a 15% creator commission ($4.50) and $15 of product, label and packaging costs, you keep $8.70. TikTok Shop UK charges a 9% commission fee, VAT included: £2.70 on a £30 order.',
     image:'/images/tools/tiktok-shop-fee-calculator-20261209.webp',
     alt:'TikTok Shop fee calculator showing a $30 order, $1.80 referral fee, $4.50 creator commission and $8.70 profit',
     theme:{'--tool-accent':'#be123c','--tool-dark':'#1f2937','--tool-soft':'#fff1f2'},
     guide:'/blogs/ecommerce-profit-margin/', guideLabel:'Calculate ecommerce profit margins after fees',
-    features:['US referral fee at 6% or 5%, or a custom rate from your Seller Center','Creator affiliate commission shown as its own line','Seller discount and buyer-paid shipping in the fee base','Break-even price and the price for your target profit'],
+    features:['US referral fee at 6% or 5%, or a custom rate from your Seller Center','Creator affiliate commission shown as its own line','Seller discount and buyer-paid shipping in the fee base','UK mode: 9% or 5% commission fee, in pounds, with the VAT you owe','Break-even price and the price for your target profit'],
     sections:[
       {id:'tiktok-fee-formula',title:'How TikTok Shop fees are calculated in the US',paragraphs:[
         'TikTok Shop’s US category page gives the referral fee as: rate × (net sales − seller discount + customer shipping fee). Sales tax is not part of the base. The standard rate is 6% for most categories, and 5% for selected fine-jewelry and pre-owned categories.',
@@ -223,8 +223,31 @@ export const profitTools = {
           ['Profit per order','$23.70 − $15','$8.70'],
         ],
       },after:['Without a creator commission, the same order leaves $13.20. With the 15% commission, the break-even price is $18.99, and you need $31.65 to keep $10 per order.']},
+      {id:'tiktok-uk-vat',title:'TikTok Shop UK fees and VAT',paragraphs:[
+        'TikTok Shop UK charges a commission fee of 9%, and TikTok’s seller guide says that rate already includes VAT. Selected Electronics and Beauty & Personal Care products get a reduced effective rate of 5%.',
+        'The fee is 9% × (net sales + shipping the buyer pays + any discount TikTok funds), less refunds.',
+        'If you are VAT registered, part of the price the buyer pays is VAT that you owe HMRC. For a 20% rate, that part is the price ÷ 6, so £30 contains £5.00 of VAT. If you are not registered, choose “None”.',
+      ],table:{
+        caption:'Fictional UK order: £30 item, free shipping, 15% creator commission',
+        headers:['Order line','VAT registered (20%)','Not VAT registered'],
+        rows:[
+          ['Item price','£30.00','£30.00'],
+          ['TikTok commission fee, 9%','£2.70','£2.70'],
+          ['Creator commission, 15%','£4.50','£4.50'],
+          ['VAT to pay HMRC','£5.00','£0.00'],
+          ['Product, label and packaging','£14.00','£14.00'],
+          ['Profit per order','£3.80','£8.80'],
+        ],
+      },after:['With VAT, this order breaks even at £23.60 and needs a £40.45 price to leave £10. The example uses the same £14 of costs in both columns. A registered seller can often claim back VAT on purchases, which would lower those costs.']},
+      {id:'tiktok-bundle',title:'How to work out profit on a TikTok Shop bundle',steps:[
+        'Treat the bundle as one item. Enter the bundle price as the item price.',
+        'Add up the cost of every product in the bundle and enter it as product cost. Example: three $6 items cost $18.',
+        'Enter one shipping label and one set of packaging. One parcel for several items is where a bundle saves you money.',
+        'Compare the profit with selling the items one by one, not only with the discount you give.',
+      ]},
       {id:'tiktok-refunds',title:'What happens to fees when an order is refunded?',paragraphs:[
-        'TikTok Shop returns the referral fee on a refunded or cancelled order, minus a refund administration fee of 20% of the referral fee, capped at $5 per SKU. There is no admin fee on eligible cancellations before shipping.',
+        'In the US, TikTok Shop returns the referral fee on a refunded or cancelled order, minus a refund administration fee of 20% of the referral fee, capped at $5 per SKU. There is no admin fee on eligible cancellations before shipping.',
+        'In the UK, TikTok’s commission policy says the full commission fee goes back to the seller when the entire order is returned.',
         'The product you cannot resell and the return label are usually the bigger cost. Add an average refund loss per order in “Other cost per order” so the profit number reflects your real return rate.',
       ]},
       {id:'tiktok-check',title:'Check these numbers before you set a price',steps:[
@@ -234,9 +257,11 @@ export const profitTools = {
         'Run the numbers with and without a creator commission, because affiliate sales and your own sales can have very different profit.',
       ]},
     ],
-    assumptions:'One US TikTok Shop order in USD with one item. The referral fee uses item price after seller discount plus buyer-paid shipping, excluding tax. Platform-funded discounts are paid by TikTok and are not deducted from your revenue here. Creator commission is modeled on the item price after seller discount. A temporary high-value rate (2.9% on the part above a category threshold of $1,500 to $4,500, from October 30 to December 31, 2026) is not modeled. Ad spend, sample costs and monthly overhead are not included unless you enter them per order. Fees checked against TikTok Shop US Seller University on December 9, 2026.',
+    assumptions:'One TikTok Shop order with one item, in USD for the US or GBP for the UK. The referral fee uses item price after seller discount plus buyer-paid shipping, excluding tax. Platform-funded discounts are paid by TikTok and are not deducted from your revenue here. Creator commission is modeled on the item price after seller discount. A temporary high-value rate (2.9% on the part above a category threshold of $1,500 to $4,500, from October 30 to December 31, 2026) is not modeled. Ad spend, sample costs and monthly overhead are not included unless you enter them per order. US fees checked against TikTok Shop US Seller University on December 9, 2026. UK mode does not model VAT you claim back, import duty or the VAT rules for overseas sellers; UK fees checked against TikTok Shop UK Seller University on December 29, 2026. This is a planning estimate, not tax advice.',
     faq:[
       ['How much does TikTok Shop take per sale?','For most US categories, a 6% referral fee on the item price after your discount plus any shipping the buyer pays. On a $30 order that is $1.80. Creator commissions are extra when an affiliate makes the sale.'],
+      ['How much does TikTok Shop UK take per sale?','A 9% commission fee, VAT included, on what the buyer pays for the item and shipping plus any discount TikTok funds. On a £30 order with free shipping that is £2.70. Selected electronics and beauty products pay an effective 5%.'],
+      ['How do I calculate VAT on a TikTok Shop sale?','If you are UK VAT registered and the 20% rate applies, divide the amount the buyer paid by 6. A £30 sale includes £5 of VAT. At the 5% rate, divide by 21. Choose UK in the calculator to take VAT out of your profit.'],
       ['Does TikTok Shop charge a payment processing fee?','No separate payment processing fee is listed for US sellers. The referral fee is the platform charge on each order.'],
       ['Is the referral fee charged on shipping?','Yes. The US formula adds the customer shipping fee to the fee base. Sales tax is excluded.'],
       ['What is the TikTok Shop refund administration fee?','When an order is refunded, TikTok keeps 20% of the original referral fee, up to $5 per SKU, and returns the rest. Eligible cancellations before shipping have no admin fee.'],
@@ -245,6 +270,9 @@ export const profitTools = {
     sources:[
       ['TikTok Shop US: referral fees by category','https://seller-us.tiktok.com/university/essay?knowledge_id=5988482086864682&lang=en'],
       ['TikTok Shop US: referral fee updates and refund administration fee','https://seller-us.tiktok.com/university/essay?knowledge_id=5982454398175018&lang=en'],
+      ['TikTok Shop UK: introduction to seller fees','https://seller-uk.tiktok.com/university/essay?knowledge_id=7753826522154754&lang=en-GB'],
+      ['TikTok Shop UK: commission rate policy','https://seller-uk.tiktok.com/university/essay?knowledge_id=3337893683398432&default_language=en-GB'],
+      ['GOV.UK: VAT rates','https://www.gov.uk/vat-rates'],
     ],
     related:[
       ['Compare Etsy seller fees','/calculators/etsy-fee-calculator/'],
@@ -255,7 +283,7 @@ export const profitTools = {
   },
 
   'shopify-profit-calculator': {
-    mode:'profitTool', kind:'shopify', category:'Ads & ecommerce', reviewed,
+    mode:'profitTool', kind:'shopify', category:'Ads & ecommerce', reviewed:'2026-12-29',
     name:'Shopify Profit Calculator',
     title:'Shopify Profit Calculator: Fees per Order',
     description:'Calculate Shopify profit per order with US plan card rates, third-party gateway fees, shipping, ad cost and your plan price. Find your break-even product price.',
@@ -265,17 +293,17 @@ export const profitTools = {
     alt:'Shopify profit calculator showing a $65 order, $2.19 card fee and $20.12 profit per order',
     theme:{'--tool-accent':'#15803d','--tool-dark':'#14532d','--tool-soft':'#f0fdf4'},
     guide:'/blogs/how-to-price-products-for-ecommerce/', guideLabel:'Learn how to price products for an online store',
-    features:['US Basic, Grow and Advanced online card rates','International card surcharge and third-party gateway fee options','Ad cost per order and monthly plan cost per order','Break-even and target-profit product prices'],
+    features:['US Basic, Grow and Advanced online card rates','Premium card, international card and third-party gateway fee options','Basic, Grow and Advanced side by side for the same order','Ad cost per order and monthly plan cost per order','Break-even and target-profit product prices'],
     sections:[
       {id:'shopify-fees',title:'Shopify fees per order in the US',table:{
-        caption:'Published US rates on shopify.com/pricing, checked December 9, 2026',
-        headers:['Plan','Monthly price (paid monthly / yearly)','Online card rate','Third-party gateway fee'],
+        caption:'Published US rates on shopify.com/pricing, checked December 29, 2026',
+        headers:['Plan','Price paid monthly / yearly','Standard US card','Premium US card','Third-party gateway fee'],
         rows:[
-          ['Basic','$39 / $29','2.9% + 30¢','2%'],
-          ['Grow','$105 / $79','2.7% + 30¢','1%'],
-          ['Advanced','$399 / $299','2.5% + 30¢','0.6%'],
+          ['Basic','$39 / $29','2.9% + 30¢','3.5% + 30¢','2%'],
+          ['Grow','$105 / $79','2.7% + 30¢','3.3% + 30¢','1%'],
+          ['Advanced','$399 / $299','2.5% + 30¢','3.1% + 30¢','0.6%'],
         ],
-      },after:['International cards add 1% to the online rate. If you use a payment provider other than Shopify Payments, Shopify charges the third-party fee above on top of what your provider charges. Check the pricing page for your country before relying on these numbers.']},
+      },after:['Standard cards are US consumer cards from Visa, Mastercard, Discover and Diners Club. Premium cards are US business cards and all US American Express cards, according to Shopify’s help center.','International cards add 1% to the online rate. If you use a payment provider other than Shopify Payments, Shopify charges the third-party fee above on top of what your provider charges. Check the pricing page for your country before relying on these numbers.']},
       {id:'shopify-example',title:'Worked example: a $60 product on the Basic plan',table:{
         caption:'Fictional US order paid with a domestic card through Shopify Payments',
         headers:['Order line','Calculation','Amount'],
@@ -288,6 +316,15 @@ export const profitTools = {
           ['Profit per order','$65 − all of the above','$20.12'],
         ],
       },after:['The break-even product price for this order is $39.28. To keep $15 per order, the product price needs to be at least $54.73. If the same order used a third-party gateway charging 3.49% + 49¢, the extra 2% Shopify fee would cut profit to $18.25.']},
+      {id:'shopify-plan-comparison',title:'Which Shopify plan leaves you the most profit?',table:{
+        caption:'The $65 example order, 200 orders a month',
+        headers:['Plan','Card fee','Profit per order','Profit per month'],
+        rows:[
+          ['Basic','$2.19','$20.12','$4,024.00'],
+          ['Grow','$2.06','$19.92','$3,984.00'],
+          ['Advanced','$1.93','$18.58','$3,716.00'],
+        ],
+      },after:['On fees alone, Grow beats Basic only above about $33,000 of monthly card sales: the extra $66 a month ÷ the 0.2% lower rate. Advanced beats Grow above about $147,000: $294 ÷ 0.2%. Below those levels, upgrade for features you need, not to save on card fees.']},
       {id:'shopify-ads',title:'Why ad cost per order matters most',paragraphs:[
         'For many small stores, paid ads cost more per order than every Shopify fee combined. Divide last month’s ad spend by the orders those ads brought in, and enter that as ad cost per order.',
         'If you do not know which orders came from ads, divide total ad spend by total orders. It is a rough number, but much better than leaving ads out.',
@@ -299,9 +336,10 @@ export const profitTools = {
         'Add any app that charges per order, such as a reviews or upsell app, to other cost per order.',
       ]},
     ],
-    assumptions:'One US order in USD. Card fees apply to the full amount charged, including shipping and the sales tax rate you enter. Revenue excludes sales tax. Plan rates are the published US online rates checked on December 9, 2026; Shopify Plus, POS, Shop Pay Installments, currency conversion (1.5% for US stores), chargebacks and refunds are not modeled. Apps, themes and other monthly costs are only included if you add them per order.',
+    assumptions:'One US order in USD. Card fees apply to the full amount charged, including shipping and the sales tax rate you enter. Revenue excludes sales tax. Plan rates are the published US online rates checked on December 29, 2026; Shopify Plus, POS, Shop Pay Installments, currency conversion (1.5% for US stores), chargebacks and refunds are not modeled. Apps, themes and other monthly costs are only included if you add them per order.',
     faq:[
       ['How much does Shopify take per sale?','With Shopify Payments on the Basic plan, 2.9% + 30¢ per US online card payment. On a $65 order that is $2.19. Shopify does not take a separate commission on sales when you use Shopify Payments.'],
+      ['Which cards cost more on Shopify Payments?','US business cards and all US American Express cards are charged the premium rate: 3.5% + 30¢ online on Basic, against 2.9% + 30¢ for standard cards. On a $65 order that is $2.58 instead of $2.19.'],
       ['Does Shopify charge a transaction fee?','Only if you use a third-party payment provider instead of Shopify Payments: 2% on Basic, 1% on Grow and 0.6% on Advanced, on top of your provider’s own fee.'],
       ['When is the Grow plan cheaper than Basic?','Grow saves 0.2% of card sales but costs $66 more a month when paid monthly. That breaks even at about $33,000 of monthly card sales, ignoring the 30¢ per order which is the same on both plans.'],
       ['Should I include my Shopify plan in cost per order?','Yes, if you want the true profit per order. Divide the monthly plan price by your monthly orders. With few orders, the plan is a big share of each order.'],
@@ -309,6 +347,7 @@ export const profitTools = {
     ],
     sources:[
       ['Shopify pricing and US payment rates','https://www.shopify.com/pricing'],
+      ['Shopify Help Center: standard and premium card rates','https://help.shopify.com/en/manual/payments/shopify-payments/transactions/credit-card-rates'],
       ['Shopify Help Center: fees for selling in multiple currencies','https://help.shopify.com/en/manual/markets/pricing/fees'],
     ],
     related:[

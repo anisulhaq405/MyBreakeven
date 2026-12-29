@@ -2,7 +2,12 @@
 import React from 'react';
 
 const usd = new Intl.NumberFormat('en-US', {style:'currency', currency:'USD'});
-export const money = value => value === null || value === undefined || !Number.isFinite(value) ? '—' : usd.format(value);
+const pounds = new Intl.NumberFormat('en-GB', {style:'currency', currency:'GBP'});
+// Half a cent rounds up, as on a bill: 2.185 is stored as 2.18499… and would otherwise show as $2.18.
+const cents = value => Math.sign(value) * Math.round(Math.abs(value) * 100 + 1e-6) / 100 || 0;
+const show = format => value => value === null || value === undefined || !Number.isFinite(value) ? '—' : format.format(cents(value));
+export const money = show(usd);
+export const gbp = show(pounds);
 export const pct = (value, digits = 1) => value === null || value === undefined || !Number.isFinite(value) ? '—' : (value * 100).toFixed(digits) + '%';
 export const count = value => new Intl.NumberFormat('en-US', {maximumFractionDigits:0}).format(value);
 

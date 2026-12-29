@@ -7,19 +7,21 @@ const num = value => {
   return Number.isFinite(parsed) ? parsed : NaN;
 };
 
-// Two ways in:
+// Three ways in:
 // - perUnit: build variable cost per unit from its parts, then multiply by units.
 // - totals: you already know total variable cost for the period.
+// - fromTotal: you know total cost and fixed costs, so variable cost is the difference.
 // Either way the page returns total, average variable, average fixed and average total cost.
 export function variableCost(input) {
-  const mode = input.mode === 'totals' ? 'totals' : 'perUnit';
+  const mode = ['totals', 'fromTotal'].includes(input.mode) ? input.mode : 'perUnit';
   const units = num(input.units), fixedCosts = num(input.fixedCosts);
   const parts = ['materials', 'labor', 'packaging', 'other'].map(key => num(input[key]));
-  const totalVariableInput = num(input.totalVariable);
-  const needed = mode === 'perUnit' ? [units, fixedCosts, ...parts] : [units, fixedCosts, totalVariableInput];
+  const totalVariableInput = num(input.totalVariable), totalCostInput = num(input.totalCost);
+  const needed = mode === 'perUnit' ? [units, fixedCosts, ...parts] : [units, fixedCosts, mode === 'totals' ? totalVariableInput : totalCostInput];
   if (needed.some(value => !Number.isFinite(value) || value < 0)) return {error:'Enter zero or more in every box.'};
+  if (mode === 'fromTotal' && totalCostInput < fixedCosts) return {error:'Total cost must be at least as large as total fixed costs. Check that both cover the same period.'};
   const perUnitBuilt = parts.reduce((sum, value) => sum + value, 0);
-  const totalVariable = mode === 'perUnit' ? perUnitBuilt * units : totalVariableInput;
+  const totalVariable = mode === 'perUnit' ? perUnitBuilt * units : mode === 'totals' ? totalVariableInput : totalCostInput - fixedCosts;
   const totalCost = fixedCosts + totalVariable;
   const hasUnits = units > 0;
   const averageVariable = hasUnits ? totalVariable / units : null;

@@ -8,7 +8,7 @@ import {responsiveFeatureProps} from './responsiveFeatureImages.js';
 import {contributionMargin, markupMargin, marginToMarkup, markupToMargin, paybackPeriod, photographyCodb, salesMix, shopifyPlans, shopifyProfit, tiktokShop, yearsAndMonths} from './profitToolsEngine.js';
 import {carpetCleaningPrice, cleaningQuote} from './cleaningPriceEngine.js';
 import {variableCost} from './variableCostEngine.js';
-import {Breakdown, Field, Results, count, money, pct} from './profitToolParts.jsx';
+import {Breakdown, Field, Results, count, gbp, money, pct} from './profitToolParts.jsx';
 import {nicheCalculators, nicheDefaults, nicheInputs, nichePanelTitles, nicheResults} from './nicheToolViews.jsx';
 import {sellerMakerCalculators, sellerMakerDefaults, sellerMakerInputs, sellerMakerPanelTitles, sellerMakerResults} from './sellerMakerToolViews.jsx';
 import {bidChartCateringCalculators, bidChartCateringDefaults, bidChartCateringInputs, bidChartCateringPanelTitles, bidChartCateringResults} from './bidChartCateringViews.jsx';
@@ -18,7 +18,7 @@ export const profitToolDefaults = {
   contribution: {price:'50', variableCost:'30', units:'400', fixedCosts:'6000'},
   markup: {mode:'markup', cost:'40', markup:'50', margin:'40', price:'55'},
   codb: {overhead:'18000', salary:'50000', taxRate:'25', sessions:'100', directCost:'60', hoursPerSession:'8'},
-  tiktok: {price:'30', shipping:'0', discount:'0', referralRate:'6', affiliateRate:'15', itemCost:'9', label:'5', packaging:'1', other:'0', goal:'10'},
+  tiktok: {region:'us', price:'30', shipping:'0', discount:'0', referralRate:'6', affiliateRate:'15', itemCost:'9', label:'5', packaging:'1', other:'0', goal:'10'},
   shopify: {plan:'basic', billing:'monthly', payment:'domestic', gatewayRate:'3.49', gatewayFixed:'0.49', price:'60', shipping:'5', taxRate:'0', itemCost:'22', postage:'7', packaging:'1.5', adCost:'12', other:'0', orders:'200', goal:'15'},
   salesMix: {fixedCosts:'9000', products:[
     {name:'Coffee', price:'5', variableCost:'1.5', mix:'60'},
@@ -29,7 +29,7 @@ export const profitToolDefaults = {
   ]},
   carpet: {method:'rooms', rugLength:'10', rugWidth:'8', rugPrice:'3', rugPickup:'35', rugMinimum:'75', rooms:'4', roomPrice:'50', sqft:'1000', sqftPrice:'0.30', steps:'13', stepPrice:'3', stains:'1', stainPrice:'30', protector:'0', upholstery:'0', upholsteryPrice:'65', minimum:'125', laborHours:'3', laborRate:'25', supplies:'30', overhead:'45'},
   cleaningQuote: {property:'house', sqft:'2000', sqftPerHour:'500', cleaners:'2', laborRate:'25', supplies:'10', travel:'10', overhead:'30', margin:'25', addOns:'0', visits:'2'},
-  variableCost: {mode:'perUnit', units:'500', materials:'6', labor:'4', packaging:'1.50', other:'0.50', totalVariable:'6000', fixedCosts:'4000'},
+  variableCost: {mode:'perUnit', units:'500', materials:'6', labor:'4', packaging:'1.50', other:'0.50', totalVariable:'6000', totalCost:'10000', fixedCosts:'4000'},
   payback: {mode:'even', investment:'50000', annualCash:'15000', years:'6', discountRate:'8', flows:['10000','15000','20000','20000','20000','','','','','']},
   ...nicheDefaults,
   ...sellerMakerDefaults,
@@ -37,6 +37,7 @@ export const profitToolDefaults = {
   ...fixedProrationDefaults,
 };
 
+const usdMoney = money;
 const calculators = {contribution:contributionMargin, markup:markupMargin, codb:photographyCodb, tiktok:tiktokShop, shopify:shopifyProfit, salesMix, payback:paybackPeriod, carpet:carpetCleaningPrice, cleaningQuote, variableCost, ...nicheCalculators, ...sellerMakerCalculators, ...bidChartCateringCalculators, ...fixedProrationCalculators};
 const panelTitles = {
   contribution:['Your product','Contribution margin'], markup:['Your cost and price','Price, markup and margin'],
@@ -50,6 +51,7 @@ const panelTitles = {
   ...bidChartCateringPanelTitles,
   ...fixedProrationPanelTitles,
 };
+export const tiktokUkDefaults = {region:'uk', price:'30', shipping:'0', discount:'0', referralRate:'9', affiliateRate:'15', vatRate:'20', itemCost:'9', label:'4', packaging:'1', other:'0', goal:'10'};
 export const officeQuoteDefaults = {property:'office', sqft:'5000', sqftPerHour:'2000', cleaners:'1', laborRate:'25', supplies:'10', travel:'10', overhead:'30', margin:'25', addOns:'0', visits:'4'};
 
 function ContributionInputs({values, set}) {
@@ -116,36 +118,57 @@ function CodbResults({r}) {
   </>;
 }
 
-function TiktokInputs({values, set}) {
+function TiktokInputs({values, setValues}) {
+  const set = (key, value) => setValues(previous => ({...previous, [key]: value}));
+  const uk = values.region === 'uk';
+  const unit = uk ? '£' : '$';
   return <>
+    <label className="tool-field" htmlFor="tt-region"><span>Where do you sell?</span>
+      <select id="tt-region" value={values.region} onChange={event => setValues(event.target.value === 'uk' ? tiktokUkDefaults : profitToolDefaults.tiktok)}>
+        <option value="us">TikTok Shop US ($)</option>
+        <option value="uk">TikTok Shop UK (£, with VAT)</option>
+      </select>
+      <small>Changing this loads an example for that country.</small>
+    </label>
     <div className="tool-inputs">
-      <Field id="tt-price" label="Item price ($)" help="Your listed price before any seller discount." value={values.price} onChange={v => set('price', v)}/>
-      <Field id="tt-discount" label="Seller discount ($)" help="Discount you fund. Leave platform-funded vouchers out." value={values.discount} onChange={v => set('discount', v)}/>
-      <Field id="tt-shipping" label="Shipping the buyer pays ($)" help="Use 0 for free shipping." value={values.shipping} onChange={v => set('shipping', v)}/>
-      <label className="tool-field" htmlFor="tt-rate"><span>Referral fee rate</span>
+      <Field id="tt-price" label={`Item price (${unit})`} help="Your listed price before any seller discount." value={values.price} onChange={v => set('price', v)}/>
+      <Field id="tt-discount" label={`Seller discount (${unit})`} help="Discount you fund. Leave platform-funded vouchers out." value={values.discount} onChange={v => set('discount', v)}/>
+      <Field id="tt-shipping" label={`Shipping the buyer pays (${unit})`} help="Use 0 for free shipping." value={values.shipping} onChange={v => set('shipping', v)}/>
+      <label className="tool-field" htmlFor="tt-rate"><span>{uk ? 'Commission fee rate' : 'Referral fee rate'}</span>
         <select id="tt-rate" value={values.referralRate} onChange={event => set('referralRate', event.target.value)}>
-          <option value="6">6% · most categories</option>
-          <option value="5">5% · selected jewelry and pre-owned</option>
+          {uk ? <><option value="9">9% · standard, VAT included</option>
+          <option value="5">5% · selected electronics and beauty</option></> : <><option value="6">6% · most categories</option>
+          <option value="5">5% · selected jewelry and pre-owned</option></>}
         </select>
         <small>Check your category in Seller Center.</small>
       </label>
       <Field id="tt-affiliate" label="Creator commission (%)" help="Use 0 for orders without an affiliate creator." value={values.affiliateRate} onChange={v => set('affiliateRate', v)}/>
+      {uk && <label className="tool-field" htmlFor="tt-vat"><span>VAT in your price</span>
+        <select id="tt-vat" value={values.vatRate} onChange={event => set('vatRate', event.target.value)}>
+          <option value="0">None · not VAT registered, or zero-rated</option>
+          <option value="5">5% · reduced rate</option>
+          <option value="20">20% · standard rate</option>
+        </select>
+        <small>Only VAT-registered sellers charge VAT.</small>
+      </label>}
     </div>
     <h3>Your costs per order</h3>
     <div className="tool-inputs">
-      <Field id="tt-cost" label="Product cost ($)" help="What one item costs you, including inbound freight." value={values.itemCost} onChange={v => set('itemCost', v)}/>
-      <Field id="tt-label" label="Shipping label you pay ($)" value={values.label} onChange={v => set('label', v)}/>
-      <Field id="tt-packaging" label="Packaging ($)" value={values.packaging} onChange={v => set('packaging', v)}/>
-      <Field id="tt-other" label="Other cost per order ($)" help="Average refund loss, samples or ads per order." value={values.other} onChange={v => set('other', v)}/>
-      <Field id="tt-goal" label="Target profit per order ($)" value={values.goal} onChange={v => set('goal', v)}/>
+      <Field id="tt-cost" label={`Product cost (${unit})`} help={uk ? 'Leave out VAT that you can claim back.' : 'What one item costs you, including inbound freight.'} value={values.itemCost} onChange={v => set('itemCost', v)}/>
+      <Field id="tt-label" label={`Shipping label you pay (${unit})`} value={values.label} onChange={v => set('label', v)}/>
+      <Field id="tt-packaging" label={`Packaging (${unit})`} value={values.packaging} onChange={v => set('packaging', v)}/>
+      <Field id="tt-other" label={`Other cost per order (${unit})`} help="Average refund loss, samples or ads per order." value={values.other} onChange={v => set('other', v)}/>
+      <Field id="tt-goal" label={`Target profit per order (${unit})`} value={values.goal} onChange={v => set('goal', v)}/>
     </div>
   </>;
 }
 
 function TiktokResults({r}) {
+  const uk = r.region === 'uk';
+  const money = uk ? gbp : usdMoney;
   return <>
     <Results rows={[['Profit per order', money(r.profit)], ['Profit margin', pct(r.margin)], ['Break-even item price', money(r.breakEven)], ['Item price for your target profit', money(r.targetPrice)]]}/>
-    <Breakdown caption="Order breakdown" rows={[['Item price after seller discount', money(r.net)], ['Order revenue (item + buyer shipping)', money(r.revenue)], ['Referral fee', money(r.referralFee)], ['Creator commission', money(r.commission)], ['Total TikTok Shop fees', money(r.fees)], ['Payout before your costs', money(r.payout)], ['Your costs', money(r.costs)]]}/>
+    <Breakdown caption="Order breakdown" rows={[['Item price after seller discount', money(r.net)], ['Order revenue (item + buyer shipping)', money(r.revenue)], [uk ? 'TikTok commission fee' : 'Referral fee', money(r.referralFee)], ['Creator commission', money(r.commission)], ['Total TikTok Shop fees', money(r.fees)], ['Payout before your costs', money(r.payout)], ...(uk ? [['VAT to pay HMRC on the sale', money(r.vat)]] : []), ['Your costs', money(r.costs)]]}/>
     {r.commission > 0 && <p className="profit-tool-note">Without the creator commission, this order would leave {money(r.profit + r.commission)}.</p>}
   </>;
 }
@@ -167,9 +190,11 @@ function ShopifyInputs({values, set}) {
       <label className="tool-field" htmlFor="sh-payment"><span>How the customer pays</span>
         <select id="sh-payment" value={values.payment} onChange={event => set('payment', event.target.value)}>
           <option value="domestic">Shopify Payments · US card</option>
+          <option value="premium">Shopify Payments · US premium card</option>
           <option value="international">Shopify Payments · international card (+1%)</option>
           <option value="thirdParty">Third-party payment provider</option>
         </select>
+        <small>Premium means US business cards and all US American Express cards.</small>
       </label>
       {values.payment === 'thirdParty' && <>
         <Field id="sh-gateway-rate" label="Provider rate (%)" help="Your payment provider’s percentage fee." value={values.gatewayRate} onChange={v => set('gatewayRate', v)}/>
@@ -199,6 +224,12 @@ function ShopifyResults({r}) {
   return <>
     <Results rows={[['Profit per order', money(r.profit)], ['Profit margin', pct(r.margin)], ['Break-even product price', money(r.breakEven)], ['Product price for your target profit', money(r.targetPrice)]]}/>
     <Breakdown caption="Order breakdown" rows={[['Order revenue (product + shipping)', money(r.revenue)], ['Sales tax collected (passed on)', money(r.tax)], ['Payment processing fee', money(r.processing)], ['Shopify third-party transaction fee', money(r.transactionFee)], ['Plan cost per order', money(r.planPerOrder)], ['All costs per order (incl. plan)', money(r.costs)], ['Payment fees as % of revenue', pct(r.feeShare, 2)]]}/>
+    <div className="tool-table-wrap"><table>
+      <caption>Profit from the same order on each plan</caption>
+      <thead><tr><th scope="col">Plan</th><th scope="col">Per order</th><th scope="col">Per month</th></tr></thead>
+      <tbody>{r.plans.map(row => <tr key={row.key}><th scope="row">{row.label}</th><td>{money(row.profit)}</td><td>{money(row.monthly)}</td></tr>)}</tbody>
+    </table></div>
+    <p className="profit-tool-note">{r.orders > 0 ? <><strong>{r.bestPlan}</strong> leaves the most at {count(r.orders)} orders a month.</> : 'Enter your orders per month to include the plan price.'} This compares fees and plan price only, not plan features.</p>
   </>;
 }
 
@@ -360,6 +391,7 @@ function VariableCostInputs({values, set}) {
       <select id="vc-mode" value={values.mode} onChange={event => set('mode', event.target.value)}>
         <option value="perUnit">The cost of one unit</option>
         <option value="totals">My total variable cost</option>
+        <option value="fromTotal">My total cost and fixed costs</option>
       </select>
     </label>
     <div className="tool-inputs">
@@ -369,6 +401,8 @@ function VariableCostInputs({values, set}) {
           <Field id="vc-labor" label="Labor per unit ($)" help="Only pay that rises with each unit, such as hourly or per-job pay." value={values.labor} onChange={v => set('labor', v)}/>
           <Field id="vc-packaging" label="Packaging and shipping per unit ($)" value={values.packaging} onChange={v => set('packaging', v)}/>
           <Field id="vc-other" label="Other variable cost per unit ($)" help="Payment fees, commission, fuel per job." value={values.other} onChange={v => set('other', v)}/></>
+        : values.mode === 'fromTotal'
+        ? <Field id="vc-total-cost" label="Total cost for the period ($)" help="Everything the business spent, fixed and variable together." value={values.totalCost} onChange={v => set('totalCost', v)}/>
         : <Field id="vc-total-variable" label="Total variable cost for the period ($)" help="From your books: materials, hourly labor, packaging and fees for these units." value={values.totalVariable} onChange={v => set('totalVariable', v)}/>}
       <Field id="vc-fixed" label="Total fixed costs for the period ($)" help="Rent, salaries, insurance, software and loan payments." value={values.fixedCosts} onChange={v => set('fixedCosts', v)}/>
     </div>
@@ -411,7 +445,7 @@ export default function ProfitToolCalculator({tool, slug, kit}) {
       <div className="tool-workspace" id="profit-tool-inputs">
         <section className="tool-panel" aria-labelledby="profit-tool-input-title">
           <h2 id="profit-tool-input-title">{inputTitle}</h2>
-          {kind === 'salesMix' || kind === 'payback' || kind === 'cleaningQuote' ? React.createElement(kind === 'salesMix' ? SalesMixInputs : kind === 'payback' ? PaybackInputs : CleaningQuoteInputs, {values, setValues}) : <Inputs values={values} set={set}/>}
+          {kind === 'salesMix' || kind === 'payback' || kind === 'cleaningQuote' || kind === 'tiktok' ? React.createElement(kind === 'salesMix' ? SalesMixInputs : kind === 'tiktok' ? TiktokInputs : kind === 'payback' ? PaybackInputs : CleaningQuoteInputs, {values, setValues}) : <Inputs values={values} set={set}/>}
           <button type="button" onClick={() => setValues(defaults)}>Reset example</button>
         </section>
         <section className="tool-panel" aria-labelledby="profit-tool-result-title">

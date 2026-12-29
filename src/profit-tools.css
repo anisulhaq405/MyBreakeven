@@ -19,3 +19,5 @@
 .profit-tool .break-even-chart svg{display:block;width:100%;height:auto;border:1px solid var(--marketplace-border);border-radius:10px;touch-action:pan-y}
 .profit-tool .break-even-chart input[type=range]{padding:0;accent-color:var(--tool-accent)}
 .profit-tool .chart-downloads{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+
+.profit-tool .tool-table-wrap table:has(tr>:nth-child(5)) tbody th{overflow-wrap:break-word}

@@ -69,27 +69,33 @@ export function photographyCodb(input) {
 
 // TikTok Shop US: referral fee on item price after seller discount plus buyer-paid shipping (tax excluded).
 // Affiliate commission is modeled on item price after seller discount.
+// TikTok Shop UK uses the same base for its commission fee, which already includes VAT on the fee. A VAT-registered
+// seller also owes HMRC the VAT inside the price the buyer pays: revenue × rate ÷ (1 + rate).
 export function tiktokShop(input) {
   const price = num(input.price), shipping = num(input.shipping), discount = num(input.discount);
   const rate = num(input.referralRate) / 100, affiliate = num(input.affiliateRate) / 100;
+  const region = input.region === 'uk' ? 'uk' : 'us', vatRate = region === 'uk' ? num(input.vatRate) / 100 : 0;
   const cost = num(input.itemCost), label = num(input.label), packaging = num(input.packaging), other = num(input.other), goal = num(input.goal);
+  if (bad(vatRate) || vatRate < 0) return {error:'Choose a VAT rate.'};
   if (bad(price, shipping, discount, rate, affiliate, cost, label, packaging, other, goal) || [price, shipping, discount, rate, affiliate, cost, label, packaging, other, goal].some(v => v < 0)) return {error:'Enter zero or more in every field.'};
   if (discount > price) return {error:'The seller discount cannot be larger than the item price.'};
-  if (rate + affiliate >= 1) return {error:'Referral and affiliate rates together must stay below 100%.'};
+  const vatShare = vatRate / (1 + vatRate);
+  if (rate + affiliate + vatShare >= 1) return {error:'Fee, affiliate and VAT rates together must stay below 100%.'};
   const net = price - discount;
   const revenue = net + shipping;
   const referralFee = rate * revenue;
   const commission = affiliate * net;
   const fees = referralFee + commission;
   const costs = cost + label + packaging + other;
-  const profit = revenue - fees - costs;
+  const vat = vatShare * revenue;
+  const profit = revenue - fees - vat - costs;
   // Solve item price p (same discount and shipping) for profit = target.
   const solve = target => {
-    const p = (target + costs + discount * (1 - rate - affiliate) - shipping * (1 - rate)) / (1 - rate - affiliate);
+    const p = (target + costs + discount * (1 - rate - affiliate - vatShare) - shipping * (1 - rate - vatShare)) / (1 - rate - affiliate - vatShare);
     return ceilCents(Math.max(p, discount));
   };
   return {
-    net, revenue, referralFee, commission, fees, costs, profit, payout: revenue - fees,
+    region, vat, net, revenue, referralFee, commission, fees, costs, profit, payout: revenue - fees,
     margin: revenue > 0 ? profit / revenue : null,
     breakEven: solve(0), targetPrice: solve(goal),
   };
@@ -97,12 +103,23 @@ export function tiktokShop(input) {
 
 // Shopify US plans: published online card rates and third-party provider fees (shopify.com/pricing, Dec 2026).
 export const shopifyPlans = {
-  basic: {label:'Basic', monthly:39, yearly:29, card:2.9, intl:1, fixed:0.30, thirdParty:2},
-  grow: {label:'Grow', monthly:105, yearly:79, card:2.7, intl:1, fixed:0.30, thirdParty:1},
-  advanced: {label:'Advanced', monthly:399, yearly:299, card:2.5, intl:1, fixed:0.30, thirdParty:0.6},
+  basic: {label:'Basic', monthly:39, yearly:29, card:2.9, premium:3.5, intl:1, fixed:0.30, thirdParty:2},
+  grow: {label:'Grow', monthly:105, yearly:79, card:2.7, premium:3.3, intl:1, fixed:0.30, thirdParty:1},
+  advanced: {label:'Advanced', monthly:399, yearly:299, card:2.5, premium:3.1, intl:1, fixed:0.30, thirdParty:0.6},
 };
 
 export function shopifyProfit(input) {
+  const result = shopifyPlanProfit(input);
+  if (result.error) return result;
+  const orders = num(input.orders);
+  const plans = Object.keys(shopifyPlans).map(key => {
+    const profit = shopifyPlanProfit({...input, plan:key}).profit;
+    return {key, label:shopifyPlans[key].label, profit, monthly: profit * orders};
+  });
+  return {...result, orders, plans, bestPlan: plans.reduce((best, row) => row.profit > best.profit + 1e-9 ? row : best).label};
+}
+
+function shopifyPlanProfit(input) {
   const plan = shopifyPlans[input.plan] || shopifyPlans.basic;
   const price = num(input.price), shipping = num(input.shipping), tax = num(input.taxRate) / 100;
   const cost = num(input.itemCost), postage = num(input.postage), packaging = num(input.packaging), ads = num(input.adCost), other = num(input.other);
@@ -112,7 +129,7 @@ export function shopifyProfit(input) {
   if (bad(...values) || values.some(v => v < 0)) return {error:'Enter zero or more in every field.'};
   const payment = input.payment || 'domestic';
   if (payment === 'thirdParty' && (bad(gatewayRate, gatewayFixed) || gatewayRate < 0 || gatewayFixed < 0)) return {error:'Enter your payment provider rate and fixed fee, or zero.'};
-  const pct = payment === 'thirdParty' ? gatewayRate + plan.thirdParty / 100 : (plan.card + (payment === 'international' ? plan.intl : 0)) / 100;
+  const pct = payment === 'thirdParty' ? gatewayRate + plan.thirdParty / 100 : (payment === 'premium' ? plan.premium : plan.card + (payment === 'international' ? plan.intl : 0)) / 100;
   const fixed = payment === 'thirdParty' ? gatewayFixed : plan.fixed;
   if (pct * (1 + tax) >= 1) return {error:'The payment rate is too high to calculate a price.'};
   const planPerOrder = orders > 0 ? (input.billing === 'yearly' ? plan.yearly : plan.monthly) / orders : 0;

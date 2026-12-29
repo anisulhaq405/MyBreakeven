@@ -134,7 +134,7 @@ for (const [route, [title, originalDescription, heading, privatePage = false]] o
     const batchResource = cleaningPnlResources[route] || n3Resources[route] || batchThreeResources[route] || batchTwoResources[route] || batchOneResources[route];
     const resourceFaq = batchResource ? [...(batchResource.faq || []), ...((batchResource.depth || resourceDepth[route])?.faq || [])] : [];
     const authoredTemplate = cleaningPnlResources[route] || n3Resources[route];
-    if (authoredTemplate) { page.dateModified = cleaningPnlResources[route] ? cleaningPnlDate : n3Date; page.primaryImageOfPage = {"@type":"ImageObject",url:`https://mybreakeven.com/images/resources/${authoredTemplate.image}.webp`,width:1200,height:675}; page.author = {"@type":"Person",name:"Anis Ul Haq",url:"https://mybreakeven.com/founder/"}; }
+    if (authoredTemplate) { page.dateModified = cleaningPnlResources[route] ? cleaningPnlDate : authoredTemplate.updated || n3Date; page.primaryImageOfPage = {"@type":"ImageObject",url:`https://mybreakeven.com/images/resources/${authoredTemplate.image}.webp`,width:1200,height:675}; page.author = {"@type":"Person",name:"Anis Ul Haq",url:"https://mybreakeven.com/founder/"}; }
     if (resourceFaq.length) pageSchema["@graph"].push({
       "@type":"FAQPage", mainEntity:resourceFaq.map(([q,a])=>({"@type":"Question",name:q,acceptedAnswer:{"@type":"Answer",text:a}})),
     });
