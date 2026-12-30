@@ -56,6 +56,8 @@ for (const name of ['janitorial-bid-calculator','break-even-chart-maker','food-t
 optimized.add('small-business-benchmark-calculator-20261228.webp');
 // December 27, 2026 fixed cost and proration calculators.
 for (const name of ['fixed-cost-calculator','proration-calculator']) optimized.add(`${name}-20261227.webp`);
+// December 30, 2026 ATM and crochet calculators.
+for (const name of ['atm-machine-profit-calculator','crochet-pricing-calculator']) optimized.add(`${name}-20261230.webp`);
 optimized.add('restaurant-cash-flow-forecast-editorial.webp');
 for(const slug of ['cash-flow-statement','operating-cash-flow','cash-flow-problems']) optimized.add(`${slug}-editorial-20261025.webp`);
 for (const image of Object.values(featureDeliveryAssets)) optimized.add(image.split('/').pop());

@@ -158,6 +158,7 @@ export const nichePriceTools = {
     ],
     related:[
       ['Add up every start-up cost', '/calculators/business-startup-cost-calculator/'],
+      ['Compare it with owning an ATM', '/calculators/atm-machine-profit-calculator/'],
       ['Compare payback with uneven monthly profit', '/calculators/payback-period-calculator/'],
       ['Compare other small business ideas', '/blogs/small-business-ideas/'],
     ],

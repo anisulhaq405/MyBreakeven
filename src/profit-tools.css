@@ -21,3 +21,5 @@
 .profit-tool .chart-downloads{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
 
 .profit-tool .tool-table-wrap table:has(tr>:nth-child(5)) tbody th{overflow-wrap:break-word}
+
+@media (max-width:600px){.profit-tool :is(#atm-example,#atm-income,#atm-cash,#crochet-example,#crochet-hourly,#crochet-channels) :is(th,td){overflow-wrap:normal;word-break:normal}.profit-tool :is(#atm-example,#atm-income,#atm-cash,#crochet-example,#crochet-hourly,#crochet-channels) :is(th,td):last-child{white-space:nowrap}}

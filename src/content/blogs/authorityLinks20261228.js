@@ -14,7 +14,7 @@ export const authorityLinkFixes = {
   'is-a-cleaning-business-profitable': [add('assuming every invoiced dollar is available immediately.', `For typical rates, see ${link('/blogs/commercial-cleaning-prices/', 'office cleaning prices per square foot')}.`)],
   // Makers and resellers
   'break-even-multiple-products-sales-mix': [add('clearly labeled launch assumption.', `If candles are in your mix, find the cost of each one with the ${calc('candle-pricing-calculator', 'candle pricing calculator')}.`)],
-  'cost-plus-pricing': [add('so the next quote reflects real costs.', `Selling handmade candles? The ${calc('candle-pricing-calculator', 'candle pricing calculator')} adds wax, fragrance and jar costs for you.`)],
+  'cost-plus-pricing': [add('so the next quote reflects real costs.', `Selling handmade candles? The ${calc('candle-pricing-calculator', 'candle pricing calculator')} adds wax, fragrance and jar costs for you. For yarn and hours, use the ${calc('crochet-pricing-calculator', 'crochet pricing calculator')}.`)],
   'how-to-calculate-cost-of-goods-sold': [add('unrecovered operating costs interact.', `If you resell on an app, check its fees with the ${calc('poshmark-fee-calculator', 'Poshmark fee calculator')} or the ${calc('mercari-fee-calculator', 'Mercari fee calculator')}.`)],
   'small-business-inventory-management': [add('simply because they still have a system quantity.', `Clearing old stock on a resale app? See what you keep with the ${calc('mercari-fee-calculator', 'Mercari fee calculator')}.`)],
   'ecommerce-return-cost-per-order': [add('Verify your own gateway terms before forecasting.', `Resale apps have their own fees, so check yours with the ${calc('poshmark-fee-calculator', 'Poshmark fee calculator')}.`)],
@@ -22,7 +22,7 @@ export const authorityLinkFixes = {
   'free-shipping-threshold-profit': [add('revise those inputs as well.', `On Shopify, test the offer in the ${calc('shopify-profit-calculator', 'Shopify profit calculator')}.`)],
   // Services and local businesses
   'salon-service-pricing': [add('not just hands-on time.', `Pet groomers can do the same with the ${calc('dog-grooming-pricing-calculator', 'dog grooming pricing calculator')}.`)],
-  'small-business-ideas': [add('by a price before checking all the hours.', `You can test two popular ideas with the ${calc('vending-machine-profit-calculator', 'vending machine profit calculator')} and the ${calc('dog-grooming-pricing-calculator', 'dog grooming pricing calculator')}.`)],
+  'small-business-ideas': [add('by a price before checking all the hours.', `You can test three popular ideas with the ${calc('vending-machine-profit-calculator', 'vending machine profit calculator')}, the ${calc('atm-machine-profit-calculator', 'ATM machine profit calculator')} and the ${calc('dog-grooming-pricing-calculator', 'dog grooming pricing calculator')}.`)],
   // Food trucks
   'how-much-do-food-truck-owners-make': [add('$2,856 of owner income.', `Private events can add more. Price one with the ${calc('food-truck-catering-price-calculator', 'food truck catering price calculator')}.`)],
   'food-truck-startup-cost': [add('how much it costs to hire a food truck</a>.', `To quote your own event, use the ${calc('food-truck-catering-price-calculator', 'food truck catering price calculator')}.`)],

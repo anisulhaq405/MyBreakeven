@@ -33,6 +33,8 @@ export const decisionIntent = [
   ["small-business-benchmark-calculator", "compare small business costs and profit with IRS industry averages", ["lower-break-even-point"]],
   ["fixed-cost-calculator", "total fixed cost and fixed cost per unit from bills, total cost or two months", ["fixed-vs-variable-costs","high-low-method"]],
   ["proration-calculator", "prorated bill, subscription change and partial paycheck by days", ["gross-pay-vs-net-pay"]],
+  ["atm-machine-profit-calculator", "ATM owner monthly profit, cash tied up and break-even withdrawals", ["payback-period","small-business-ideas"]],
+  ["crochet-pricing-calculator", "crochet item price from yarn weight and hours, and real hourly pay", ["cost-plus-pricing","start-home-based-business"]],
   ["variable-cost-calculator", "total and average variable cost and average fixed cost", ["fixed-vs-variable-costs","marginal-cost"]],
   ["payback-period-calculator", "simple and discounted payback period", ["payback-period","capital-budgeting"]],
   ["business-loan-calculator", "Fixed-rate business term loan payments and costs", ["business-plan-for-business-loan"]],
