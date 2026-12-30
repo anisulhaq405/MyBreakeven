@@ -42,11 +42,12 @@ export const ctrGrowthTitles = {
     heading: 'Straight-line depreciation calculator',
     title: 'Straight-Line Depreciation: Formula + Example',
     description: 'Straight-line depreciation = (cost − residual value) ÷ useful life. Example: ($14,000 − $2,000) ÷ 5 years = $2,400 a year, or $200 a month. Free calculator.',
+    updated: '2026-12-30',
   },
   'cafe-opening-costs': {
-    title: 'Cost of Opening a Café + Monthly Expenses',
-    description: 'Example café: $40,000 to open, $50,000 with a cash cushion and $15,000 a month in fixed costs. See the monthly expense list and orders needed to break even.',
-    updated: '2026-12-09',
+    title: 'Cost of Opening a Café: Budget + Example',
+    description: 'Example café: $40,000 to open, or $50,000 with a cash cushion. See every opening cost, what changes it, and the 2,000 orders a month needed to break even.',
+    updated: '2026-12-30',
   },
   'capacity-planning': {
     title: 'Capacity Planning Example: Find the Bottleneck',

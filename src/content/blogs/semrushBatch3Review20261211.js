@@ -105,7 +105,7 @@ export const semrushBatch3Review = {
     ],
   },
   'photography-pricing-packages': {modified: semrushBatch3Date},
-  'cafe-opening-costs': {modified: semrushBatch3Date},
+  'cafe-opening-costs': {modified: '2026-12-30'},
   'operating-expenses': {
     modified: semrushBatch3Date,
     faqAdd: [
@@ -149,7 +149,7 @@ export const semrushBatch3LinkFixes = {
   'cafe-opening-costs': [
     ['The $40,000 illustration above shows the method and is not a typical-cost claim.</p>',
       'The $40,000 illustration above shows the method and is not a typical-cost claim. For a rough national range, <a href="https://pos.toasttab.com/blog/on-the-line/how-much-does-it-cost-to-open-a-coffee-shop">Toast</a> puts a coffee shop with seating at about $80,000 to $300,000, and a cart or kiosk at about $60,000.</p>'],
-    after('<h2>FAQs</h2>', faqItem('What should a café budget include?', 'One-time opening costs (deposits, fit-out, equipment, first stock, permits), monthly costs (rent, wages, ingredients, utilities, card fees) and a cash reserve for the first slow months. The table above shows each line.')),
+    after('<h2>FAQs</h2>', faqItem('What should a café budget include?', 'One-time opening costs (deposits, fit-out, equipment, first stock, permits), monthly costs (rent, wages, ingredients, utilities, card fees) and a cash reserve for the first slow months. The opening table above shows each one-time line.')),
   ],
   'cloud-accounting': [before('<h2 id="sources-scope">', cloudFirms)],
   'is-mobile-detailing-profitable': [after('<h2>FAQs</h2>', faqItem('How much do mobile car detailers make?', 'Employed detailers are counted by the U.S. Bureau of Labor Statistics as cleaners of vehicles and equipment. Their 2025 national median pay was about $17.23 an hour, or $35,830 a year (<a href="https://www.onetonline.org/link/localwages/53-7061.00">O*NET, BLS data</a>). An owner-operator earns the profit left after supplies, travel, insurance and vehicle costs, which depends on prices and jobs per week as shown above.'))],
