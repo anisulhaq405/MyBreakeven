@@ -47,6 +47,7 @@ optimized.add('how-much-do-coffee-shop-owners-make-20261214.webp');
 for (const name of ['how-much-to-charge-for-airbnb-cleaning','how-much-to-charge-for-window-cleaning','how-much-do-food-truck-owners-make','whatnot-seller-fees']) optimized.add(`${name}-20261220.webp`);
 // December 22, 2026 Excel margin guide.
 optimized.add('profit-margin-formula-excel-20261222.webp');
+for (const name of ['coffee-shop-monthly-expenses','how-many-dogs-should-a-groomer-groom-a-day','how-many-vending-machines-to-make-5000-a-month']) optimized.add(`${name}-20261230.webp`);
 // December 22, 2026 niche price calculators.
 for (const name of ['car-detailing-price-calculator','vending-machine-profit-calculator','cake-pricing-calculator']) optimized.add(`${name}-20261222.webp`);
 // December 23, 2026 seller, candle and grooming calculators.

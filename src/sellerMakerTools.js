@@ -346,6 +346,7 @@ export const sellerMakerTools = {
     ],
     related:[
       ['Find the hourly rate that covers your year', '/calculators/hourly-rate-calculator/'],
+      ['See how many dogs a day you need for your income goal', '/blogs/how-many-dogs-should-a-groomer-groom-a-day/'],
       ['See what no-shows cost you each month', '/calculators/salon-no-show-profit-loss-calculator/'],
       ['Test how many clients you can lose after a price rise', '/calculators/price-increase-calculator/'],
     ],

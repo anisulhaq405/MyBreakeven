@@ -157,6 +157,7 @@ export const nichePriceTools = {
       IRS_MILEAGE,
     ],
     related:[
+      ['See how many machines make $5,000 a month', '/blogs/how-many-vending-machines-to-make-5000-a-month/'],
       ['Add up every start-up cost', '/calculators/business-startup-cost-calculator/'],
       ['Compare it with owning an ATM', '/calculators/atm-machine-profit-calculator/'],
       ['Compare payback with uneven monthly profit', '/calculators/payback-period-calculator/'],

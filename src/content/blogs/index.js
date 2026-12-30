@@ -1,3 +1,4 @@
+import {blogGuides20261230} from './blogGuides20261230.js';
 import{combinedDay3Posts}from './combinedDay3.js';
 import{combinedDay2Posts}from './combinedDay2.js';
 import{combinedDay1Posts}from './combinedDay1.js';
@@ -310,7 +311,7 @@ import {semrushN2Guides} from './semrushN2Guides20261212.js';
 import {semrushN4Guides} from './semrushN4Guides20261214.js';
 import {nicheGuides20261220} from './nicheGuides20261220.js';
 import {excelGuides20261222} from './excelGuides20261222.js';
-export const blogPosts = [...excelGuides20261222,...nicheGuides20261220,...semrushN4Guides,...semrushN2Guides,...semrushN1Guides,marketResearchSmallBusiness,businessPlanForLoan,marketAnalysisExample,salonBoothRenterGuide,...sellerAndWarehouseGuides,pendingOCIPost,...beforePendingBlogPosts.map(applyPendingClose)].filter(isPublishedGuide).map(applyCtrReview);
+export const blogPosts = [...blogGuides20261230,...excelGuides20261222,...nicheGuides20261220,...semrushN4Guides,...semrushN2Guides,...semrushN1Guides,marketResearchSmallBusiness,businessPlanForLoan,marketAnalysisExample,salonBoothRenterGuide,...sellerAndWarehouseGuides,pendingOCIPost,...beforePendingBlogPosts.map(applyPendingClose)].filter(isPublishedGuide).map(applyCtrReview);
 
 export const blogModels = Object.freeze(
   [...new Set(blogPosts.map(post => post.tag).filter(tag => tag && tag !== "Break-Even Concepts"))],
