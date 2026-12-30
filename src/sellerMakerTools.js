@@ -255,6 +255,7 @@ export const sellerMakerTools = {
       ['Work out Etsy fees and Offsite Ads in detail', '/calculators/etsy-fee-calculator/'],
       ['Change a markup into a margin', '/calculators/markup-calculator/'],
       ['Price another handmade product with your hours included', '/calculators/cake-pricing-calculator/'],
+      ['Price crochet items by yarn and hours', '/calculators/crochet-pricing-calculator/'],
     ],
     nextStep:{title:'Selling mostly on Etsy?', description:'Add Offsite Ads, sales tax and your real postage to see what one Etsy order leaves you.', href:'/calculators/etsy-fee-calculator/', label:'Calculate Etsy fees →'},
   },

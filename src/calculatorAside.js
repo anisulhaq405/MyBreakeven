@@ -65,4 +65,6 @@ export const calculatorAside = {
   'small-business-benchmark-calculator': at('left'),
   'fixed-cost-calculator': at('right'),
   'proration-calculator': at('left'),
+  'atm-machine-profit-calculator': at('right'),
+  'crochet-pricing-calculator': at('right'),
 };
