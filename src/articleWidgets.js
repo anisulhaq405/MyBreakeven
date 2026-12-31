@@ -3,6 +3,7 @@ const loaders = {
   'operating-cash-flow': () => import('./OperatingCashFlowWidget.jsx'),
   'whatnot-seller-fees': () => import('./WhatnotFeeWidget.jsx'),
   'profitability-index': () => import('./ProfitabilityIndexWidget.jsx'),
+  'cash-flow-to-stockholders-and-creditors': () => import('./CashIdentityWidget.jsx'),
 };
 const loaded = new Map();
 

@@ -1,17 +1,17 @@
 import React, { useEffect, useRef } from 'react';
 import { ArrowRight } from 'lucide-react';
-import { calculatorDirectory } from './calculatorDirectoryData.js';
+import { calculatorNames } from './calculatorNameData.js';
 import { homeCalculatorGroups, industryCalculators, popularCalculators } from './homeCalculatorGroups.js';
 import './home-calculators.css';
 
-const names = Object.fromEntries(calculatorDirectory.map(([slug, tool]) => [slug, tool.name]));
+const names = Object.fromEntries(calculatorNames);
 
 export function PopularCalculators() {
   return (
     <section className="home-popular" aria-labelledby="popular-calculators-heading">
       <div className="home-popular-head">
         <h2 id="popular-calculators-heading">Popular free calculators</h2>
-        <a href="/tools/">See all {calculatorDirectory.length} calculators <ArrowRight aria-hidden="true" /></a>
+        <a href="/tools/">See all {calculatorNames.length} calculators <ArrowRight aria-hidden="true" /></a>
       </div>
       <ul className="home-popular-grid">
         {popularCalculators.map(([slug, label, summary]) => (

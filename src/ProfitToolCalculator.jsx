@@ -13,10 +13,11 @@ import {nicheCalculators, nicheDefaults, nicheInputs, nichePanelTitles, nicheRes
 import {sellerMakerCalculators, sellerMakerDefaults, sellerMakerInputs, sellerMakerPanelTitles, sellerMakerResults} from './sellerMakerToolViews.jsx';
 import {bidChartCateringCalculators, bidChartCateringDefaults, bidChartCateringInputs, bidChartCateringPanelTitles, bidChartCateringResults} from './bidChartCateringViews.jsx';
 import {fixedProrationCalculators, fixedProrationDefaults, fixedProrationInputs, fixedProrationPanelTitles, fixedProrationResults} from './fixedProrationViews.jsx';
+import {snowCalculators, snowDefaults, snowInputs, snowPanelTitles, snowResults} from './snowRemovalViews.jsx';
 import {atmCrochetCalculators, atmCrochetDefaults, atmCrochetInputs, atmCrochetPanelTitles, atmCrochetResults} from './atmCrochetViews.jsx';
 
 export const profitToolDefaults = {
-  contribution: {price:'50', variableCost:'30', units:'400', fixedCosts:'6000'},
+  contribution: {mode:'unit', price:'50', variableCost:'30', units:'400', fixedCosts:'6000', sales:'20000', variableTotal:'12000', totalUnits:'400'},
   markup: {mode:'markup', cost:'40', markup:'50', margin:'40', price:'55'},
   codb: {overhead:'18000', salary:'50000', taxRate:'25', sessions:'100', directCost:'60', hoursPerSession:'8'},
   tiktok: {region:'us', price:'30', shipping:'0', discount:'0', referralRate:'6', affiliateRate:'15', itemCost:'9', label:'5', packaging:'1', other:'0', goal:'10'},
@@ -31,16 +32,21 @@ export const profitToolDefaults = {
   carpet: {method:'rooms', rugLength:'10', rugWidth:'8', rugPrice:'3', rugPickup:'35', rugMinimum:'75', rooms:'4', roomPrice:'50', sqft:'1000', sqftPrice:'0.30', steps:'13', stepPrice:'3', stains:'1', stainPrice:'30', protector:'0', upholstery:'0', upholsteryPrice:'65', minimum:'125', laborHours:'3', laborRate:'25', supplies:'30', overhead:'45'},
   cleaningQuote: {property:'house', sqft:'2000', sqftPerHour:'500', cleaners:'2', laborRate:'25', supplies:'10', travel:'10', overhead:'30', margin:'25', addOns:'0', visits:'2'},
   variableCost: {mode:'perUnit', units:'500', materials:'6', labor:'4', packaging:'1.50', other:'0.50', totalVariable:'6000', totalCost:'10000', fixedCosts:'4000'},
-  payback: {mode:'even', investment:'50000', annualCash:'15000', years:'6', discountRate:'8', flows:['10000','15000','20000','20000','20000','','','','','']},
+  payback: {mode:'even', investment:'50000', annualCash:'15000', years:'6', discountRate:'8', flows:['10000','15000','20000','20000','20000','','','','',''], projects:[
+    {name:'New oven', investment:'20000', flows:['8000','8000','8000','8000','']},
+    {name:'Delivery van', investment:'30000', flows:['5000','10000','15000','15000','15000']},
+    {name:'Website', investment:'12000', flows:['3000','3000','3000','3000','3000']},
+  ]},
   ...nicheDefaults,
   ...sellerMakerDefaults,
   ...bidChartCateringDefaults,
   ...fixedProrationDefaults,
   ...atmCrochetDefaults,
+  ...snowDefaults,
 };
 
 const usdMoney = money;
-const calculators = {contribution:contributionMargin, markup:markupMargin, codb:photographyCodb, tiktok:tiktokShop, shopify:shopifyProfit, salesMix, payback:paybackPeriod, carpet:carpetCleaningPrice, cleaningQuote, variableCost, ...nicheCalculators, ...sellerMakerCalculators, ...bidChartCateringCalculators, ...fixedProrationCalculators, ...atmCrochetCalculators};
+const calculators = {contribution:contributionMargin, markup:markupMargin, codb:photographyCodb, tiktok:tiktokShop, shopify:shopifyProfit, salesMix, payback:paybackPeriod, carpet:carpetCleaningPrice, cleaningQuote, variableCost, ...nicheCalculators, ...sellerMakerCalculators, ...bidChartCateringCalculators, ...fixedProrationCalculators, ...atmCrochetCalculators, ...snowCalculators};
 const panelTitles = {
   contribution:['Your product','Contribution margin'], markup:['Your cost and price','Price, markup and margin'],
   codb:['Your yearly numbers','Your cost of doing business'], tiktok:['Your TikTok Shop order','Fees and profit per order'],
@@ -53,25 +59,40 @@ const panelTitles = {
   ...bidChartCateringPanelTitles,
   ...fixedProrationPanelTitles,
   ...atmCrochetPanelTitles,
+  ...snowPanelTitles,
 };
 export const tiktokUkDefaults = {region:'uk', price:'30', shipping:'0', discount:'0', referralRate:'9', affiliateRate:'15', vatRate:'20', itemCost:'9', label:'4', packaging:'1', other:'0', goal:'10'};
 export const officeQuoteDefaults = {property:'office', sqft:'5000', sqftPerHour:'2000', cleaners:'1', laborRate:'25', supplies:'10', travel:'10', overhead:'30', margin:'25', addOns:'0', visits:'4'};
 
 function ContributionInputs({values, set}) {
-  return <div className="tool-inputs">
+  const mode = <label className="tool-field" htmlFor="cm-mode"><span>What do you know?</span>
+    <select id="cm-mode" value={values.mode} onChange={event => set('mode', event.target.value)}>
+      <option value="unit">Price and cost of one unit</option>
+      <option value="totals">Total sales and total variable costs</option>
+    </select>
+  </label>;
+  if (values.mode === 'totals') return <>{mode}<div className="tool-inputs">
+    <Field id="cm-sales" label="Total sales for the period ($)" help="Sales after refunds and discounts." value={values.sales} onChange={v => set('sales', v)}/>
+    <Field id="cm-variable-total" label="Total variable costs ($)" help="Materials, commissions, card fees, shipping and job labor for the same period." value={values.variableTotal} onChange={v => set('variableTotal', v)}/>
+    <Field id="cm-fixed-total" label="Fixed costs for the period ($)" help="Rent, salaries, software and other costs that do not change with each sale." value={values.fixedCosts} onChange={v => set('fixedCosts', v)}/>
+    <Field id="cm-total-units" label="Units sold (optional)" help="Leave empty if you sell many different things." step="1" value={values.totalUnits} onChange={v => set('totalUnits', v)}/>
+  </div></>;
+  return <>{mode}<div className="tool-inputs">
     <Field id="cm-price" label="Selling price per unit ($)" help="What the customer pays for one unit, after any usual discount." value={values.price} onChange={v => set('price', v)}/>
     <Field id="cm-variable" label="Variable cost per unit ($)" help="Materials, packaging, payment fees, commission and other costs for one unit." value={values.variableCost} onChange={v => set('variableCost', v)}/>
     <Field id="cm-units" label="Units sold in the period" help="Use the same period as fixed costs, such as one month." step="1" value={values.units} onChange={v => set('units', v)}/>
     <Field id="cm-fixed" label="Fixed costs for the period ($)" help="Rent, salaries, software and other costs that do not change with each sale." value={values.fixedCosts} onChange={v => set('fixedCosts', v)}/>
-  </div>;
+  </div></>;
 }
 
 function ContributionResults({r}) {
   return <>
-    <Results rows={[['Contribution margin per unit', money(r.perUnit)], ['Contribution margin ratio', pct(r.ratio)], ['Total contribution margin', money(r.total)], ['Operating profit after fixed costs', money(r.profit)]]}/>
-    {r.perUnit > 0
+    <Results rows={[['Contribution margin per unit', r.perUnit === null ? 'Enter units to see this' : money(r.perUnit)], ['Contribution margin ratio', pct(r.ratio)], ['Total contribution margin', money(r.total)], ['Operating profit after fixed costs', money(r.profit)]]}/>
+    {r.totals && r.total > 0
+      ? <p className="profit-tool-note">You break even at <strong>{money(r.breakEvenSales)} of sales</strong>{r.breakEvenUnits !== null && <>, or {count(r.breakEvenUnits)} units</>}. Each extra $1 of sales adds {money(r.ratio)} of profit.</p>
+      : r.perUnit > 0
       ? <p className="profit-tool-note">You break even at <strong>{count(r.breakEvenUnits)} units</strong>, or {money(r.breakEvenSales)} of sales. Each extra unit adds {money(r.perUnit)} of profit.</p>
-      : <p className="profit-tool-note" role="status">Your price does not cover the variable cost, so each sale loses money before fixed costs. Raise the price or lower the variable cost.</p>}
+      : <p className="profit-tool-note" role="status">{r.totals ? 'Your sales do not cover the variable costs' : 'Your price does not cover the variable cost'}, so each sale loses money before fixed costs. Raise the price or lower the variable cost.</p>}
     <Breakdown caption="Income statement for the units entered" rows={[['Sales', money(r.revenue)], ['Variable costs', money(r.variableTotal)], ['Contribution margin', money(r.total)], ['Operating profit', money(r.profit)]]}/>
   </>;
 }
@@ -268,16 +289,31 @@ function SalesMixResults({r}) {
 function PaybackInputs({values, setValues}) {
   const set = (key, value) => setValues(previous => ({...previous, [key]: value}));
   const setFlow = (index, value) => setValues(previous => ({...previous, flows: previous.flows.map((flow, i) => i === index ? value : flow)}));
+  const setProject = (index, key, value) => setValues(previous => ({...previous, projects: previous.projects.map((project, i) => i === index ? {...project, [key]: value} : project)}));
+  const mode = <label className="tool-field" htmlFor="pb-mode"><span>What do you want to do?</span>
+    <select id="pb-mode" value={values.mode} onChange={event => set('mode', event.target.value)}>
+      <option value="even">One project, same cash every year</option>
+      <option value="uneven">One project, different cash each year</option>
+      <option value="compare">Compare up to 3 projects</option>
+    </select>
+  </label>;
+  if (values.mode === 'compare') return <>
+    {mode}
+    <Field id="pb-rate" label="Discount rate (%)" help="Use your cost of borrowing or required return." value={values.discountRate} onChange={v => set('discountRate', v)}/>
+    <div className="profit-mix-rows" role="group" aria-label="Projects">
+      {values.projects.map((project, index) => <fieldset key={index} className="profit-mix-row profit-project-row">
+        <legend>Project {index + 1}</legend>
+        <label className="tool-field" htmlFor={`pb-name-${index}`}><span>Name</span><input id={`pb-name-${index}`} type="text" value={project.name} onChange={event => setProject(index, 'name', event.target.value)}/></label>
+        <Field id={`pb-cost-${index}`} label="Cost ($)" value={project.investment} onChange={v => setProject(index, 'investment', v)}/>
+        {project.flows.map((flow, year) => <Field key={year} id={`pb-cash-${index}-${year}`} label={`Year ${year + 1} ($)`} value={flow} onChange={v => setProject(index, 'flows', project.flows.map((old, i) => i === year ? v : old))}/>)}
+      </fieldset>)}
+    </div>
+  </>;
   return <>
+    {mode}
     <div className="tool-inputs">
       <Field id="pb-investment" label="Initial investment ($)" help="Total cost paid at the start." value={values.investment} onChange={v => set('investment', v)}/>
       <Field id="pb-rate" label="Discount rate (%)" help="For discounted payback. Use your cost of borrowing or required return." value={values.discountRate} onChange={v => set('discountRate', v)}/>
-      <label className="tool-field" htmlFor="pb-mode"><span>Yearly cash inflow</span>
-        <select id="pb-mode" value={values.mode} onChange={event => set('mode', event.target.value)}>
-          <option value="even">Same every year</option>
-          <option value="uneven">Different each year</option>
-        </select>
-      </label>
     </div>
     {values.mode === 'even'
       ? <div className="tool-inputs">
@@ -289,6 +325,15 @@ function PaybackInputs({values, setValues}) {
 }
 
 function PaybackResults({r}) {
+  if (r.compare) return <>
+    <Results rows={[['Fastest payback', r.fastest ? r.fastest.name : 'None is repaid'], ['Highest net present value', r.highestNpv.name]]}/>
+    <div className="tool-table-wrap"><table>
+      <caption>Payback period for each project</caption>
+      <thead><tr><th scope="col">Project</th><th scope="col">Payback</th><th scope="col">Discounted</th><th scope="col">NPV</th></tr></thead>
+      <tbody>{r.compare.map((project, index) => <tr key={index}><th scope="row">{project.name}</th><td>{project.simple === null ? 'Not repaid' : `${project.simple.toFixed(2)} years`}</td><td>{project.discounted === null ? 'Not repaid' : `${project.discounted.toFixed(2)} years`}</td><td>{money(project.npv)}</td></tr>)}</tbody>
+    </table></div>
+    <p className="profit-tool-note">{r.highestNpv.npv <= 0 ? 'No project earns your discount rate over the years entered.' : r.fastest && r.fastest !== r.highestNpv ? `${r.fastest.name} returns your cash first, but ${r.highestNpv.name} earns more over the years entered. Choose the first if cash is tight.` : `${r.highestNpv.name} is ahead on both speed and total value.`}</p>
+  </>;
   return <>
     <Results rows={[['Payback period', yearsAndMonths(r.simple)], ['Payback in years', r.simple === null ? '—' : r.simple.toFixed(2)], ['Discounted payback period', yearsAndMonths(r.discounted)], ['Net present value', money(r.npv)]]}/>
     <div className="tool-table-wrap"><table>
@@ -422,8 +467,8 @@ function VariableCostResults({r}) {
   </>;
 }
 
-const inputs = {contribution:ContributionInputs, markup:MarkupInputs, codb:CodbInputs, tiktok:TiktokInputs, shopify:ShopifyInputs, carpet:CarpetInputs, variableCost:VariableCostInputs, ...nicheInputs, ...sellerMakerInputs, ...bidChartCateringInputs, ...fixedProrationInputs, ...atmCrochetInputs};
-const results = {contribution:ContributionResults, markup:MarkupResults, codb:CodbResults, tiktok:TiktokResults, shopify:ShopifyResults, salesMix:SalesMixResults, payback:PaybackResults, carpet:CarpetResults, cleaningQuote:CleaningQuoteResults, variableCost:VariableCostResults, ...nicheResults, ...sellerMakerResults, ...bidChartCateringResults, ...fixedProrationResults, ...atmCrochetResults};
+const inputs = {contribution:ContributionInputs, markup:MarkupInputs, codb:CodbInputs, tiktok:TiktokInputs, shopify:ShopifyInputs, carpet:CarpetInputs, variableCost:VariableCostInputs, ...nicheInputs, ...sellerMakerInputs, ...bidChartCateringInputs, ...fixedProrationInputs, ...atmCrochetInputs, ...snowInputs};
+const results = {contribution:ContributionResults, markup:MarkupResults, codb:CodbResults, tiktok:TiktokResults, shopify:ShopifyResults, salesMix:SalesMixResults, payback:PaybackResults, carpet:CarpetResults, cleaningQuote:CleaningQuoteResults, variableCost:VariableCostResults, ...nicheResults, ...sellerMakerResults, ...bidChartCateringResults, ...fixedProrationResults, ...atmCrochetResults, ...snowResults};
 
 // A kit brings its own form, engine and results, for a tool with data that other calculators should not load.
 export default function ProfitToolCalculator({tool, slug, kit}) {

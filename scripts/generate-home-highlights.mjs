@@ -66,6 +66,9 @@ await Promise.all(blogPosts.map(post => {
 const directoryCards = calculatorDirectory.map(([slug, page]) => [slug, Object.fromEntries(
   ['name','category','intro','mode','image','alt','theme'].map(key => [key, page[key]])
 )]);
+// The homepage only shows calculator names, so it does not load the full directory records.
+await writeFile(new URL('../src/calculatorNameData.js', import.meta.url),
+  `// Generated from the calculator registries before dev and build.\nexport const calculatorNames = ${JSON.stringify(calculatorDirectory.map(([slug, page]) => [slug, page.name]))};\n`);
 await writeFile(new URL('../src/calculatorDirectoryData.js', import.meta.url),
   `// Generated from the calculator registries before dev and build.\nexport const calculatorDirectory = ${JSON.stringify(directoryCards)};\nexport const calculatorCounts = ${JSON.stringify({industry:calculatorDirectory.filter(([,page])=>page.mode==='industry').length,tools:calculatorDirectory.filter(([,page])=>page.mode!=='industry').length})};\n`);
 

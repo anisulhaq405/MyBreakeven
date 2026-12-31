@@ -11,6 +11,12 @@ const ceilCents = value => Math.ceil(value * 100 - 1e-9) / 100;
 
 // Contribution margin: price minus variable cost, per unit and as a ratio of price.
 export function contributionMargin(input) {
+  if (input.mode === 'totals') {
+    const sales = num(input.sales), variableTotal = num(input.variableTotal), fixedCosts = num(input.fixedCosts), sold = input.totalUnits === '' || input.totalUnits == null ? 0 : num(input.totalUnits);
+    if (bad(sales, variableTotal, fixedCosts, sold) || sales <= 0 || variableTotal < 0 || fixedCosts < 0 || sold < 0) return {error:'Enter total sales above zero and zero or more for the other inputs.'};
+    const total = sales - variableTotal, ratio = total / sales, perUnit = sold > 0 ? total / sold : null;
+    return {totals: true, perUnit, ratio, total, revenue: sales, variableTotal, profit: total - fixedCosts, breakEvenUnits: perUnit > 0 ? Math.ceil(fixedCosts / perUnit - 1e-9) : null, breakEvenSales: total > 0 ? fixedCosts / ratio : null};
+  }
   const price = num(input.price), variable = num(input.variableCost), units = num(input.units), fixed = num(input.fixedCosts);
   if (bad(price, variable, units, fixed) || price <= 0 || variable < 0 || units < 0 || fixed < 0) return {error:'Enter a selling price above zero and zero or more for the other inputs.'};
   const perUnit = price - variable;
@@ -177,6 +183,7 @@ export function salesMix(input) {
 
 // Payback period: years until cumulative cash inflow repays the investment, with an optional discounted view.
 export function paybackPeriod(input) {
+  if (input.mode === 'compare') return comparePayback(input);
   const investment = num(input.investment), rate = num(input.discountRate) / 100;
   if (bad(investment, rate) || investment <= 0) return {error:'Enter an initial investment above zero.'};
   if (rate < 0) return {error:'Enter a discount rate of zero or more.'};
@@ -207,6 +214,19 @@ export function paybackPeriod(input) {
     flows, simple: simple.years, discounted: discounted.years, rows: simple.rows.map((row, i) => ({...row, discountedValue: discounted.rows[i].value, discountedCumulative: discounted.rows[i].cumulative})),
     totalInflow: fullTotal, netAfterPeriod: fullTotal - investment, npv: discounted.total - investment,
   };
+}
+
+// Up to three projects side by side. Each one is solved with the same uneven cash flow method.
+function comparePayback(input) {
+  const projects = (input.projects || [])
+    .map((project, index) => ({name: String(project.name || '').trim() || `Project ${index + 1}`, investment: project.investment, flows: project.flows}))
+    .filter(project => num(project.investment) > 0 || project.flows.some(flow => num(flow) > 0))
+    .map(project => ({name: project.name, investment: num(project.investment), ...paybackPeriod({mode: 'uneven', investment: project.investment, flows: project.flows.map(flow => flow === '' ? '0' : flow), discountRate: input.discountRate})}));
+  if (!projects.length) return {error: 'Enter the cost and yearly cash of at least one project.'};
+  const wrong = projects.find(project => project.error);
+  if (wrong) return {error: `${wrong.name}: ${wrong.error}`};
+  const best = (key, lower) => projects.filter(project => project[key] !== null).sort((a, b) => lower ? a[key] - b[key] : b[key] - a[key])[0] || null;
+  return {compare: projects, fastest: best('simple', true), highestNpv: best('npv', false)};
 }
 
 export const yearsAndMonths = years => {

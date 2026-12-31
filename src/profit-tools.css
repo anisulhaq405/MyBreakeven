@@ -5,6 +5,7 @@
 .profit-tool .tool-panel h3{margin:18px 0 0;font-size:17px}
 .profit-tool .profit-mix-rows{display:grid;gap:12px;margin-block:16px}
 .profit-tool .profit-mix-row{display:grid;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:10px;margin:0;padding:10px 12px 12px;border:1px solid var(--marketplace-border);border-radius:10px;min-width:0}
+.profit-tool .profit-project-row{grid-template-columns:repeat(2,minmax(0,1fr))}
 .profit-tool .profit-mix-row legend{font-weight:700;padding:0 4px}
 .profit-tool .profit-mix-row .tool-field input{min-height:38px}
 .profit-tool .profit-flow-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -22,4 +23,5 @@
 
 .profit-tool .tool-table-wrap table:has(tr>:nth-child(5)) tbody th{overflow-wrap:break-word}
 
-@media (max-width:600px){.profit-tool :is(#atm-example,#atm-income,#atm-cash,#crochet-example,#crochet-hourly,#crochet-channels) :is(th,td){overflow-wrap:normal;word-break:normal}.profit-tool :is(#atm-example,#atm-income,#atm-cash,#crochet-example,#crochet-hourly,#crochet-channels) :is(th,td):last-child{white-space:nowrap}}
+@media (max-width:600px){.profit-tool :is(#atm-example,#atm-income,#atm-cash,#crochet-example,#crochet-hourly,#crochet-channels,#snow-driveway-cost,#snow-commercial,#snow-visits,#snow-example,#payback-projects,#payback-discounted,#contribution-average,#contribution-raise) :is(th,td){overflow-wrap:normal;word-break:normal}.profit-tool :is(#atm-example,#atm-income,#atm-cash,#crochet-example,#crochet-hourly,#crochet-channels,#snow-driveway-cost,#snow-commercial,#snow-visits,#snow-example,#payback-projects,#payback-discounted,#contribution-average,#contribution-raise) :is(th,td):last-child{white-space:nowrap}}
+@media (max-width:600px){.profit-tool :is(#snow-contract,#snow-shoveling-rate) :is(th,td){overflow-wrap:normal;word-break:normal}}
