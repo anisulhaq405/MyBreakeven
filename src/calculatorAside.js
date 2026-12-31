@@ -67,4 +67,5 @@ export const calculatorAside = {
   'proration-calculator': at('left'),
   'atm-machine-profit-calculator': at('right'),
   'crochet-pricing-calculator': at('right'),
+  'snow-removal-price-calculator': at('right'),
 };

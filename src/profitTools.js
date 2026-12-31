@@ -6,22 +6,29 @@ const reviewed = profitToolsDate;
 
 export const profitTools = {
   'contribution-margin-calculator': {
-    mode:'profitTool', kind:'contribution', category:'Pricing & profit', reviewed,
+    mode:'profitTool', kind:'contribution', category:'Pricing & profit', reviewed:'2026-12-31',
     name:'Contribution Margin Calculator',
     title:'Contribution Margin Calculator (Unit & Ratio)',
-    description:'Free contribution margin calculator. Enter price, variable cost and units to get contribution per unit, the CM ratio, total contribution and break-even units.',
-    intro:'Find out how much each sale leaves to pay your fixed costs. Enter your price and variable cost to get contribution margin per unit, the contribution margin ratio and your break-even point.',
+    description:'Free contribution margin calculator. Use one unit or your total sales to get contribution per unit, the ratio, total contribution and your break-even point.',
+    intro:'See how much each sale leaves to pay your fixed costs. Enter one unit, or your total sales and variable costs, to get your contribution margin, ratio and break-even point.',
     answer:'Contribution margin per unit = selling price − variable cost per unit. The contribution margin ratio = contribution per unit ÷ price. Example: a $50 product with $30 of variable cost has a $20 contribution margin and a 40% ratio. With $6,000 of monthly fixed costs, you break even at 300 units.',
     image:'/images/tools/contribution-margin-calculator-20261209.webp',
     alt:'Contribution margin calculator showing a $50 price, $30 variable cost and $20 contribution per unit',
     theme:{'--tool-accent':'#0f766e','--tool-dark':'#134e4a','--tool-soft':'#ecfdf8'},
     guide:'/blogs/calculate-contribution-margin/', guideLabel:'Read how to calculate contribution margin step by step',
-    features:['Contribution margin per unit and as a percentage of price','Total contribution, total variable cost and operating profit for your volume','Break-even units and break-even sales from the same inputs','Plain warnings when price does not cover variable cost'],
+    features:['Works from one unit or from total sales and total variable costs','Contribution margin per unit and as a percentage of price','Total contribution, total variable cost and operating profit for your volume','Break-even units and break-even sales from the same inputs','Plain warnings when price does not cover variable cost'],
     sections:[
-      {id:'contribution-formula',title:'Contribution margin formula',paragraphs:[
+      {id:'contribution-formula',title:'Contribution margin formula: per unit, ratio and total',paragraphs:[
         'Contribution margin per unit = selling price per unit − variable cost per unit.',
         'Contribution margin ratio = contribution margin per unit ÷ selling price per unit. Multiply by 100 to show it as a percentage.',
         'Total contribution margin = contribution margin per unit × units sold. It is the money available to pay fixed costs such as rent, software and salaries. Whatever is left after fixed costs is operating profit.',
+      ]},
+      {id:'contribution-steps',title:'How to calculate contribution margin',steps:[
+        'Write down the price of one unit after your usual discount. Example: $50.',
+        'Add the costs that come with that one sale: materials, packaging, card fee and commission. Example: $30.',
+        'Subtract: $50 − $30 = $20. This is the contribution margin per unit.',
+        'Divide by the price: $20 ÷ $50 = 40%. This is the contribution margin ratio.',
+        'Multiply by units sold: $20 × 400 = $8,000. This is the total contribution.',
       ]},
       {id:'contribution-example',title:'Worked example: a $50 product',table:{
         caption:'Fictional product selling 400 units a month',
@@ -35,6 +42,18 @@ export const profitTools = {
           ['Break-even sales','$6,000 ÷ 40%','$15,000'],
         ],
       },after:['Every unit above 300 adds $20 of profit, as long as the price and variable cost stay the same.']},
+      {id:'contribution-total',title:'How to calculate total contribution margin from sales',paragraphs:[
+        'You do not need the price of each item. Total contribution margin = total sales − total variable costs. Choose “Total sales and total variable costs” in the calculator.',
+        'Example: a shop sells $20,000 in a month. Stock, packaging and card fees cost $12,000. Contribution is $20,000 − $12,000 = $8,000, and the ratio is $8,000 ÷ $20,000 = 40%. With $6,000 of fixed costs, $2,000 is left as profit and the shop breaks even at $15,000 of sales.',
+      ]},
+      {id:'contribution-average',title:'Average contribution margin for several products',paragraphs:[
+        'Do not average the margins alone. Give each product its share of units sold.',
+      ],table:{caption:'Weighted average contribution margin',headers:['Product','Per unit','Share of units','Weighted'],rows:[
+        ['Product A','$20','75%','$15.00'],['Product B','$8','25%','$2.00'],['Average','','100%','$17.00'],
+      ]},after:['A simple average of $20 and $8 would say $14, which is wrong for this mix. The sales mix break-even calculator does this for up to five products.']},
+      {id:'contribution-raise',title:'How to increase contribution margin',table:{caption:'One change at a time on the $50 product, $6,000 fixed costs',headers:['Change','Contribution','Ratio','Break-even'],rows:[
+        ['Today','$20.00','40%','300 units'],['Price up 5% to $52.50','$22.50','42.9%','267 units'],['Variable cost down 10% to $27','$23.00','46%','261 units'],['Price down 10% to $45','$15.00','33.3%','400 units'],
+      ]},after:['A small price or cost change moves break-even a lot. Check that customers accept the new price before you plan on it.']},
       {id:'contribution-variable-costs',title:'Which costs count as variable?',paragraphs:[
         'A variable cost rises when you sell one more unit. Common examples are materials, packaging, payment processing fees, sales commissions, shipping you pay per order and hourly labor that is only paid when the job is done.',
         'Rent, insurance, salaried staff, software subscriptions and loan payments usually stay the same each month, so they are fixed costs. Leave them out of variable cost and enter them under fixed costs instead. Counting a cost in both places makes the margin look worse than it is.',
@@ -48,6 +67,7 @@ export const profitTools = {
     ],
     assumptions:'The calculator uses one product or one average unit, with a constant price and variable cost across the volume you enter. Fixed costs are for the same period as the units. Results are before income tax. For several products with different margins, use the sales mix break-even calculator.',
     faq:[
+      ['What is the contribution margin formula?','Contribution margin = sales − variable costs. For one unit it is price − variable cost per unit. Divide the result by the price, or by total sales, to get the contribution margin ratio.'],
       ['What is a good contribution margin ratio?','It depends on your fixed costs and volume. A business with high rent and salaries needs a higher ratio or more sales. Compare your ratio with what you need: fixed costs ÷ expected sales gives the minimum ratio for break-even.'],
       ['Is contribution margin the same as gross margin?','No. Gross margin subtracts cost of goods sold, which can include some fixed production costs. Contribution margin subtracts only variable costs, including variable selling costs such as payment fees and commissions.'],
       ['Can contribution margin be negative?','Yes. If the variable cost per unit is higher than the price, each sale loses money before fixed costs. Raise the price or cut the variable cost before trying to sell more.'],
@@ -419,23 +439,43 @@ export const profitTools = {
   },
 
   'payback-period-calculator': {
-    mode:'profitTool', kind:'payback', category:'Business Financial Analysis', reviewed,
+    mode:'profitTool', kind:'payback', category:'Business Financial Analysis', reviewed:'2026-12-31',
     name:'Payback Period Calculator',
     title:'Payback Period Calculator: Simple & Discounted',
-    description:'Calculate how long an investment takes to pay back. Enter even or uneven yearly cash flows to get the simple and discounted payback period in years and months.',
-    intro:'Find out how long it takes for an investment, such as new equipment, a van or a second location, to earn back what it cost. Use the same cash every year or enter each year separately.',
+    description:'Free payback period calculator. Enter even or uneven yearly cash, or compare 3 projects, to see simple and discounted payback in years and months, plus NPV.',
+    intro:'See how long new equipment, a van or a second location takes to earn back its cost. Enter one project or compare up to three side by side.',
     answer:'Payback period = initial investment ÷ yearly cash inflow, when the cash is the same every year. Example: a $50,000 investment that brings in $15,000 a year pays back in 3.33 years (3 years 4 months). At an 8% discount rate the discounted payback is about 4 years 1 month.',
     image:'/images/tools/payback-period-calculator-20261209.webp',
     alt:'Payback period calculator showing a $50,000 investment paying back in 3 years 4 months',
     theme:{'--tool-accent':'#0369a1','--tool-dark':'#0c4a6e','--tool-soft':'#f0f9ff'},
     guide:'/blogs/payback-period/', guideLabel:'Read the payback period guide with uneven cash flows',
-    features:['Even yearly cash flow or up to 10 uneven years','Simple payback and discounted payback in years and months','Year-by-year table of cumulative cash','Total cash return and net present value at your discount rate'],
+    features:['Compare up to 3 projects side by side','Even yearly cash flow or up to 10 uneven years','Simple payback and discounted payback in years and months','Year-by-year table of cumulative cash','Total cash return and net present value at your discount rate'],
     sections:[
       {id:'payback-formula',title:'Payback period formula',paragraphs:[
         'Even cash flows: payback period = initial investment ÷ yearly cash inflow.',
         'Uneven cash flows: add up each year’s cash until the total reaches the investment. Payback = the years before that point + (amount still to recover ÷ cash in the payback year).',
         'Discounted payback does the same thing, but first divides each year’s cash by (1 + discount rate) raised to the year number. It shows how long it takes once you account for the time value of money.',
       ]},
+      {id:'payback-steps',title:'How to calculate the payback period',steps:[
+        'Write down the full cost on day one, including delivery and setup.',
+        'Estimate the extra cash it brings in each year, after its own running costs.',
+        'If the cash is the same every year, divide: $50,000 ÷ $15,000 = 3.33 years.',
+        'If it changes, add the years until you pass the cost. Then add the part of the last year you need.',
+        'Turn the decimal into months: 0.33 × 12 = 4 months.',
+      ]},
+      {id:'payback-projects',title:'Calculate the payback period for each project',paragraphs:[
+        'When you can afford only one project, work out all of them the same way. These three are the example in the calculator. Choose “Compare up to 3 projects” to use your own.',
+      ],table:{caption:'Three projects compared at an 8% discount rate',headers:['Project','Cost','Yearly cash','Payback','NPV'],rows:[
+        ['New oven','$20,000','$8,000 for 4 years','2.50 years','$6,497'],
+        ['Delivery van','$30,000','$5,000, $10,000, then $15,000 for 3 years','3.00 years','$16,345'],
+        ['Website','$12,000','$3,000 for 5 years','4.00 years','−$22'],
+      ]},after:[
+        'The oven returns its cost first: $20,000 ÷ $8,000 = 2.5 years. The van has $5,000 + $10,000 + $15,000 = $30,000 after exactly 3 years. The website needs 4 years.',
+        'The van takes longer than the oven but earns more in total. The website pays back, yet its net present value is just below zero, so it earns slightly less than 8% a year. This is why you should look at both numbers.',
+      ]},
+      {id:'payback-discounted',title:'Discounted payback period example',paragraphs:[
+        'A dollar next year is worth less than a dollar today. Divide each year’s cash by 1.08, then 1.08², and so on. Here is the $50,000 example with uneven cash.',
+      ],table:{caption:'Discounted payback at 8%',headers:['Year','Cash','Worth today','Running total'],rows:[['1','$10,000','$9,259','$9,259'],['2','$15,000','$12,860','$22,119'],['3','$20,000','$15,877','$37,996'],['4','$20,000','$14,701','$52,697']]},after:['After year 3 you still need $12,004. Year 4 brings $14,701 in today’s money, so discounted payback is 3 + $12,004 ÷ $14,701 = 3.82 years.']},
       {id:'payback-example',title:'Worked example: $50,000 of new equipment',table:{
         caption:'Fictional investment with uneven yearly cash inflows',
         headers:['Year','Cash inflow','Cumulative cash','Still to recover'],
@@ -457,8 +497,9 @@ export const profitTools = {
     ],
     assumptions:'Cash inflows are assumed to arrive evenly through each year, so part-year results are estimated by straight-line within that year. The investment is paid at the start. Discounted figures use one yearly rate for every year. Taxes, financing payments and a resale value are only included if you build them into the yearly cash flows.',
     faq:[
+      ['How do I choose between two projects with the payback period?','Work out the payback of each one, then compare net present value. If cash is tight, the faster payback is safer. If you can wait, the higher net present value earns more. Choose “Compare up to 3 projects” to see both.'],
       ['What is a good payback period?','It depends on the risk and the life of the asset. Many small businesses look for equipment to pay back well within its useful life, often in 2 to 3 years. Riskier projects need a shorter payback.'],
-      ['How do I calculate payback with uneven cash flows?','Add the yearly cash until the total passes the investment. Take the full years before that, then add the remaining amount divided by the cash in the payback year. Choose “Different each year” to do this automatically.'],
+      ['How do I calculate payback with uneven cash flows?','Add the yearly cash until the total passes the investment. Take the full years before that, then add the remaining amount divided by the cash in the payback year. Choose “One project, different cash each year” to do this automatically.'],
       ['What is the difference between payback and discounted payback?','Simple payback adds cash as it arrives. Discounted payback first reduces future cash by a discount rate, so it always takes longer and is closer to the investment’s true value.'],
       ['Why does the calculator say “not repaid”?','The total cash you entered is less than the investment. Add more years, increase the yearly cash or reconsider the investment.'],
       ['Is payback period the same as ROI?','No. Payback measures time to recover the money. ROI measures how much you earn compared with what you invested. Use the business ROI calculator for that.'],

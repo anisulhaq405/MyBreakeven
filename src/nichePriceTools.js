@@ -240,6 +240,7 @@ export const nichePriceTools = {
       IRS_MILEAGE, SQUARE,
     ],
     related:[
+      ['See what three US bakeries charge by cake size', '/blogs/how-much-does-a-custom-cake-cost/'],
       ['Work out the ingredient cost of one recipe', '/calculators/recipe-cost-calculator/'],
       ['Turn a cost into a price with markup or margin', '/calculators/markup-calculator/'],
       ['Start a home-based business', '/blogs/start-home-based-business/'],

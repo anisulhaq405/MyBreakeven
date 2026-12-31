@@ -9,8 +9,9 @@ import {costBenefitReview} from '../src/content/blogs/costBenefitReview20261214.
 import {oldPagesGuideReview} from '../src/content/blogs/oldPagesReview20261219.js';
 import {gscFastRankGuideReview} from '../src/content/blogs/gscFastRank20261226.js';
 import {blogReview20261230} from '../src/content/blogs/blogReview20261230.js';
+import {blogReview20261231} from '../src/content/blogs/blogReview20261231.js';
 export {semrushBatch3Review};
 // Pages whose dateModified may stay on an earlier growth date (batches 3, 4 and N4).
 export const semrushDateFlex = {...semrushBatch3Review, ...semrushBatch4Review, ...semrushN4Review};
-export const semrushFaqExtra = slug => [semrushBatch2Review, semrushBatch3Review, semrushBatch4Review, semrushN4Review, costBenefitReview, oldPagesGuideReview, gscFastRankGuideReview, blogReview20261230].reduce((n, r) => n + (r[slug]?.faqAdd?.length || 0), 0)
+export const semrushFaqExtra = slug => [semrushBatch2Review, semrushBatch3Review, semrushBatch4Review, semrushN4Review, costBenefitReview, oldPagesGuideReview, gscFastRankGuideReview, blogReview20261230, blogReview20261231].reduce((n, r) => n + (r[slug]?.faqAdd?.length || 0), 0)
   + [semrushBatch2Tools, semrushBatch3Tools].reduce((n, t) => n + (t[slug]?.faq?.length || 0), 0);
