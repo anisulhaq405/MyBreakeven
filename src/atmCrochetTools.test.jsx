@@ -27,18 +27,18 @@ describe('ATM profit', () => {
   it('matches the worked example', () => {
     const r = atm();
     expect([r.fees, r.interchange, -r.location, -r.bills, -r.travel, -r.cashCost, r.profit].map(usd)).toEqual(rows(ATM, 'atm-example').map(row => row[2]));
-    expect(r2(r.income - r.profit)).toBe(242.07); expect(r.cashTied).toBe(3720); expect(r.invested).toBe(7220); expect(r.cashOut).toBe(10800);
-    expect([r2(r.time), r2(r.afterTime)]).toEqual([83.08, 259.85]);
+    expect(r2(r.income - r.profit)).toBe(242.28); expect(r.cashTied).toBe(3720); expect(r.invested).toBe(7220); expect(r.cashOut).toBe(10800);
+    expect([r2(r.time), r2(r.afterTime)]).toEqual([83.08, 259.65]);
     expect([r.paybackMonths.toFixed(1), r.paybackAfterTimeMonths.toFixed(1), r.refills.toFixed(2)]).toEqual(['10.2', '13.5', '4.15']);
   });
   it('matches the location, load and share figures in the text', () => {
     expect([50, 200, 500].map(n => { const r = atm({perDay:String(n / 30)}); return [usd(r.profit), usd(r.afterTime)]; })).toEqual(rows(ATM, 'atm-income').map(row => row.slice(1)));
     expect(['2000', '3000', '6000'].map(load => { const r = atm({load}); return [`${r.refillEvery.toFixed(1)} days`, '$' + r.cashTied.toLocaleString('en-US'), usd(r.afterTime)]; })).toEqual(rows(ATM, 'atm-cash').map(row => row.slice(1)));
-    expect(atm().deals.map(deal => r2(deal.profit))).toEqual([432.93, 342.93, 252.93, 270.93, 162.93]); expect(atm().deals[4].location).toBe(270);
-    expect(r2(atm({shareType:'percent', locationShare:'30'}).profit)).toBe(270.93);
+    expect(atm().deals.map(deal => r2(deal.profit))).toEqual([432.72, 342.72, 252.72, 270.72, 162.72]); expect(atm().deals[4].location).toBe(270);
+    expect(r2(atm({shareType:'percent', locationShare:'30'}).profit)).toBe(270.72);
     expect(r2(atm({surcharge:'3.50'}).profit - atm().profit)).toBe(90);
     expect(atm({surcharge:'3.50', perDay:String(6 * 0.84)}).profit).toBeGreaterThan(atm().profit); expect(atm({surcharge:'3.50', perDay:String(6 * 0.83)}).profit).toBeLessThan(atm().profit);
-    expect(r2(atm({perDay:'3'}).profit)).toBe(112.72); expect(atm({perDay:'3'}).paybackMonths.toFixed(0)).toBe('31'); expect(atm({perDay:'12'}).paybackMonths.toFixed(1)).toBe('4.4');
+    expect(r2(atm({perDay:'3'}).profit)).toBe(112.61); expect(atm({perDay:'3'}).paybackMonths.toFixed(0)).toBe('31'); expect(atm({perDay:'12'}).paybackMonths.toFixed(1)).toBe('4.4');
   });
   it('reaches zero exactly at the break-even use', () => {
     for (const patch of [{}, {perDay:'1'}, {shareType:'percent', locationShare:'50'}, {averageCash:'200'}, {settleDays:'0'}]) {

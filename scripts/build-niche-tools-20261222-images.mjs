@@ -27,13 +27,13 @@ const packs = ['#f97316', '#facc15', '#22c55e', '#3b82f6', '#ec4899', '#a855f7']
 const snack = (x, y, c) => `<path d="M${x} ${y + 4} l5 -5 5 5 5 -5 5 5 5 -5 5 5 5 -5 5 5 V${y + 56} l-5 5 -5 -5 -5 5 -5 -5 -5 5 -5 -5 -5 5 -5 -5 Z" fill="${c}"/><rect x="${x + 7}" y="${y + 20}" width="26" height="16" rx="4" fill="#ffffff" opacity=".85"/>`;
 const can = (x, y, c) => `<rect x="${x + 4}" y="${y + 6}" width="32" height="52" rx="6" fill="${c}"/><rect x="${x + 7}" y="${y + 2}" width="26" height="6" rx="3" fill="#cbd5e1"/><path d="M${x + 4} ${y + 40} L${x + 36} ${y + 22} V${y + 32} L${x + 4} ${y + 50} Z" fill="#ffffff" opacity=".75"/>`;
 const shelves = [0, 1, 2, 3].map(r => [0, 1, 2, 3, 4].map(c => (r < 2 ? snack : can)(104 + c * 54, 122 + r * 92, packs[(r * 2 + c) % 6])).join('') + `<rect x="94" y="${186 + r * 92}" width="284" height="8" fill="#94a3b8"/>`).join('');
-const money = [['Snacks and drinks', '$300.00', 300, '#fb923c'], ['Location, 10%', '$60.00', 60, '#fdba74'], ['Card fees and reader', '$34.98', 34.98, '#fdba74'], ['Driving', '$30.40', 30.4, '#fdba74'], ['Repairs and expired stock', '$24.00', 24, '#fdba74']];
+const money = [['Snacks and drinks', '$300.00', 300, '#fb923c'], ['Location, 10%', '$60.00', 60, '#fdba74'], ['Card fees and reader', '$34.98', 34.98, '#fdba74'], ['Driving', '$30.60', 30.6, '#fdba74'], ['Repairs and expired stock', '$24.00', 24, '#fdba74']];
 const vending = page(`<rect width="1200" height="675" fill="#fff7ed"/><rect y="600" width="1200" height="75" fill="#fed7aa"/>
   <rect x="60" y="48" width="460" height="566" rx="20" fill="#c2410c"/><rect x="84" y="98" width="304" height="400" rx="10" fill="#1e293b"/><rect x="92" y="106" width="288" height="384" rx="6" fill="#f1f5f9"/>${shelves}
   ${t(236, 84, 'SNACKS & DRINKS', 24, '#ffffff', 800, 'middle')}<rect x="410" y="120" width="88" height="54" rx="8" fill="#0f172a"/>${t(454, 156, '$2.00', 25, '#4ade80', 700, 'middle')}<rect x="410" y="192" width="88" height="112" rx="8" fill="#7c2d12"/>${[0, 1, 2, 3, 4, 5, 6, 7, 8].map(i => `<circle cx="${430 + (i % 3) * 24}" cy="${214 + Math.floor(i / 3) * 34}" r="9" fill="#fed7aa"/>`).join('')}<rect x="414" y="322" width="80" height="64" rx="8" fill="#0f172a"/><path d="M440 366 a14 14 0 0 1 0 -24 M450 371 a24 24 0 0 1 0 -34 M460 376 a34 34 0 0 1 0 -44" stroke="#ffffff" stroke-width="4" fill="none" stroke-linecap="round" transform="rotate(180 452 354)"/><rect x="104" y="520" width="264" height="62" rx="8" fill="#431407"/>${t(236, 560, 'PUSH', 21, '#fdba74', 700, 'middle')}
   ${t(570, 92, 'Where $600 of monthly', 40, '#431407', 800)}${t(570, 140, 'vending sales goes', 40, '#431407', 800)}
   ${money.map(([l, a, v, c], i) => { const y = 176 + i * 62; return `${t(570, y + 22, l, 24, '#431407', 600)}${t(1140, y + 22, a, 25, '#431407', 700, 'end')}<rect x="570" y="${y + 32}" width="570" height="11" rx="5" fill="#ffedd5"/><rect x="570" y="${y + 32}" width="${Math.max(14, 570 * v / 600)}" height="11" rx="5" fill="${c}"/>`; }).join('')}
-  <rect x="570" y="492" width="570" height="92" rx="14" fill="#166534"/>${t(598, 549, 'You keep', 30, '#ffffff')}${t(1112, 553, '$150.62', 44, '#ffffff', 800, 'end')}${t(570, 645, 'Example: 10 items a day at $2, before pay for your time', 22, '#431407', 500)}`);
+  <rect x="570" y="492" width="570" height="92" rx="14" fill="#166534"/>${t(598, 549, 'You keep', 30, '#ffffff')}${t(1112, 553, '$150.42', 44, '#ffffff', 800, 'end')}${t(570, 645, 'Example: 10 items a day at $2, before pay for your time', 22, '#431407', 500)}`);
 
 // ---------- Cake: a three-tier cake with servings called out ----------
 const drip = (x, w, y) => { const n = Math.round(w / 34); let d = `M${x} ${y} H${x + w} V${y + 18}`; for (let i = n; i > 0; i--) { const cx = x + (i - 0.5) * w / n; const depth = [26, 44, 32, 52][i % 4]; d += ` Q${cx + w / n / 2} ${y + depth} ${cx} ${y + depth} Q${cx - w / n / 2} ${y + depth} ${cx - w / n / 2} ${y + 16}`; } return `<path d="${d} Z" fill="#be185d"/>`; };
@@ -64,6 +64,6 @@ const pnl = page(`<rect width="1200" height="675" fill="#ecfdf5"/><rect y="590" 
 await mkdir('public/images/tools', {recursive: true});
 const save = async (svg, base, sizes) => { for (const w of sizes) await sharp(Buffer.from(svg)).resize(w).webp({quality: 86}).toFile(`public/images/${base}${w === 1200 ? '' : '-' + w}.webp`); };
 await save(detailing, 'tools/car-detailing-price-calculator-20261222', [1200, 800, 400]);
-await save(vending, 'tools/vending-machine-profit-calculator-20261222', [1200, 800, 400]);
+await save(vending, 'tools/vending-machine-profit-calculator-20270102', [1200, 800, 400]);
 await save(cake, 'tools/cake-pricing-calculator-20261222', [1200, 800, 400]);
 await save(pnl, 'resources/cleaning-business-profit-and-loss-template-preview', [1200, 800]);

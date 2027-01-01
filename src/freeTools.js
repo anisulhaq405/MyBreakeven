@@ -24,6 +24,7 @@ import {depositTools} from './depositTools.js';
 import {reviewDiscount} from './discountReview.js';
 import {reviewPriceIncrease} from './priceIncreaseReview.js';
 import {reviewNetCashFlow} from './netCashFlowReview.js';
+import {toolLinks20270101} from './toolLinks20270101.js';
 import {reviewNetCashFlowCtr, toolCtrTitles, reviewToolTitle, reviewPayPalCtr, registerToolOriginal} from './netCashFlowCtrReview.js';
 import {topicFeatureImageFor, withTopicFeatureImage} from './topicFeatureImages.js';
 import {gscWeakTools, applyGscWeakTool} from './gscWeakPages20261215.js';
@@ -121,6 +122,9 @@ freeTools['equivalent-ratio-calculator']=registerToolOriginal({...freeTools['equ
 freeTools['recipe-cost-calculator']=registerToolOriginal({...freeTools['recipe-cost-calculator'],related:[...(freeTools['recipe-cost-calculator'].related||[]),['Price a finished cake with your hours and servings','/calculators/cake-pricing-calculator/']]},freeTools['recipe-cost-calculator']);
 // December 28, 2026: point three calculators to newer calculators for the same business.
 for (const [slug, related] of Object.entries(authorityToolLinks)) freeTools[slug]=registerToolOriginal({...freeTools[slug],related:[...(freeTools[slug].related||[]),related]},freeTools[slug]);
+
+// January 1, 2027: links to the day 2 pages.
+for (const [slug, related] of Object.entries(toolLinks20270101)) freeTools[slug]=registerToolOriginal({...freeTools[slug],related:[...(freeTools[slug].related||[]),related]},freeTools[slug]);
 
 // December 15, 2026: each calculator in the topic-image batch shows its own worked example as the featured image.
 for (const [slug, tool] of Object.entries(freeTools)) {

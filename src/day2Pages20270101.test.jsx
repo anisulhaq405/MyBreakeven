@@ -33,11 +33,11 @@ describe('January 1 pages', () => {
     const atm = patch => atmProfit({...atmCrochetDefaults.atm, ...patch}), base = atm();
     for (const n of [50, 100, 180, 300, 500]) {const r = atm({perDay: String(n / 30)}); has(ATM, cells(n, usd(r.income), usd(r.profit)));}
     has(ATM, usd(base.afterTime), usd(base.time), usd(-base.travel), usd(-base.cashCost), usd(base.profit + 45 - 2250 / 24));
-    expect(base.deals.map(deal => usd(deal.profit))).toEqual(['$432.93', '$342.93', '$252.93', '$270.93', '$162.93']);
+    expect(base.deals.map(deal => usd(deal.profit))).toEqual(['$432.72', '$342.72', '$252.72', '$270.72', '$162.72']);
     for (const deal of base.deals) has(ATM, `<td>${usd(deal.profit)}</td>`);
     has(ATM, usd(atm({locationShare: '0', miles: '0'}).profit)); expect(usd(atm({locationShare: '0', miles: '0'}).profit)).toBe('$464.50');
     for (const n of [1, 3, 5, 10]) has(ATM, cells(n, whole(base.profit * n), whole(base.profit * n * 12), whole(base.invested * n)));
-    expect(usd(base.profit / 30)).toBe('$11.43'); expect(Math.ceil(5000 / base.profit)).toBe(15); expect(Math.ceil(5000 / atm({perDay: String(500 / 30)}).profit)).toBe(5);
+    expect(usd(base.profit / 30)).toBe('$11.42'); expect(Math.ceil(5000 / base.profit)).toBe(15); expect(Math.ceil(5000 / atm({perDay: String(500 / 30)}).profit)).toBe(5);
     expect(atm({perDay: String(100 / 30)}).paybackMonths.toFixed(0)).toBe('25'); expect(base.paybackMonths.toFixed(0)).toBe('10');
   });
   it('solves the machine example, its three cases and the year-one deduction', () => {

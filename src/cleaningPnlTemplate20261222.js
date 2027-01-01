@@ -47,7 +47,7 @@ export const cleaningPnlResources = {[route]: {
         ['Cleaner wages', 'Direct', '26'], ['Employer payroll taxes', 'Direct', '23'], ['Subcontractors (1099)', 'Direct', '11'], ['Sprays, cloths, gloves', 'Direct', '22'], ['Mileage or fuel', 'Direct', '9'],
         ['Ads and lead sites', 'Overhead', '8'], ['Insurance, including workers’ comp', 'Overhead', '15'], ['Vacuum repairs', 'Overhead', '21'], ['Licenses', 'Overhead', '23'], ['Your own draw', 'Not an expense', 'None'],
       ]}, after: [
-        'For mileage, the IRS business rate is 72.5 cents a mile for January to June 2026 and 76 cents from July 1, 2026. If you use that rate, do not also enter fuel, repairs and insurance for the same car.',
+        'For mileage, the IRS business rate is 76.5 cents a mile for 2027. For 2026 driving, use 72.5 cents for January to June and 76 cents for July to December. If you use that rate, do not also enter fuel, repairs and insurance for the same car.',
         'Line numbers are for a US sole proprietor or single-owner LLC. An S corporation or partnership files a different form, so ask your tax preparer.',
       ]},
       {h2: 'Numbers to check every month', list: [

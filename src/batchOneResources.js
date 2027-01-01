@@ -19,7 +19,7 @@ export const batchOneResources = {
     example: 'The January example forecasts $10,000 sales, $4,000 variable costs and $3,200 non-marketing overhead. Search, direct mail and community spend add $800. Planned operating profit is $2,000 on the entered cost basis.',
     steps: ['Choose one currency and enter all twelve months on the Plan sheet. Enter spending as positive costs.', 'Set channel allocations on the Marketing sheet. The planned totals flow into the Plan sheet once.', 'Review contribution and operating profit by month and for the year. Save the approved version, then compare actuals in the separate Budget vs Actual workbook.'],
     limits: 'This is an operating budget. Payment delays, deposits, capital purchases, taxes and debt principal require separate dated cash planning. A positive operating result can coexist with a cash shortage.',
-    links: [['Convert a forecast into a cash budget','/blogs/master-budget/'],['Compare approved budget with actual spending','/resources/budget-vs-actual-template/'],['Check break-even volume','/blogs/break-even-analysis-example/']],
+    links: [['Convert a forecast into a cash budget','/blogs/master-budget/'],['Compare approved budget with actual spending','/resources/budget-vs-actual-template/'],['Check break-even volume','/blogs/break-even-analysis-example/'],['Record what you really spend in the expense tracker','/resources/business-expense-tracker-template/']],
   },
   'resources/competitive-analysis-template': {
     title: 'Competitive Analysis Template',

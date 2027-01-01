@@ -5,7 +5,7 @@ import {Choice, PriceCheck, hoursText, whole} from './nicheToolViews.jsx';
 import {atmProfit, crochetChannels, crochetPrice} from './atmCrochetEngine.js';
 
 export const atmCrochetDefaults = {
-  atm: {surcharge:'3', perDay:'6', days:'30', averageCash:'60', interchange:'0.25', processing:'0', shareType:'flat', locationShare:'0.50', connection:'20', insurance:'45', other:'40', load:'3000', reserve:'400', settleDays:'2', cashRate:'5', miles:'10', mileCost:'0.76', hours:'1', hourlyPay:'20', startup:'3500'},
+  atm: {surcharge:'3', perDay:'6', days:'30', averageCash:'60', interchange:'0.25', processing:'0', shareType:'flat', locationShare:'0.50', connection:'20', insurance:'45', other:'40', load:'3000', reserve:'400', settleDays:'2', cashRate:'5', miles:'10', mileCost:'0.765', hours:'1', hourlyPay:'20', startup:'3500'},
   crochet: {skeinPrice:'5.99', skeinGrams:'85', usedGrams:'75', waste:'5', parts:'0.50', packaging:'0.75', timeMode:'hours', crochetHours:'1.5', rows:'30', tenRows:'30', finishHours:'0.25', sellHours:'0.25', laborRate:'15', monthlyOverhead:'40', monthlySales:'20', channel:'etsy', margin:'10', shipping:'6', boothFee:'75', fairSales:'30', wholesaleDiscount:'50', currentPrice:'30'},
 };
 export const atmCrochetCalculators = {atm:atmProfit, crochet:crochetPrice};
@@ -50,7 +50,7 @@ function AtmInputs({values, set}) {
     <h3 className="profit-tool-subhead">Refill trips</h3>
     <div className="tool-inputs">
       {field({id:'atm-miles', name:'miles', label:'Miles per refill trip', help:'Bank and machine, round trip.', step:'1'})}
-      {field({id:'atm-mile-cost', name:'mileCost', label:'Vehicle cost per mile ($)', help:'0.76 is the IRS business rate from July 1, 2026.'})}
+      {field({id:'atm-mile-cost', name:'mileCost', label:'Vehicle cost per mile ($)', help:'0.765 is the IRS business rate for 2027.', step:'0.005'})}
       {field({id:'atm-hours', name:'hours', label:'Your hours per trip', help:'Bank, driving, loading and checking the count.', step:'0.25'})}
       {field({id:'atm-pay', name:'hourlyPay', label:'What an hour of your time is worth ($)'})}
     </div>

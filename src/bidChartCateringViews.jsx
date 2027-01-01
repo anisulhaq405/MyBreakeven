@@ -10,7 +10,7 @@ import BreakEvenChart, {cash} from './BreakEvenChart.jsx';
 export const bidChartCateringDefaults = {
   janitorial: {building:'office', mainSqft:'16000', mainSpeed:'3500', hallSqft:'3000', hallSpeed:'5000', kitchenSqft:'1000', kitchenSpeed:'1500', fixtures:'16', fixtureMinutes:'3', extraMinutes:'20', visits:'3', crew:'2', wage:'18', burden:'18', supplies:'10', supervisorHours:'4', supervisorWage:'25', floorCare:'2400', overhead:'15', margin:'15', currentPrice:'2400'},
   breakEvenChart: {view:'classic', title:'T-shirt shop, one month', unitName:'shirts', currency:'$', fixed:'3000', price:'24', variable:'9', expected:'260', target:'1500', newPrice:'', maxUnits:''},
-  catering: {guests:'100', extraFood:'5', food:'7.50', packaging:'0.75', serviceHours:'2', speed:'80', otherHours:'3', crew:'3', prepHours:'5', wage:'18', payrollTax:'10', miles:'30', mileRate:'0.76', fuel:'40', permit:'0', truckMonthly:'2400', truckDays:'20', cardRate:'3.3', cardFixed:'0.30', margin:'25', minimumGuests:'50', deposit:'50', normalDay:'300', budget:''},
+  catering: {guests:'100', extraFood:'5', food:'7.50', packaging:'0.75', serviceHours:'2', speed:'80', otherHours:'3', crew:'3', prepHours:'5', wage:'18', payrollTax:'10', miles:'30', mileRate:'0.765', fuel:'40', permit:'0', truckMonthly:'2400', truckDays:'20', cardRate:'3.3', cardFixed:'0.30', margin:'25', minimumGuests:'50', deposit:'50', normalDay:'300', budget:''},
 };
 export const bidChartCateringCalculators = {janitorial:janitorialBid, breakEvenChart, catering:foodTruckCatering};
 export const bidChartCateringPanelTitles = {
@@ -135,7 +135,7 @@ function CateringInputs({values, set}) {
     <h3>Truck, fees and profit</h3>
     <div className="tool-inputs">
       {field('fuel', 'Propane and generator ($)')}
-      {field('mileRate', 'Driving cost per mile ($)', 'IRS rate from July 1, 2026: $0.76. Heavy trucks can cost more.')}
+      {field('mileRate', 'Driving cost per mile ($)', 'IRS rate for 2027: $0.765. Heavy trucks can cost more.', {step:'0.005'})}
       {field('truckMonthly', 'Monthly truck bills ($)', 'Truck payment, insurance, commissary, licenses, phone.')}
       {field('truckDays', 'Days the truck works per month', undefined, {step:'1', min:'1'})}
       {field('cardRate', 'Card fee (%)', 'Square online invoice: 3.3% + 30¢ on the free plan.', {step:'0.1'})}

@@ -26,7 +26,7 @@ describe('December 31 pages', () => {
     const cents = r => [r.labor, r.equipment, r.travel, r.salt, r.overhead, r.cost].map(value => usd(Math.round(value * 100) / 100)), column = id => snowRemovalTools[SNOW].sections.find(item => item.id === id).table.rows.slice(0, 6).map(row => row[2]);
     expect(cents(home)).toEqual(column('snow-example')); expect(cents(lot)).toEqual(column('snow-commercial'));
     for (const value of [home.cost, home.exact, lot.cost]) expect(text).toContain(usd(value));
-    for (const [visits, left] of [[6, 242.49], [12, 84.29], [18, -73.9]]) {
+    for (const [visits, left] of [[6, 242.43], [12, 84.17], [18, -74.08]]) {
       expect(home.winters.find(row => row.visits === visits).seasonal).toBeCloseTo(left, 2); expect(text).toContain(usd(Math.abs(left)));
     }
     expect([home.season, home.monthly, home.seasonBreakEven]).toEqual([540, 108, 15]); expect(home.depths.map(row => row.price)).toEqual([50, 55, 60, 65]);

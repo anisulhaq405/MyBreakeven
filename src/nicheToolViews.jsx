@@ -9,9 +9,9 @@ const monthsText = value => value === null ? 'Not at these numbers' : value.toFi
 export const whole = value => money(value).replace(/\.00$/, '');
 
 export const nicheDefaults = {
-  detailing: {service:'full', size:'medium', condition:'normal', hours:'3', sizeExtra:'20', conditionExtra:'0', addOnHours:'0', laborRate:'25', products:'15', miles:'20', mileCost:'0.76', driveHours:'0.5', overhead:'25', margin:'30', feeRate:'2.6', feeFixed:'0.15', currentPrice:'180'},
-  vending: {machines:'1', itemsPerDay:'10', days:'30', price:'2', itemCost:'1', waste:'3', commission:'10', salesTax:'0', cardShare:'70', cardFee:'5.95', readerFee:'9.99', otherMonthly:'15', trips:'4', milesPerTrip:'10', mileCost:'0.76', hoursPerTrip:'1', hourlyPay:'20', startup:'4500'},
-  cake: {slice:'party', tier1:'r8', tier2:'', tier3:'', ingredients:'24', packaging:'6', bakeHours:'1', decorateHours:'2', adminHours:'0.5', laborRate:'20', overhead:'10', miles:'0', mileCost:'0.76', driveHours:'0', margin:'20', feeRate:'3.3', feeFixed:'0.30', currentPrice:'100'},
+  detailing: {service:'full', size:'medium', condition:'normal', hours:'3', sizeExtra:'20', conditionExtra:'0', addOnHours:'0', laborRate:'25', products:'15', miles:'20', mileCost:'0.765', driveHours:'0.5', overhead:'25', margin:'30', feeRate:'2.6', feeFixed:'0.15', currentPrice:'180'},
+  vending: {machines:'1', itemsPerDay:'10', days:'30', price:'2', itemCost:'1', waste:'3', commission:'10', salesTax:'0', cardShare:'70', cardFee:'5.95', readerFee:'9.99', otherMonthly:'15', trips:'4', milesPerTrip:'10', mileCost:'0.765', hoursPerTrip:'1', hourlyPay:'20', startup:'4500'},
+  cake: {slice:'party', tier1:'r8', tier2:'', tier3:'', ingredients:'24', packaging:'6', bakeHours:'1', decorateHours:'2', adminHours:'0.5', laborRate:'20', overhead:'10', miles:'0', mileCost:'0.765', driveHours:'0', margin:'20', feeRate:'3.3', feeFixed:'0.30', currentPrice:'100'},
 };
 // Second worked example on the cake page: a three-tier wedding cake with delivery.
 export const weddingCakeExample = {...nicheDefaults.cake, slice:'wedding', tier1:'r10', tier2:'r8', tier3:'r6', ingredients:'85', packaging:'25', bakeHours:'3', decorateHours:'8', adminHours:'1.5', overhead:'25', miles:'30', driveHours:'1', currentPrice:''};
@@ -64,7 +64,7 @@ function DetailingInputs({values, set}) {
       <Field id="cd-labor" label="Labor cost per hour ($)" help="Employee pay plus payroll taxes, or the hourly pay you want." value={values.laborRate} onChange={v => set('laborRate', v)}/>
       <Field id="cd-products" label="Products and towels ($)" help="Soap, cleaners, dressing, pads and water for this car." value={values.products} onChange={v => set('products', v)}/>
       <Field id="cd-miles" label="Round-trip miles" step="1" value={values.miles} onChange={v => set('miles', v)}/>
-      <Field id="cd-mile-cost" label="Vehicle cost per mile ($)" help="0.76 is the IRS business rate from July 1, 2026." value={values.mileCost} onChange={v => set('mileCost', v)}/>
+      <Field id="cd-mile-cost" label="Vehicle cost per mile ($)" help="0.765 is the IRS business rate for 2027." step="0.005" value={values.mileCost} onChange={v => set('mileCost', v)}/>
       <Field id="cd-overhead" label="Overhead per job ($)" help="Insurance, software, ads and equipment ÷ jobs per month." value={values.overhead} onChange={v => set('overhead', v)}/>
       <Field id="cd-margin" label="Target profit margin (%)" help="Profit as a share of the price, after labor is paid." value={values.margin} onChange={v => set('margin', v)}/>
       <Field id="cd-fee" label="Card fee (%)" help="Square in person: 2.6% + $0.15." value={values.feeRate} onChange={v => set('feeRate', v)}/>
@@ -113,7 +113,7 @@ function VendingInputs({values, set}) {
       <Field id="vm-other" label="Repairs, insurance and permits per machine ($)" value={values.otherMonthly} onChange={v => set('otherMonthly', v)}/>
       <Field id="vm-trips" label="Restock trips per month" step="1" value={values.trips} onChange={v => set('trips', v)}/>
       <Field id="vm-miles" label="Miles per trip" help="Round trip for the whole route." step="1" value={values.milesPerTrip} onChange={v => set('milesPerTrip', v)}/>
-      <Field id="vm-mile-cost" label="Vehicle cost per mile ($)" help="0.76 is the IRS business rate from July 1, 2026." value={values.mileCost} onChange={v => set('mileCost', v)}/>
+      <Field id="vm-mile-cost" label="Vehicle cost per mile ($)" help="0.765 is the IRS business rate for 2027." step="0.005" value={values.mileCost} onChange={v => set('mileCost', v)}/>
       <Field id="vm-hours" label="Your hours per trip" help="Shopping, driving, filling and counting cash." step="0.25" value={values.hoursPerTrip} onChange={v => set('hoursPerTrip', v)}/>
       <Field id="vm-pay" label="What an hour of your time is worth ($)" value={values.hourlyPay} onChange={v => set('hourlyPay', v)}/>
     </div>
@@ -163,7 +163,7 @@ function CakeInputs({values, set}) {
       <Field id="ck-packaging" label="Board, box, dowels and toppers ($)" value={values.packaging} onChange={v => set('packaging', v)}/>
       <Field id="ck-overhead" label="Overhead per cake ($)" help="Power, insurance, permits, tools and website ÷ cakes per month." value={values.overhead} onChange={v => set('overhead', v)}/>
       <Field id="ck-miles" label="Delivery miles, round trip" help="Enter 0 for pickup." step="1" value={values.miles} onChange={v => set('miles', v)}/>
-      <Field id="ck-mile-cost" label="Vehicle cost per mile ($)" help="0.76 is the IRS business rate from July 1, 2026." value={values.mileCost} onChange={v => set('mileCost', v)}/>
+      <Field id="ck-mile-cost" label="Vehicle cost per mile ($)" help="0.765 is the IRS business rate for 2027." step="0.005" value={values.mileCost} onChange={v => set('mileCost', v)}/>
       <Field id="ck-drive" label="Delivery and setup time (hours)" step="0.25" value={values.driveHours} onChange={v => set('driveHours', v)}/>
     </div>
     <h3 className="profit-tool-subhead">Profit and fees</h3>

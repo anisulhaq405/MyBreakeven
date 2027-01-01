@@ -4,6 +4,7 @@ import {renderToStaticMarkup} from 'react-dom/server';
 import {existsSync} from 'node:fs';
 import {cakePrice, cakeServings, detailingPrice, vendingProfit} from './nichePriceEngine.js';
 import {nicheDefaults, weddingCakeExample} from './nicheToolViews.jsx';
+import {money} from './profitToolParts.jsx';
 import {nichePriceTools} from './nichePriceTools.js';
 import ProfitToolCalculator from './ProfitToolCalculator.jsx';
 import {freeTools} from './freeTools.js';
@@ -16,9 +17,9 @@ describe('car detailing price', () => {
   it('matches the midsize SUV example', () => {
     const r = detailingPrice(detailing);
     expect(r2(r.workHours)).toBe(3.6); expect(r2(r.totalHours)).toBe(4.1); expect(r2(r.labor)).toBe(102.5);
-    expect(r2(r.cost)).toBe(157.7); expect(r2(r.exact)).toBe(234.2); expect(r.price).toBe(235);
-    expect(r2(r.fee)).toBe(6.26); expect(r2(r.profit)).toBe(71.04); expect(r2(r.ownerPerHour)).toBe(42.33);
-    expect(r2(r.current.profit)).toBe(17.47); expect(r.current.margin).toBeCloseTo(0.097, 3);
+    expect(r2(r.cost)).toBe(157.8); expect(r2(r.exact)).toBe(234.35); expect(r.price).toBe(235);
+    expect(r2(r.fee)).toBe(6.26); expect(r2(r.profit)).toBe(70.94); expect(r2(r.ownerPerHour)).toBe(42.3);
+    expect(r2(r.current.profit)).toBe(17.37); expect(r.current.margin).toBeCloseTo(0.097, 3);
   });
   it('builds the price list and the pet-hair price shown on the page', () => {
     const list = detailingPrice(detailing).priceList;
@@ -41,20 +42,20 @@ describe('car detailing price', () => {
 describe('vending machine profit', () => {
   it('matches the single machine example', () => {
     const r = vendingProfit(vending);
-    expect(r.sales).toBe(600); expect(r2(r.cardFees)).toBe(24.99); expect(r2(r.travel)).toBe(30.4); expect(r2(r.costs)).toBe(449.38);
-    expect(r2(r.profit)).toBe(150.62); expect(r.margin).toBeCloseTo(0.251, 3); expect(r2(r.afterTime)).toBe(70.62); expect(Math.round(r.yearly)).toBe(1807);
-    expect(r.breakEvenPerDay).toBeCloseTo(2.69, 2); expect(r.breakEvenWithTimePerDay).toBeCloseTo(6.57, 2);
+    expect(r.sales).toBe(600); expect(r2(r.cardFees)).toBe(24.99); expect(r2(r.travel)).toBe(30.6); expect(r2(r.costs)).toBe(449.58);
+    expect(r2(r.profit)).toBe(150.42); expect(r.margin).toBeCloseTo(0.251, 3); expect(r2(r.afterTime)).toBe(70.42); expect(Math.round(r.yearly)).toBe(1805);
+    expect(r.breakEvenPerDay).toBeCloseTo(2.7, 2); expect(r.breakEvenWithTimePerDay).toBeCloseTo(6.58, 2);
     expect(Math.round(r.paybackMonths)).toBe(30); expect(Math.round(r.paybackAfterTimeMonths)).toBe(64);
-    expect(r.scenarios.map(row => row.profit.toFixed(2))).toEqual(['47.61', '150.62', '253.63', '356.63']);
+    expect(r.scenarios.map(row => money(row.profit))).toEqual(['$47.42', '$150.42', '$253.43', '$356.43']);
   });
   it('matches the other figures quoted on the page', () => {
-    expect(r2(vendingProfit({...vending, commission:'25'}).profit)).toBe(60.62);
+    expect(r2(vendingProfit({...vending, commission:'25'}).profit)).toBe(60.42);
     expect(Math.round(vendingProfit({...vending, startup:'2500'}).paybackMonths)).toBe(17);
     expect(Math.round(vendingProfit({...vending, itemsPerDay:String(583 / 60)}).profit)).toBe(145);
     expect(Math.round(vendingProfit({...vending, itemsPerDay:String(309 / 60)}).profit)).toBe(51);
     const route = vendingProfit({...vending, machines:'5', milesPerTrip:'30', hoursPerTrip:'4'});
-    expect(r2(route.profit)).toBe(813.9); expect(r2(route.afterTime)).toBe(493.9); expect(r2(route.perHour)).toBe(50.87);
-    expect(vendingProfit(vending).perHour.toFixed(2)).toBe('37.66');
+    expect(r2(route.profit)).toBe(813.3); expect(r2(route.afterTime)).toBe(493.3); expect(r2(route.perHour)).toBe(50.83);
+    expect(money(vendingProfit(vending).perHour)).toBe('$37.61');
   });
   it('makes zero profit at break-even sales, with sales tax and several machines', () => {
     const input = {...vending, salesTax:'8', machines:'3'};
@@ -76,7 +77,7 @@ describe('cake pricing', () => {
   });
   it('matches the three-tier wedding cake example', () => {
     const r = cakePrice(weddingCakeExample);
-    expect(r.wedding).toBe(74); expect(r.party).toBe(60); expect(r.hours).toBe(13.5); expect(r2(r.cost)).toBe(427.8); expect(r.price).toBe(560); expect(r2(r.perServing)).toBe(7.57);
+    expect(r.wedding).toBe(74); expect(r.party).toBe(60); expect(r.hours).toBe(13.5); expect(r2(r.cost)).toBe(427.95); expect(r.price).toBe(560); expect(r2(r.perServing)).toBe(7.57);
   });
   it('uses the servings printed in the chart on the page', () => {
     const chart = nichePriceTools['cake-pricing-calculator'].sections.find(s => s.id === 'cake-servings').table.rows;
@@ -97,7 +98,7 @@ describe('calculator pages', () => {
     }
     const page = slug => renderToStaticMarkup(<ProfitToolCalculator tool={nichePriceTools[slug]} slug={slug}/>);
     expect(page('car-detailing-price-calculator')).toContain('<strong>$235</strong>');
-    expect(page('vending-machine-profit-calculator')).toContain('<strong>$150.62</strong>');
+    expect(page('vending-machine-profit-calculator')).toContain('<strong>$150.42</strong>');
     expect(page('cake-pricing-calculator')).toContain('<strong>$145</strong>');
   });
   it('is linked from related guides and the recipe cost calculator', () => {

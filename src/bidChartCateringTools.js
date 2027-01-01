@@ -179,7 +179,7 @@ export const bidChartCateringTools = {
   },
 
   'food-truck-catering-price-calculator': {
-    mode:'profitTool', kind:'catering', category:'Food & menu pricing', reviewed,
+    mode:'profitTool', kind:'catering', category:'Food & menu pricing', reviewed:'2027-01-01',
     name:'Food Truck Catering Price Calculator',
     title:'Food Truck Catering Price Calculator & Quote',
     description:'Price a food truck catering job from your own costs. Get a quote, price per guest, minimum charge and deposit, and see if it beats a normal day.',
@@ -208,17 +208,17 @@ export const bidChartCateringTools = {
       {id:'catering-example', title:'Worked example: 100 guests, 2 hours of serving', paragraphs:[
         'Food and plates: 105 servings × $8.25 = $866.25.',
         'Crew: 3 people × 5 hours, plus 5 hours of prep, is 20 hours. At $18 plus 10% payroll taxes, that is $396.',
-        'Event and truck: $22.80 of driving, $40 of propane and generator fuel, and $120 of truck bills ($2,400 ÷ 20 days).',
-        'Total cost: $1,445.05.',
-        'Quote: ($1,445.05 + $0.30) ÷ (1 − 0.25 − 0.033) = $2,015.83, rounded up to $2,025.',
-        'Profit is $512.83 after paying the crew. That is $212.83 more than a normal $300 day.',
+        'Event and truck: $22.95 of driving, $40 of propane and generator fuel, and $120 of truck bills ($2,400 ÷ 20 days).',
+        'Total cost: $1,445.20.',
+        'Quote: ($1,445.20 + $0.30) ÷ (1 − 0.25 − 0.033) = $2,016.04, rounded up to $2,025.',
+        'Profit is $512.68 after paying the crew. That is $212.68 more than a normal $300 day.',
       ]},
       {id:'catering-guests', title:'Price per guest for 25 to 200 guests', table:{caption:'Same menu, crew and costs as the example', headers:['Guests', 'Quote', 'Per guest'], rows:[
         ['25', '$1,125', '$45.00'], ['50', '$1,425', '$28.50'], ['75', '$1,725', '$23.00'], ['100', '$2,025', '$20.25'], ['150', '$2,625', '$17.50'], ['200', '$3,275', '$16.38'],
       ]}, after:['The crew, the drive and the truck cost almost the same for 25 guests as for 100. That is why one flat price per guest loses money on small parties.']},
       {id:'catering-minimum', title:'How to set your minimum charge', paragraphs:[
         'Choose the smallest event worth leaving your street spot for, then use its quote as your minimum. In the example that is 50 guests, or $1,425.',
-        'Without a minimum, 30 guests at $20.25 brings in $607.50. The event costs $838.68 before the card fee, so you lose about $252.',
+        'Without a minimum, 30 guests at $20.25 brings in $607.50. The event costs $838.83 before the card fee, so you lose about $252.',
         'Best Food Trucks reports usual minimums of $800 to $1,200 for under 75 guests, $1,200 to $2,000 for 75 to 150, and $2,000 to $4,000 for 150 to 300. If your number is far above these, look at crew hours first.',
       ]},
       {id:'catering-speed', title:'Can one truck feed everyone in time?', paragraphs:[
@@ -239,7 +239,7 @@ export const bidChartCateringTools = {
         'What you need on site: level parking, power or permission for a generator, and a rain plan.',
       ]},
     ],
-    assumptions:'The quote is for events where the host pays for everyone. It is before sales tax and tips, and most states tax prepared food. Card fees are worked out on the quote, so they are a little higher when tax is on the same payment. Crew time covers the full serving time booked, or longer if the line needs it. Prep hours stay the same for every guest count, so add hours for big events. The minimum charge uses the same costs with fewer guests. Truck bills are spread evenly over working days. The IRS rate of 76 cents a mile from July 1, 2026 is for cars and light trucks, so a heavy food truck can cost more to drive.',
+    assumptions:'The quote is for events where the host pays for everyone. It is before sales tax and tips, and most states tax prepared food. Card fees are worked out on the quote, so they are a little higher when tax is on the same payment. Crew time covers the full serving time booked, or longer if the line needs it. Prep hours stay the same for every guest count, so add hours for big events. The minimum charge uses the same costs with fewer guests. Truck bills are spread evenly over working days. The IRS rate of 76.5 cents a mile for 2027 is for cars and light trucks, so a heavy food truck can cost more to drive.',
     faq:[
       ['How much should I charge for food truck catering per person?', 'Add food, crew, driving and truck bills, divide by (1 − margin − card fee), then divide by guests. The example gives $20.25 for 100 guests and $28.50 for 50 guests.'],
       ['How much should I charge to cater for 100 guests?', 'With the example costs, $2,025. If food costs $10 a guest, not $7.50, the quote becomes $2,400.'],
@@ -252,7 +252,7 @@ export const bidChartCateringTools = {
       ['Best Food Trucks: how much it costs to hire a food truck in 2026', 'https://www.bestfoodtrucks.com/blog/how-much-does-it-cost-to-hire-a-food-truck-2026'],
       ['Food Truck League: catering for 150 people', 'https://foodtruckleague.com/blog/food-truck-catering-for-150-people'],
       ['Square: US payment processing fees', 'https://squareup.com/us/en/payments/our-fees'],
-      ['IRS: Schedule C instructions, 2026 standard mileage rates', 'https://www.irs.gov/instructions/i1040sc'],
+      ['IRS: standard mileage rate for 2027, 76.5 cents', 'https://www.irs.gov/newsroom/irs-sets-an-increase-in-the-business-standard-mileage-rate-to-765-cents-per-mile-for-2027'],
     ],
     related:[
       ['Find the orders you need on a street day', '/calculators/food-truck-break-even-calculator/'],

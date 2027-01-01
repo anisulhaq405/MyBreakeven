@@ -37,7 +37,7 @@ function SnowInputs({values, set}) {
       {field({id:'sn-pay', name:'crewPay', label:'Pay per hour ($)', help:'Your own pay or a worker’s wage plus payroll taxes. For two people, enter both.'})}
       {field({id:'sn-equipment', name:'equipmentHour', label:'Plow or blower cost per hour ($)', help:'Fuel, repairs and wear while clearing.'})}
       {field({id:'sn-miles', name:'miles', label:'Miles to this stop', step:'0.5'})}
-      {field({id:'sn-mile', name:'mileCost', label:'Vehicle cost per mile ($)', help:'0.76 is the IRS business rate from July 1, 2026.'})}
+      {field({id:'sn-mile', name:'mileCost', label:'Vehicle cost per mile ($)', help:'0.765 is the IRS business rate for 2027.', step:'0.005'})}
       <Choice id="sn-salt" label="Do you spread salt?" value={values.salt} onChange={value => set('salt', value)} options={[['yes', 'Yes'], ['no', 'No']]}/>
       {values.salt === 'yes' && <>
         {!lot && field({id:'sn-salt-area', name:'saltArea', label:'Area you salt (sq ft)', step:'50'})}

@@ -13,7 +13,7 @@ import {freeTools} from './freeTools.js';
 import {blogPostMap} from './content/blogs/index.js';
 
 const {janitorial, breakEvenChart:chart, catering} = bidChartCateringDefaults;
-const r2 = value => Math.round(value * 100) / 100;
+const r2 = value => Math.round(value * 100 + 1e-6) / 100;
 const rows = (slug, id) => bidChartCateringTools[slug].sections.find(item => item.id === id).table.rows;
 const dollars = value => '$' + value.toLocaleString('en-US');
 const cents = value => '$' + value.toFixed(2);
@@ -79,14 +79,14 @@ describe('food truck catering', () => {
   const quote = patch => foodTruckCatering({...catering, ...patch});
   it('matches the 100-guest example', () => {
     const r = quote();
-    expect([r.food + r.packaging, r.crewHours, r.labor, r.travel, r.truck, r.cost, r.exact, r.profit, r.betterThanNormal, r.extraGuest, r.depositAmount].map(r2)).toEqual([866.25, 20, 396, 22.8, 120, 1445.05, 2015.83, 512.83, 212.83, 12.08, 1012.5]);
+    expect([r.food + r.packaging, r.crewHours, r.labor, r.travel, r.truck, r.cost, r.exact, r.profit, r.betterThanNormal, r.extraGuest, r.depositAmount].map(r2)).toEqual([866.25, 20, 396, 22.95, 120, 1445.2, 2016.04, 512.68, 212.68, 12.08, 1012.5]);
     expect([r.price, r.perGuest, r.minimumCharge, r.depositCoversFood]).toEqual([2025, 20.25, 1425, true]);
   });
   it('matches the guest table and the variations in the text', () => {
     expect(quote().options.map(o => [String(o.guests), dollars(o.price), cents(o.perGuest)])).toEqual(rows('food-truck-catering-price-calculator', 'catering-guests'));
     expect([{serviceHours:'4'}, {food:'10'}, {margin:'30'}, {miles:'100'}].map(patch => quote(patch).price)).toEqual([2200, 2400, 2175, 2100]);
     const small = quote({guests:'30', budget:'607.5'});
-    expect(small).toMatchObject({price:1425, minimumApplied:true}); expect(r2(small.cost)).toBe(838.68); expect(Math.round(small.budget.profit)).toBe(-252);
+    expect(small).toMatchObject({price:1425, minimumApplied:true}); expect(r2(small.cost)).toBe(838.83); expect(Math.round(small.budget.profit)).toBe(-252);
     expect(quote({guests:'200'})).toMatchObject({longerThanAsked:true, serviceHours:2.5}); expect(quote({guests:'150'}).serveHours).toBe(1.875);
   });
   it('breaks even at the break-even price', () => {
