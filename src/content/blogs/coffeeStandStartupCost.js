@@ -46,13 +46,13 @@ ${table('Cost to start a coffee stand by type', ['Type', 'Cost to start', 'Good 
 <p>The kiosk and drive-through ranges come from <a href="${joe}">joe Coffee’s 2026 calculator</a>. It says they are based on independent shops but does not name them. The new building range is from <a href="${terrapin}">Terrapin Construction Group</a> (2026).</p>
 <p>A franchise costs more. <a href="${toastOpen}">Toast</a> lists $1,163,650 to $1,345,750 for a Scooter’s Coffee drive-through kiosk, with the franchise fee.</p>
 <h2 id="cart-budget">Coffee cart startup budget, line by line</h2>
-${table('Example budget for one new cart', ['What you pay for', 'Amount'], [
-  ['Cart, espresso machine, grinder', `<a href="${prima}">Prima Coffee</a> package`, '$11,253'],
-  ['Health permit and inspection', `<a href="${texas}">Texas</a> fees`, '$1,018'],
+${table('Example budget for one new cart', ['What you pay for', 'Example&nbsp;cost'], [
+  [`Cart, espresso machine, grinder (<a href="${prima}">Prima Coffee</a> package)`, '$11,253'],
+  [`Health permit and inspection (<a href="${texas}">Texas</a> fees)`, '$1,018'],
   ['First coffee, milk, cups', '$600'],
   ['Power and water setup', '$800'],
   ['Sign, card reader, small tools', '$500'],
-  ['First month of insurance', `<a href="${insureon}">Insureon</a> average`, '$126'],
+  [`First month of insurance (<a href="${insureon}">Insureon</a> average)`, '$126'],
   ['Cash for the first weeks', '$2,500'],
   ['<strong>Total</strong>', '<strong>$16,797</strong>'],
 ])}

@@ -72,6 +72,7 @@ describe('January 2 pages', () => {
     for (const slug of [...dayThreeGuideSlugs20270102, 'retained-earnings', 'net-revenue']) {
       const post = blogPostMap[slug], html = renderToStaticMarkup(<BlogArticle slug={slug} initialArticle={post}/>), found = [...html.matchAll(/\bid="([^"]+)"/g)].map(m => m[1]);
       expect(new Set(found).size, slug).toBe(found.length); for (const [id] of post.sectionLinks) expect(found, `${slug} ${id}`).toContain(id);
+      for (const [table] of (post.answerHtml + post.html).matchAll(/<table>.*?<\/table>/gs)) expect(new Set([...table.matchAll(/<tr>.*?<\/tr>/gs)].map(([row]) => (row.match(/<t[hd]\b/g) || []).length)).size, slug).toBe(1);
       expect((html.match(/<h1\b/g) || []).length).toBe(1); expect(guideTopic(slug)).toBeTruthy(); expect(post.modified).toBe('2027-01-02');
       for (const [, href] of html.matchAll(/href="\/blogs\/([a-z0-9-]+)\//g)) expect(blogPostMap[href], `${slug} ${href}`).toBeDefined();
       for (const [, href] of html.matchAll(/href="\/calculators\/([a-z0-9-]+)\//g)) expect(freeTools[href] || href.endsWith('break-even-calculator'), `${slug} ${href}`).toBeTruthy();
