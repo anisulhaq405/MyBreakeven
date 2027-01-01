@@ -5,12 +5,12 @@ const SQUARE = ['Square: US payment processing fees', 'https://squareup.com/us/e
 
 export const atmCrochetTools = {
   'atm-machine-profit-calculator': {
-    mode:'profitTool', kind:'atm', category:'Business planning', reviewed,
+    mode:'profitTool', kind:'atm', category:'Business planning', reviewed:'2027-01-01',
     name:'ATM Machine Profit Calculator',
     title:'ATM Machine Profit Calculator (Per Month)',
     description:'See how much an ATM machine makes per month after the location’s share, refills and bills. Get break-even withdrawals, payback and the cash you tie up.',
     intro:'See what an ATM really leaves you each month. Enter your fee, daily withdrawals and the location’s share to get profit, payback time and the cash locked in the machine.',
-    answer:'ATM profit = withdrawal fees + interchange − the location’s share − bills − refill trips − the cost of the cash inside. Example: 6 withdrawals a day at a $3 fee bring in $585 a month. After $242.07 of costs, $342.93 is left. A $3,500 machine pays for itself in about 10 months, but you also need about $3,720 of your own cash.',
+    answer:'ATM profit = withdrawal fees + interchange − the location’s share − bills − refill trips − the cost of the cash inside. Example: 6 withdrawals a day at a $3 fee bring in $585 a month. After $242.28 of costs, $342.72 is left. A $3,500 machine pays for itself in about 10 months, but you also need about $3,720 of your own cash.',
     image:'/images/tools/atm-machine-profit-calculator-20261230.webp',
     alt:'ATM machine in a corner store with a month of numbers: $585 comes in, $242 goes out, $343 is profit, and $3,720 of the owner’s cash stays tied up',
     theme:{'--tool-accent':'#1d4ed8', '--tool-dark':'#172554', '--tool-soft':'#eff6ff'},
@@ -32,32 +32,32 @@ export const atmCrochetTools = {
         'Subtract your own time as a last check.',
       ]},
       {id:'atm-example', title:'Worked example: one ATM in a corner store', table:{caption:'6 withdrawals a day, $60 each, $3 fee', headers:['Line', 'Working', 'Per month'], rows:[
-        ['Withdrawal fees', '180 × $3', '$540.00'], ['Interchange', '180 × $0.25', '$45.00'], ['Location’s share', '180 × $0.50', '−$90.00'], ['Bills', '$20 internet + $45 insurance + $40 repairs and paper', '−$105.00'], ['Driving', '4.15 refills × 10 miles × $0.76', '−$31.57'], ['Cost of the cash', '$3,720 at 5% a year', '−$15.50'], ['Profit', '', '$342.93'],
+        ['Withdrawal fees', '180 × $3', '$540.00'], ['Interchange', '180 × $0.25', '$45.00'], ['Location’s share', '180 × $0.50', '−$90.00'], ['Bills', '$20 internet + $45 insurance + $40 repairs and paper', '−$105.00'], ['Driving', '4.15 refills × 10 miles × $0.765', '−$31.78'], ['Cost of the cash', '$3,720 at 5% a year', '−$15.50'], ['Profit', '', '$342.72'],
       ]}, after:[
         'Customers take out $10,800 a month. The machine holds $3,000 and gets refilled at $400, so each load lasts about 7 days.',
-        'One hour per refill at $20 is $83.08. That leaves $259.85 after your time, and the $3,500 machine takes 13.5 months to pay off instead of 10.2.',
+        'One hour per refill at $20 is $83.08. That leaves $259.65 after your time, and the $3,500 machine takes 13.5 months to pay off instead of 10.2.',
         'The interchange, insurance and repair figures are example inputs. Ask your processor and insurer for real ones.',
       ]},
       {id:'atm-income', title:'Profit at 50, 200 and 500 withdrawals a month', paragraphs:[
         'The number of withdrawals decides it. ATM Marketplace uses 200 withdrawals a month for a quiet location and 500 for a busy one. Herring Bank says a spot with fewer than 50 a month may never cover its costs.',
         'With the example’s costs, those three locations look like this:',
       ], table:{caption:'Same machine, same costs, different locations', headers:['Withdrawals a month', 'Profit', 'After your time'], rows:[
-        ['50', '$10.40', '−$12.68'], ['200', '$394.09', '$301.78'], ['500', '$1,161.47', '$930.71'],
+        ['50', '$10.34', '−$12.74'], ['200', '$393.86', '$301.55'], ['500', '$1,160.90', '$930.13'],
       ]}, after:['Before you buy, ask the store how many people walk in each day. ATM Depot, which sells ATMs, expects about 2% to 3% of them to use the machine. That is 4 to 6 withdrawals for 200 visitors.']},
       {id:'atm-cash', title:'How much cash do you need in the machine?', paragraphs:[
         'This is the part most profit estimates leave out. In the example you need $3,000 to fill the machine. About $720 more is on its way back from the banks, because each withdrawal is paid back a day or more later.',
         'So the real start-up money is $3,500 + $3,720 = $7,220. You get the cash back when you close the ATM, but you cannot use it for anything else until then.',
         'A bigger load means fewer trips but more money standing still:',
       ], table:{caption:'Example ATM with three load sizes', headers:['Full machine', 'Refill every', 'Cash tied up', 'After your time'], rows:[
-        ['$2,000', '4.4 days', '$2,720', '$192.37'], ['$3,000', '7.2 days', '$3,720', '$259.85'], ['$6,000', '15.6 days', '$6,720', '$308.77'],
+        ['$2,000', '4.4 days', '$2,720', '$192.03'], ['$3,000', '7.2 days', '$3,720', '$259.65'], ['$6,000', '15.6 days', '$6,720', '$308.68'],
       ]}, after:['Carrying more cash also means more to lose in a theft. Check the cash limit in your insurance before you load more.']},
       {id:'atm-location', title:'What to pay the location', paragraphs:[
         'Herring Bank says store owners commonly get $0.50 to $3 per withdrawal, or 20% to 30% if you place the machine for free. On a $3 fee, 30% is $0.90.',
-        'In the example, moving from $0.50 to $1.00 per withdrawal cuts your profit from $342.93 to $252.93. Half of the fee leaves only $162.93, and the store earns $270 without buying anything.',
+        'In the example, moving from $0.50 to $1.00 per withdrawal cuts your profit from $342.72 to $252.72. Half of the fee leaves only $162.72, and the store earns $270 without buying anything.',
         'Agree on a lower share for the first 3 months, then raise it if the machine passes a number of withdrawals you both write down.',
       ]},
       {id:'atm-charge', title:'What fee should you charge?', paragraphs:[
-        'Bankrate found that ATM owners charged $3.22 on average in 2025, a record. Look at the other ATMs nearby first.',
+        'Bankrate found that banks charged other banks’ customers $3.22 on average in 2025, a record. Look at the other ATMs nearby first.',
         'Raising the example fee from $3.00 to $3.50 adds $90 a month if nobody leaves. You still come out ahead if fewer than about 16% of customers go elsewhere.',
         'US rules (Regulation E) say the customer must see the fee, on the screen or on paper, before they agree to pay it.',
       ]},
@@ -72,12 +72,12 @@ export const atmCrochetTools = {
     ],
     assumptions:'Results are an average month, so refills can be a fraction, with at least one visit a month. Every withdrawal in the count is one that pays your fee. The same number of people use the ATM in the fee and location comparisons. Cash tied up is a full machine plus withdrawals not paid back yet. Payback covers the machine and setup only, because you keep the cash. Profit is before income tax and does not include theft, fraud or machine depreciation. Example figures are for illustration, not a promise of income.',
     faq:[
-      ['How much profit does an ATM machine make per month?', 'In the example, 6 withdrawals a day at a $3 fee leave $342.93 a month, or $259.85 after paying yourself $20 an hour. At 3 withdrawals a day the profit is only $112.72.'],
+      ['How much profit does an ATM machine make per month?', 'In the example, 6 withdrawals a day at a $3 fee leave $342.72 a month, or $259.65 after paying yourself $20 an hour. At 3 withdrawals a day the profit is only $112.61.'],
       ['Is owning an ATM machine profitable?', 'It can be, if enough people need cash there. The example machine needs about 1.6 withdrawals a day to cover its bills and 1.9 to pay for your time as well. A free bank ATM next door can end that quickly.'],
       ['How much does it cost to start an ATM business?', 'Herring Bank lists $2,000 to $8,000 for a new machine, about $1,600 and up for a used one, and $1,500 to $5,000 of cash to load. The example needs $7,220: $3,500 for the machine and setup, and $3,720 of cash.'],
       ['Who puts the money in an ATM?', 'The owner usually does, or the store loads it from its own till. The cash goes back to that person’s bank account after each withdrawal. You can also pay a cash loading company, but that adds a cost to each fill.'],
       ['How many withdrawals a day does an ATM need?', 'Divide the monthly bills by what each withdrawal leaves after the location’s share, driving and cash cost, then by the days open. The example breaks even at about 1.6 a day.'],
-      ['How long does it take to pay off an ATM?', 'Divide the machine and setup cost by monthly profit. $3,500 ÷ $342.93 is about 10 months. With 12 withdrawals a day it takes about 4 months, and with 3 a day about 31.'],
+      ['How long does it take to pay off an ATM?', 'Divide the machine and setup cost by monthly profit. $3,500 ÷ $342.72 is about 10 months. With 12 withdrawals a day it takes about 4 months, and with 3 a day about 31.'],
     ],
     sources:[
       ['Herring Bank: how to start an ATM business', 'https://www.herringbank.com/learn/how-to-start-an-atm-business/'],
@@ -86,7 +86,7 @@ export const atmCrochetTools = {
       ['Bankrate: checking account and ATM fee survey 2025', 'https://www.bankrate.com/banking/checking/checking-account-survey/'],
       ['Beancount: ATM cash settlement and average withdrawals', 'https://beancount.io/blog/2026/09/14/atm-vault-cash-surcharge-bookkeeping-interchange-reconciliation-guide'],
       ['CFPB: Regulation E, ATM fee notices (12 CFR 1005.16)', 'https://www.consumerfinance.gov/rules-policy/regulations/1005/16'],
-      ['IRS: Schedule C instructions, 2026 standard mileage rates', 'https://www.irs.gov/instructions/i1040sc'],
+      ['IRS: standard mileage rate for 2027, 76.5 cents', 'https://www.irs.gov/newsroom/irs-sets-an-increase-in-the-business-standard-mileage-rate-to-765-cents-per-mile-for-2027'],
     ],
     related:[
       ['See how much ATM machines make per month', '/blogs/how-much-do-atm-machines-make/'],

@@ -261,7 +261,7 @@ export const sellerMakerTools = {
   },
 
   'dog-grooming-pricing-calculator': {
-    mode:'profitTool', kind:'grooming', category:'Service costs', reviewed,
+    mode:'profitTool', kind:'grooming', category:'Service costs', reviewed:'2027-01-01',
     name:'Dog Grooming Pricing Calculator',
     title:'Dog Grooming Pricing Calculator for Groomers',
     description:'Set dog grooming prices that pay you. Pick size and coat, add pay, overhead and no-shows, and get a price plus a full price menu for your salon or van.',
@@ -325,7 +325,7 @@ export const sellerMakerTools = {
         'Ask for a card on file or a deposit from new clients. If no-shows go from 5% to 15%, the example price rises from $110 to $120.',
       ]},
     ],
-    assumptions:'Prices are before sales tax and tips. Some states tax grooming, so check your state’s rules. Starting times are for one groomer who does the bath, dry and cut. If a bather helps, lower the minutes and add the bather’s pay to overhead or supplies. The menu keeps your speed the same for all dogs and does not include matting. The daily figure assumes the same dog type all day. The no-show cost covers hourly pay and overhead for the empty slot. Commission is not paid on a missed appointment. The IRS mileage rate (76 cents from July 1, 2026) is a simple estimate of vehicle cost.',
+    assumptions:'Prices are before sales tax and tips. Some states tax grooming, so check your state’s rules. Starting times are for one groomer who does the bath, dry and cut. If a bather helps, lower the minutes and add the bather’s pay to overhead or supplies. The menu keeps your speed the same for all dogs and does not include matting. The daily figure assumes the same dog type all day. The no-show cost covers hourly pay and overhead for the empty slot. Commission is not paid on a missed appointment. The IRS mileage rate (76.5 cents for 2027) is a simple estimate of vehicle cost.',
     faq:[
       ['How much should I charge to groom a dog?', 'Multiply your time by your hourly cost, add supplies, then divide by (1 − margin − card fee). In the example, a 1-hour small smooth-coat groom comes to $60, a 2-hour medium doodle to $110 and a 3-hour large doodle to $160.'],
       ['How much should I charge for a doodle?', 'Charge for the time. With the example costs, a full groom is $95 for a small, $110 for a medium, $160 for a large and $195 for a giant doodle. Add a matting charge when the coat needs it.'],
@@ -341,7 +341,7 @@ export const sellerMakerTools = {
       ['Franpos: groomer commission rates', 'https://franpos.com/grooming-salon-commission'],
       ['Snout Studios: how many dogs a day', 'https://www.snoutstudios.co/guides/how-many-dogs-a-day-should-a-groomer-do'],
       ['U.S. Bureau of Labor Statistics: animal care and service workers', 'https://www.bls.gov/ooh/personal-care-and-service/animal-care-and-service-workers.htm'],
-      ['IRS: Schedule C instructions, 2026 standard mileage rates', 'https://www.irs.gov/instructions/i1040sc'],
+      ['IRS: standard mileage rate for 2027, 76.5 cents', 'https://www.irs.gov/newsroom/irs-sets-an-increase-in-the-business-standard-mileage-rate-to-765-cents-per-mile-for-2027'],
       SQUARE,
     ],
     related:[

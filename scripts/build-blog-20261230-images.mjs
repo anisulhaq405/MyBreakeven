@@ -29,10 +29,10 @@ const cols = ['#e4572e', '#2e86ab', '#f3a712', '#4b9b6e'];
 const machine = (x, y, c) => `<g transform="translate(${x} ${y})"><rect width="82" height="112" rx="7" fill="${c}"/><rect x="8" y="9" width="48" height="76" rx="3" fill="#0f1b2d"/>${[0, 1, 2].map(r => [0, 1, 2].map(k => `<rect x="${12 + k * 14}" y="${14 + r * 24}" width="10" height="16" rx="2" fill="${cols[(r + k) % 4]}"/>`).join('')).join('')}<rect x="62" y="20" width="13" height="20" rx="2" fill="#d9f0ff"/><rect x="62" y="48" width="13" height="5" fill="#ffffff"/><rect x="8" y="92" width="48" height="12" rx="3" fill="#00000055"/></g>`;
 let wall = '';
 for (let i = 0; i < 31; i++) wall += machine(60 + (i % 11) * 99, 262 + Math.floor(i / 11) * 124, cols[(i + Math.floor(i / 11)) % 4]);
-const vending = `<rect width="1200" height="675" fill="#14213d"/>${t(60, 100, 'How many vending machines', 50, '#ffffff', 700)}${t(60, 162, 'for $5,000 a month?', 50, '#ffffff', 700)}${t(1140, 160, '31', 128, '#fca311', 700, end)}${t(1140, 212, 'at $162.78 profit each', 26, '#cfd8ea', 400, end)}${t(60, 215, 'Example: 10 sales a day per machine', 25, '#cfd8ea')}${wall}`;
+const vending = `<rect width="1200" height="675" fill="#14213d"/>${t(60, 100, 'How many vending machines', 50, '#ffffff', 700)}${t(60, 162, 'for $5,000 a month?', 50, '#ffffff', 700)}${t(1140, 160, '31', 128, '#fca311', 700, end)}${t(1140, 212, 'at $162.66 profit each', 26, '#cfd8ea', 400, end)}${t(60, 215, 'Example: 10 sales a day per machine', 25, '#cfd8ea')}${wall}`;
 
 for (const [name, body] of [['coffee-shop-monthly-expenses', coffee], ['how-many-dogs-should-a-groomer-groom-a-day', groomer], ['how-many-vending-machines-to-make-5000-a-month', vending]]) {
-  const buf = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675"><g font-family="DejaVu Sans, Arial, sans-serif">${body}</g></svg>`), out = `public/images/blog/${name}-20261230`;
+  const buf = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675"><g font-family="DejaVu Sans, Arial, sans-serif">${body}</g></svg>`), out = `public/images/blog/${name}-${name.includes('vending') ? '20270102' : '20261230'}`;
   await sharp(buf).webp({quality:86}).toFile(`${out}.webp`);
   await sharp(buf).resize(800).webp({quality:84}).toFile(`${out}-800.webp`);
   await sharp(buf).resize(400).webp({quality:82}).toFile(`${out}-400.webp`);

@@ -35,11 +35,11 @@ ${[0, 1, 2, 3].flatMap(r => [0, 1, 2].map(c => `<rect x="${395 + c * 34}" y="${3
 <rect x="150" y="490" width="330" height="24" rx="6" fill="#22303c"/><rect x="185" y="502" width="260" height="110" fill="#7fb77e"/><rect x="200" y="516" width="230" height="82" fill="none" stroke="#3d7a45" stroke-width="4"/><circle cx="315" cy="557" r="26" fill="#3d7a45"/>${t(315, 569, '$', 34, '#e5f5e4', 700, mid)}
 <path d="M660 160 H1130 V625 ${[...Array(10)].map((_, i) => `L${1130 - 47 * i - 23.5} ${605} L${1130 - 47 * (i + 1)} 625`).join(' ')} Z" fill="#ffffff"/>
 ${t(895, 212, '180 withdrawals', 32, '#22303c', 700, mid)}<path d="M700 238 H1090" stroke="#9fb0bc" stroke-width="3" stroke-dasharray="8 7"/>
-${line(288, 'Money in', '$585.00', '#1f7a4d')}${line(338, 'Store’s share', '−$90.00')}${line(388, 'Bills', '−$105.00')}${line(438, 'Trips and cash', '−$47.07')}
-<path d="M700 465 H1090" stroke="#9fb0bc" stroke-width="3" stroke-dasharray="8 7"/>${t(895, 512, 'Owner keeps', 29, '#22303c', 400, mid)}${t(895, 572, '$342.93', 58, '#d6332f', 700, mid)}`;
+${line(288, 'Money in', '$585.00', '#1f7a4d')}${line(338, 'Store’s share', '−$90.00')}${line(388, 'Bills', '−$105.00')}${line(438, 'Trips and cash', '−$47.28')}
+<path d="M700 465 H1090" stroke="#9fb0bc" stroke-width="3" stroke-dasharray="8 7"/>${t(895, 512, 'Owner keeps', 29, '#22303c', 400, mid)}${t(895, 572, '$342.72', 58, '#d6332f', 700, mid)}`;
 
-for (const [folder, name, body] of [['tools', 'lawn-area-calculator', lawnScene], ['blog', 'annual-net-cash-inflow', inflowScene], ['blog', 'how-much-do-atm-machines-make', atmScene]]) {
-  const buf = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675"><g font-family="DejaVu Sans, Arial, sans-serif">${body}</g></svg>`), out = `public/images/${folder}/${name}-20270101`;
+for (const [folder, name, body, date = '20270101'] of [['tools', 'lawn-area-calculator', lawnScene], ['blog', 'annual-net-cash-inflow', inflowScene], ['blog', 'how-much-do-atm-machines-make', atmScene, '20270102']]) {
+  const buf = Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="675" viewBox="0 0 1200 675"><g font-family="DejaVu Sans, Arial, sans-serif">${body}</g></svg>`), out = `public/images/${folder}/${name}-${date}`;
   await sharp(buf).webp({quality: 86}).toFile(`${out}.webp`);
   await sharp(buf).resize(800).webp({quality: 84}).toFile(`${out}-800.webp`);
   await sharp(buf).resize(400).webp({quality: 82}).toFile(`${out}-400.webp`);

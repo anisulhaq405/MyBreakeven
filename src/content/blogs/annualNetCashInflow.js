@@ -9,7 +9,7 @@ export const annualNetCashInflowGuide = {
   id:'annual-net-cash-inflow',
   slug:'annual-net-cash-inflow',
   title,
-  seoTitle:'Annual Net Cash Inflow: Formula and Example',
+  seoTitle:'Annual Net Cash Inflow: Formula + Calculator',
   description,
   metaDescription:description,
   primaryKeyword:'annual net cash inflow',

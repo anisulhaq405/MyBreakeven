@@ -2,12 +2,12 @@
 // the snow-removal-pricing guide keeps route capacity and seasonal limits. Figures are recalculated in snowRemovalTool.test.jsx.
 export const snowRemovalTools = {
   'snow-removal-price-calculator': {
-    mode:'profitTool', kind:'snow', category:'Business planning', reviewed:'2026-12-31',
+    mode:'profitTool', kind:'snow', category:'Business planning', reviewed:'2027-01-01',
     name:'Snow Removal Price Calculator',
     title:'Snow Removal Calculator: Cost per Visit',
     description:'Work out the price to plow or shovel a driveway or parking lot by snow depth. Compare per-visit and seasonal deals, with 2026 US prices to check against.',
     intro:'Find a fair price for clearing snow. Enter the time, snow depth and your costs to get a price per visit, a seasonal price and the number of visits a seasonal deal can cover.',
-    answer:'Most US homeowners pay $40 to $75 a visit for a one-car driveway and $75 to $125 for a two-car driveway. Shoveling costs $25 to $75 an hour. To set your own price, add pay, equipment, driving, salt and a share of season costs, then divide by (1 − profit % − card fee %). Example: a driveway with 4 inches of snow costs $36.37 to clear, so charge $50.',
+    answer:'Most US homeowners pay $40 to $75 a visit for a one-car driveway and $75 to $125 for a two-car driveway. Shoveling costs $25 to $75 an hour. To set your own price, add pay, equipment, driving, salt and a share of season costs, then divide by (1 − profit % − card fee %). Example: a driveway with 4 inches of snow costs $36.38 to clear, so charge $50.',
     image:'/images/tools/snow-removal-price-calculator-20261231.webp',
     alt:'Snow plow truck clearing a driveway beside a depth gauge with prices: $50 for 3 inches, $55 for 6, $60 for 9 and $65 for 12',
     theme:{'--tool-accent':'#0369a1', '--tool-dark':'#0c2d48', '--tool-soft':'#f0f9ff'},
@@ -50,7 +50,7 @@ export const snowRemovalTools = {
         'Lawn Love lists $150 to $400 a visit for a parking lot and $1,350 to $7,000 for a season. Housecall Pro lists $75 to $200 per event for small lots. Truck plowing for businesses runs $50 to $200 an hour.',
         'Size decides the price. Here is the calculator’s parking lot example, for 1 acre and 4 inches of snow:',
       ], table:{caption:'Example: 1-acre parking lot', headers:['Cost', 'Working', 'Amount'], rows:[
-        ['Pay', '103 minutes × $30 an hour', '$51.67'], ['Truck and plow', '43 minutes × $45 an hour', '$32.50'], ['Driving', '8 miles × $0.76', '$6.08'], ['Salt', '98 lb × $0.10', '$9.80'], ['Season costs', '$12,000 ÷ 8 lots ÷ 12 visits', '$125.00'], ['Total cost', '', '$225.05'], ['Price, rounded up', '20% margin and card fee', '$300'],
+        ['Pay', '103 minutes × $30 an hour', '$51.67'], ['Truck and plow', '43 minutes × $45 an hour', '$32.50'], ['Driving', '8 miles × $0.765', '$6.12'], ['Salt', '98 lb × $0.10', '$9.80'], ['Season costs', '$12,000 ÷ 8 lots ÷ 12 visits', '$125.00'], ['Total cost', '', '$225.09'], ['Price, rounded up', '20% margin and card fee', '$300'],
       ]}, after:[
         'More than half of the cost is insurance, plow payments and other bills that arrive even if it never snows. That is why commercial jobs are often sold by the season or with a minimum.',
       ]},
@@ -60,7 +60,7 @@ export const snowRemovalTools = {
         ['Per hour', 'Time and materials', 'Customer, if the job runs long'],
         ['Seasonal', 'One fixed price for the winter', 'You, if it snows a lot'],
       ]}, after:[
-        'In the driveway example, $540 for the season is $108 a month for five months. In a normal winter of 12 visits it leaves $84.29 for the business. With 6 visits it leaves $242.49. With 18 visits you lose $73.90.',
+        'In the driveway example, $540 for the season is $108 a month for five months. In a normal winter of 12 visits it leaves $84.17 for the business. With 6 visits it leaves $242.43. With 18 visits you lose $74.08.',
         'So write a visit limit into every seasonal contract. In this example the limit is 15. Also write down the depth that starts a visit, often 2 inches, and the price of each extra visit.',
         'For comparison, Lawn Love puts a home seasonal contract at $270 to $820, with an average of $545.',
       ]},
@@ -72,9 +72,9 @@ export const snowRemovalTools = {
         'These count every day with at least 0.1 inch. If your visits start at 2 inches, you will go out far less often. Count last winter’s 2-inch storms in your town and use that number.',
       ]},
       {id:'snow-example', title:'Worked example: one home driveway', table:{caption:'4 inches of snow, cleared with a snow blower', headers:['Cost', 'Working', 'Amount'], rows:[
-        ['Pay', '42 minutes × $25 an hour', '$17.53'], ['Snow blower', '27 minutes × $15 an hour', '$6.77'], ['Driving', '2 miles × $0.76', '$1.52'], ['Salt', '1.8 lb × $0.30', '$0.54'], ['Season costs', '$2,400 ÷ 20 customers ÷ 12 visits', '$10.00'], ['Total cost', '', '$36.37'], ['Price', '($36.37 + $0.30) ÷ (1 − 0.20 − 0.033)', '$47.80'],
+        ['Pay', '42 minutes × $25 an hour', '$17.53'], ['Snow blower', '27 minutes × $15 an hour', '$6.77'], ['Driving', '2 miles × $0.765', '$1.53'], ['Salt', '1.8 lb × $0.30', '$0.54'], ['Season costs', '$2,400 ÷ 20 customers ÷ 12 visits', '$10.00'], ['Total cost', '', '$36.38'], ['Price', '($36.38 + $0.30) ÷ (1 − 0.20 − 0.033)', '$47.82'],
       ]}, after:[
-        'Lines are rounded to the cent. Round the price up to $50. After the $1.95 card fee, $11.68 is left for the business on top of your pay.',
+        'Lines are rounded to the cent. Round the price up to $50. After the $1.95 card fee, $11.67 is left for the business on top of your pay.',
         'If the same driveway takes 60 minutes with a shovel and the shovel costs $2 an hour to use, the price is $65.',
       ]},
     ],
@@ -82,7 +82,7 @@ export const snowRemovalTools = {
     faq:[
       ['How much should I pay someone to shovel snow?', 'About $25 to $75 an hour, or $30 to $75 for a driveway visit, according to Housecall Pro. A short sidewalk can cost less. Agree on the price and what is included before the snow starts.'],
       ['How much does it cost to snow plow a driveway?', 'Lawn Love lists $49 to $126 a visit for plowing. A two-car driveway is usually $75 to $125, and a long one can reach $250. Deep snow and salt cost extra.'],
-      ['How much should I charge to snow blow a driveway?', 'Add your costs first. In the example, a driveway that takes 25 minutes, plus the walkway and the drive, costs $36.37, so the price is $50. Check that against the $40 to $125 most customers pay.'],
+      ['How much should I charge to snow blow a driveway?', 'Add your costs first. In the example, a driveway that takes 25 minutes, plus the walkway and the drive, costs $36.38, so the price is $50. Check that against the $40 to $125 most customers pay.'],
       ['How much is snow removal per inch?', 'Housecall Pro lists $12.50 to $25 an inch for the first 6 inches and $5 to $8.50 an inch after that. Many companies use bands, such as 1–3 inches and 3–6 inches, because they are easier to bill.'],
       ['How much is a commercial snow removal contract?', 'Lawn Love lists $1,350 to $7,000 a season. The size of the lot, sidewalks, salt and how fast it must be clear change the price. Ask for the price of extra visits in writing.'],
       ['Is a seasonal snow contract worth it?', 'For a customer, it pays off in a heavy winter and gives a fixed bill. For you, it brings steady money but you carry the risk. In the example, the deal stops covering its costs after 15 visits.'],
@@ -96,7 +96,7 @@ export const snowRemovalTools = {
       ['Current Results: NOAA 1991–2020 snowfall by city', 'https://currentresults.com/Weather/US/annual-snowfall-by-city.php'],
       ['City of Boston: Snow Squad prices', 'https://www.boston.gov/departments/age-strong-commission/boston-snow-squad-get-help-shoveling'],
       ['Kansas City: Snow Angels', 'https://kcmo.gov/programs-initiatives/snowangels'],
-      ['IRS: Schedule C instructions, 2026 standard mileage rates', 'https://www.irs.gov/instructions/i1040sc'],
+      ['IRS: standard mileage rate for 2027, 76.5 cents', 'https://www.irs.gov/newsroom/irs-sets-an-increase-in-the-business-standard-mileage-rate-to-765-cents-per-mile-for-2027'],
     ],
     related:[
       ['Check prices for summer landscaping work', '/blogs/landscaping-prices/'],

@@ -25,7 +25,7 @@ export const weddingPhotographyPricingGuide = {
   ],
   faq:[
     {q:'How much does a wedding photographer cost on average?',a:'Couples paid an average of $3,000 for wedding photography in 2025, according to The Knot’s Real Weddings Study of 10,474 couples. The median was $2,800, and the middle half of couples paid $1,500–$4,700.'},
-    {q:'How much does an 8-hour wedding photographer cost?',a:'Often $2,500 to $7,000, depending on experience. Joy lists $2,500–$4,500 for 6–8 hours and $4,500–$7,000 for 8–10 hours. At The Knot’s $3,000 average, 8 hours works out at $375 an hour.'},
+    {q:'How much does an 8-hour wedding photographer cost?',a:'Usually $3,000 to $6,000 for a traditional wedding with 75–150 guests, according to Joy (December 2026). A newer photographer can cost less. At The Knot’s $3,000 average, 8 hours works out at $375 an hour.'},
     {q:'Why do wedding photographers charge so much?',a:'The price covers far more than the wedding day. Editing, client meetings, travel, backups, insurance, gear and taxes all come out of it. A photographer who books 25 weddings a year has to cover a whole year of costs and pay from those 25 fees.'},
     {q:'How many hours of wedding photography do I need?',a:'Map your day first. Getting ready, the ceremony, family photos and the first part of the reception usually fit in 6–8 hours. The Knot’s hourly estimate of about $375 an hour assumes an 8-hour day.'},
     {q:'Do I need a second shooter?',a:'A second photographer helps with larger weddings, two getting-ready locations or a fast ceremony. It adds to the price, so it matters most when you have more than about 100 guests or many events happening at once.'},

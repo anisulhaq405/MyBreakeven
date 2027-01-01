@@ -9,7 +9,7 @@ import {groomingPrice} from './makerServicePriceEngine.js';
 import {guideTopic} from './novemberTopics.js';
 import BlogArticle from './BlogArticle.jsx';
 
-const money = n => `$${n.toLocaleString('en-US',{minimumFractionDigits:2,maximumFractionDigits:2})}`;
+import {money} from './profitToolParts.jsx';
 const has = (slug, ...parts) => {const p = blogPostMap[slug], all = p.answerHtml + p.html + JSON.stringify(p.faq); for (const part of parts) expect(all, `${slug}: ${part}`).toContain(part);};
 
 describe('December 30 blog guides', () => {
@@ -36,7 +36,7 @@ describe('December 30 blog guides', () => {
     expect(Math.ceil(4000/42.5)).toBe(95); expect(Math.floor(420/115)).toBe(3);
   });
   it('reconciles the vending figures with the profit calculator', () => {
-    const run = (extra={}) => vendingProfit({machines:5,itemsPerDay:10,days:30,price:2,itemCost:1,waste:3,commission:10,salesTax:0,cardShare:70,cardFee:5.95,readerFee:9.99,otherMonthly:15,trips:4,milesPerTrip:30,mileCost:0.76,hoursPerTrip:4,hourlyPay:20,startup:4500,...extra});
+    const run = (extra={}) => vendingProfit({machines:5,itemsPerDay:10,days:30,price:2,itemCost:1,waste:3,commission:10,salesTax:0,cardShare:70,cardFee:5.95,readerFee:9.99,otherMonthly:15,trips:4,milesPerTrip:30,mileCost:0.765,hoursPerTrip:4,hourlyPay:20,startup:4500,...extra});
     const slug = 'how-many-vending-machines-to-make-5000-a-month', need = (each, income=5000) => Math.ceil(income/each);
     const each = [5,10,15,20].map(itemsPerDay => run({itemsPerDay}).perMachine);
     has(slug, ...each.map(money)); expect(each.map(n => need(n))).toEqual([84,31,19,14]);
@@ -44,7 +44,7 @@ describe('December 30 blog guides', () => {
     const changes = [{price:2.25},{commission:0},{commission:25}].map(c => run(c).perMachine);
     has(slug, ...changes.map(money)); expect(changes.map(n => need(n))).toEqual([23,23,69]);
     const after = run().afterTime/5; has(slug, money(after)); expect(need(after)).toBe(51);
-    expect(Math.round(31*3.2)).toBe(99); expect(Math.round(31*each[1])).toBe(5046); expect(Math.round(31*each[1]/99.2)).toBe(51);
+    expect(Math.round(31*3.2)).toBe(99); expect(Math.round(31*each[1])).toBe(5042); expect(Math.round(31*each[1]/99.2)).toBe(51);
     expect([4500/each[1],2500/each[1]].map(Math.round)).toEqual([28,15]);
     const one = run({machines:1,milesPerTrip:10}); expect(Math.round((5000+one.readers+one.other+one.travel)/one.perItem/30)).toBe(245);
   });

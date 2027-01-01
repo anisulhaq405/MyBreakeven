@@ -66,5 +66,5 @@ export function snowPrice(input) {
   };
 }
 
-export const snowDrivewayDefaults = {site:'driveway', minutes:'25', acres:'1', acresHour:'1.5', inches:'4', extraTime:'25', walkMinutes:'5', driveMinutes:'10', crewPay:'25', equipmentHour:'15', miles:'2', mileCost:'0.76', salt:'yes', saltArea:'800', saltRate:'2.25', saltPrice:'0.30', seasonOverhead:'2400', customers:'20', visits:'12', margin:'20', feeRate:'3.3', feeFixed:'0.30', months:'5', seasonDiscount:'10', currentPrice:''};
+export const snowDrivewayDefaults = {site:'driveway', minutes:'25', acres:'1', acresHour:'1.5', inches:'4', extraTime:'25', walkMinutes:'5', driveMinutes:'10', crewPay:'25', equipmentHour:'15', miles:'2', mileCost:'0.765', salt:'yes', saltArea:'800', saltRate:'2.25', saltPrice:'0.30', seasonOverhead:'2400', customers:'20', visits:'12', margin:'20', feeRate:'3.3', feeFixed:'0.30', months:'5', seasonDiscount:'10', currentPrice:''};
 export const snowLotDefaults = {...snowDrivewayDefaults, site:'lot', walkMinutes:'40', driveMinutes:'20', crewPay:'30', equipmentHour:'45', miles:'8', saltPrice:'0.10', seasonOverhead:'12000', customers:'8'};

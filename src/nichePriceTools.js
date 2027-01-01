@@ -2,17 +2,17 @@
 // Every worked figure below is recalculated from the engine in nichePriceEngine.test.jsx.
 export const nichePriceToolsDate = '2026-12-22';
 const reviewed = nichePriceToolsDate;
-const IRS_MILEAGE = ['IRS: Schedule C instructions, 2026 standard mileage rates', 'https://www.irs.gov/instructions/i1040sc'];
+const IRS_MILEAGE = ['IRS: standard mileage rate for 2027, 76.5 cents', 'https://www.irs.gov/newsroom/irs-sets-an-increase-in-the-business-standard-mileage-rate-to-765-cents-per-mile-for-2027'];
 const SQUARE = ['Square: US payment processing fees', 'https://squareup.com/us/en/payments/our-fees'];
 
 export const nichePriceTools = {
   'car-detailing-price-calculator': {
-    mode:'profitTool', kind:'detailing', category:'Service costs', reviewed,
+    mode:'profitTool', kind:'detailing', category:'Service costs', reviewed:'2027-01-01',
     name:'Car Detailing Price Calculator',
     title:'Car Detailing Price Calculator by Vehicle Size',
     description:'Work out what to charge for a car detail. Pick the service, vehicle size and condition, add your costs, and get a price plus a ready price list for 4 sizes.',
     intro:'Find a detailing price that pays you properly. Pick the service, vehicle size and condition, enter your costs, and get one price for this car plus a price list for every size.',
-    answer:'Detailing price = (labor + products + travel + overhead + fixed card fee) ÷ (1 − profit margin − card fee %). Example: a full detail on a midsize SUV takes 3.6 hours plus half an hour of driving. At $25 an hour, with $15 of products, $15.20 of mileage and $25 of overhead, the job costs $157.70. For a 30% margin, charge $235.',
+    answer:'Detailing price = (labor + products + travel + overhead + fixed card fee) ÷ (1 − profit margin − card fee %). Example: a full detail on a midsize SUV takes 3.6 hours plus half an hour of driving. At $25 an hour, with $15 of products, $15.30 of mileage and $25 of overhead, the job costs $157.80. For a 30% margin, charge $235.',
     image:'/images/tools/car-detailing-price-calculator-20261222.webp',
     alt:'Detailing price list by vehicle size: $215 for a sedan, $235 for a midsize SUV, $255 for a full-size SUV and $270 for a minivan',
     theme:{'--tool-accent':'#1d4ed8', '--tool-dark':'#172554', '--tool-soft':'#eff6ff'},
@@ -34,10 +34,10 @@ export const nichePriceTools = {
       {id:'detailing-example', title:'Worked example: full detail on a midsize SUV', paragraphs:[
         'Time: a sedan takes 3 hours. An SUV needs 20% more, so 3 × 1.20 = 3.6 hours. Add 0.5 hour of driving and setup for 4.1 hours in total.',
         'Labor: 4.1 hours × $25 = $102.50.',
-        'Other costs: $15 of products + 20 miles × $0.76 ($15.20) + $25 of overhead = $55.20. Total cost is $157.70.',
-        'Price: ($157.70 + $0.15) ÷ (1 − 0.30 − 0.026) = $234.20, rounded up to $235.',
-        'Result: after a $6.26 card fee, $71.04 is profit. If you do the work yourself, your pay and profit together come to $42.33 an hour.',
-        'Charging $180 for the same car would leave only $17.47, a 9.7% margin. One hour of extra scrubbing would wipe it out.',
+        'Other costs: $15 of products + 20 miles × $0.765 ($15.30) + $25 of overhead = $55.30. Total cost is $157.80.',
+        'Price: ($157.80 + $0.15) ÷ (1 − 0.30 − 0.026) = $234.35, rounded up to $235.',
+        'Result: after a $6.26 card fee, $70.94 is profit. If you do the work yourself, your pay and profit together come to $42.30 an hour.',
+        'Charging $180 for the same car would leave only $17.37, a 9.7% margin. One hour of extra scrubbing would wipe it out.',
       ]},
       {id:'detailing-sizes', title:'How much more to charge for SUVs, trucks and pet hair', paragraphs:[
         'Bigger vehicles have more glass, seats, carpet and paint, so charge for the extra time instead of guessing a surcharge. With the costs above, the calculator gives this price list for a full detail:',
@@ -59,9 +59,9 @@ export const nichePriceTools = {
         'Giving discounts from the full price. With a 30% margin, a 15% discount takes away about half of the profit. Offer a smaller package instead.',
       ]},
     ],
-    assumptions:'Prices are before sales tax. Some states tax detailing, so check your state’s rules. The size and condition percentages change labor time only. If big or dirty cars also use much more product, raise the products figure. The IRS mileage rate (76 cents from July 1, 2026) is a tax rate used here as a simple estimate of vehicle cost. The calculator does not cover paint damage or warranty work.',
+    assumptions:'Prices are before sales tax. Some states tax detailing, so check your state’s rules. The size and condition percentages change labor time only. If big or dirty cars also use much more product, raise the products figure. The IRS mileage rate (76.5 cents for 2027) is a tax rate used here as a simple estimate of vehicle cost. The calculator does not cover paint damage or warranty work.',
     faq:[
-      ['How much should I charge to detail a car?', 'Add your labor, products, travel and overhead, then divide by (1 − margin − card fee). In the example, a full detail that costs $157.70 needs a price of $235 for a 30% margin. Published 2026 prices for a full detail mostly run from $150 to $500.'],
+      ['How much should I charge to detail a car?', 'Add your labor, products, travel and overhead, then divide by (1 − margin − card fee). In the example, a full detail that costs $157.80 needs a price of $235 for a 30% margin. Published 2026 prices for a full detail mostly run from $150 to $500.'],
       ['How much more should I charge for an SUV or truck?', 'Charge for the extra time. If an SUV takes 20% longer than a sedan, the example price goes from $215 to $235. A 3-row SUV or minivan that takes 50% longer comes to $270.'],
       ['How much should a beginner detailer charge?', 'Use the same formula, but put in your real hours, even if you are slower. If that price is too high for your area, take a lower margin for your first jobs. Do not go below the “lowest price” result, because below it you pay to work.'],
       ['How much extra should I charge for pet hair?', 'Autotrader suggests about $50 to $100 for embedded dog hair. In the example, a heavy interior adds 60% more time and raises the price by $70. Look at photos first, then agree on the extra charge before you start.'],
@@ -83,14 +83,14 @@ export const nichePriceTools = {
   },
 
   'vending-machine-profit-calculator': {
-    mode:'profitTool', kind:'vending', category:'Business planning', reviewed,
+    mode:'profitTool', kind:'vending', category:'Business planning', reviewed:'2027-01-01',
     name:'Vending Machine Profit Calculator',
     title:'Vending Machine Profit Calculator (Per Month)',
     description:'See how much a vending machine makes per month after stock, commission, card fees and driving. Get break-even sales per day and months to earn back the cost.',
     intro:'See what a vending machine really leaves you each month. Enter daily sales, product cost, commission and card fees to get profit, break-even sales per day and payback time.',
-    answer:'Vending profit = sales − product cost − location commission − card fees − restocking and running costs. Example: 10 items a day at $2 is $600 a month. After $300 of stock and $149.38 of other costs, $150.62 is left, a 25.1% margin. A $4,500 start-up cost takes about 30 months to earn back.',
-    image:'/images/tools/vending-machine-profit-calculator-20261222.webp',
-    alt:'Vending machine beside a monthly breakdown: $600 of sales, $300 of stock, $149.38 of other costs and $150.62 of profit',
+    answer:'Vending profit = sales − product cost − location commission − card fees − restocking and running costs. Example: 10 items a day at $2 is $600 a month. After $300 of stock and $149.58 of other costs, $150.42 is left, a 25.1% margin. A $4,500 start-up cost takes about 30 months to earn back.',
+    image:'/images/tools/vending-machine-profit-calculator-20270102.webp',
+    alt:'Vending machine beside a monthly breakdown: $600 of sales, $300 of stock, $149.58 of other costs and $150.42 of profit',
     theme:{'--tool-accent':'#c2410c', '--tool-dark':'#431407', '--tool-soft':'#fff7ed'},
     guide:'/blogs/payback-period/', guideLabel:'Learn how payback period works before you buy a machine',
     features:[
@@ -111,25 +111,25 @@ export const nichePriceTools = {
         'Sales: 10 items a day × $2 × 30 days = $600.',
         'Stock: 300 items × $1 = $300, plus $9 of expired items.',
         'Location and card fees: 10% commission is $60. If 70% of sales are by card, a 5.95% fee is $24.99, plus $9.99 for the reader plan.',
-        'Running costs: 4 trips × 10 miles × $0.76 = $30.40, plus $15 for repairs, insurance and permits.',
-        'Profit: $600 − $449.38 = $150.62 a month, or $1,807 a year.',
-        'Your time: 4 trips of 1 hour at $20 is $80. That leaves $70.62 after paying yourself, and the payback time grows from 30 months to about 64.',
+        'Running costs: 4 trips × 10 miles × $0.765 = $30.60, plus $15 for repairs, insurance and permits.',
+        'Profit: $600 − $449.58 = $150.42 a month, or $1,805 a year.',
+        'Your time: 4 trips of 1 hour at $20 is $80. That leaves $70.42 after paying yourself, and the payback time grows from 30 months to about 64.',
       ]},
       {id:'vending-income', title:'How much does a vending machine make per month?', paragraphs:[
         'Most machines sell a few hundred dollars a month. NerdWallet, citing the NAMA Foundation’s 2024–2025 census, puts the average US machine at about $7,000 a year, or $583 a month. A smaller survey of 23 operators by The Hustle found $309 a month on average, with answers from $75 to $650.',
         'Those are sales, not profit. With the example’s costs, $583 of sales leaves about $145 a month and $309 leaves about $51. That small profit is before you count your time.',
         'Location decides the result more than the machine does. This table keeps every cost the same and changes only the number of items sold:',
       ], table:{caption:'Same machine, different locations', headers:['Items a day', 'Sales', 'Profit'], rows:[
-        ['5', '$300', '$47.61'], ['10', '$600', '$150.62'], ['15', '$900', '$253.63'], ['20', '$1,200', '$356.63'],
+        ['5', '$300', '$47.42'], ['10', '$600', '$150.42'], ['15', '$900', '$253.43'], ['20', '$1,200', '$356.43'],
       ]}, after:['Sales went up 4 times from the first row to the last, but profit went up more than 7 times. The monthly bills stay almost the same, so each extra sale adds about 69 cents of profit.']},
       {id:'vending-costs', title:'Costs new owners forget', paragraphs:[
-        'Commission: The Hustle reports 10%–25% of gross sales, and NerdWallet lists 5%–25%. At 25% instead of 10%, the example machine’s profit falls from $150.62 to $60.62. Ask for a flat fee or a lower rate until sales are proven.',
+        'Commission: The Hustle reports 10%–25% of gross sales, and NerdWallet lists 5%–25%. At 25% instead of 10%, the example machine’s profit falls from $150.42 to $60.42. Ask for a flat fee or a lower rate until sales are proven.',
         'Card reader: hardware is about $300–$600, plus a monthly plan and a fee on each sale. A dealer guide lists Nayax at $9.99 a month and a common 5.95% fee, or 2.5% plus $0.10. On a $2 item, 5.95% is about 12 cents and the other plan is 15 cents.',
         'Sales tax: rules differ by state. California, for example, taxes carbonated drinks sold from machines in full, but only 33% of cold food sales, and it presumes the tax is already inside your price.',
         'Machine: NerdWallet lists $1,200–$3,000 used and $3,000–$10,000+ new, plus $200–$500 for freight. A cheap used machine with an old card system can cost more in repairs.',
       ]},
       {id:'vending-route', title:'Does it pay to add more machines?', paragraphs:[
-        'Yes, if they are close together. Driving is shared across the whole route. Five machines like the example, filled in one 30-mile trip of 4 hours each week, make $813.90 a month before your time and $493.90 after it. That is $50.87 for each hour you work, against $37.66 with one machine.',
+        'Yes, if they are close together. Driving is shared across the whole route. Five machines like the example, filled in one 30-mile trip of 4 hours each week, make $813.30 a month before your time and $493.30 after it. That is $50.83 for each hour you work, against $37.61 with one machine.',
         'Add machines only after the first one has 3 months of real sales. Move or remove a machine that stays below its break-even sales. In the example that is about 2.7 items a day for the bills, or 6.6 a day once your time is paid.',
       ]},
       {id:'vending-location', title:'Questions to ask before you sign a location', steps:[
@@ -142,10 +142,10 @@ export const nichePriceTools = {
     ],
     assumptions:'All machines in one calculation use the same sales and prices. Run weak and strong locations separately. Commission is taken on sales after sales tax, and card fees on the full amount paid. Profit is before income tax and loan payments, and it does not include machine depreciation. Payback uses the profit entered for every month, so a slow first few months will make it longer. Example figures are for illustration, not a promise of income.',
     faq:[
-      ['How much profit does a vending machine make per month?', 'In the example, a machine with $600 of monthly sales makes $150.62, or 25.1%. At $300 of sales the same machine makes only $47.61. Location, product cost and commission change the result most.'],
-      ['Are vending machines profitable?', 'They can be, but one machine rarely replaces a job. The example machine leaves $70.62 a month after paying the owner $20 an hour. Profit improves with busy locations, several machines on one route and low commission.'],
-      ['How many sales a day does a vending machine need?', 'Divide the monthly bills by the profit on each item, then by selling days. In the example, $55.39 ÷ $0.6867 ÷ 30 is about 2.7 items a day. To pay for your time too, it needs about 6.6 a day.'],
-      ['How long does it take to pay off a vending machine?', 'Divide the start-up cost by monthly profit. $4,500 ÷ $150.62 is about 30 months. A used machine at $2,500 with the same sales would take about 17 months.'],
+      ['How much profit does a vending machine make per month?', 'In the example, a machine with $600 of monthly sales makes $150.42, or 25.1%. At $300 of sales the same machine makes only $47.42. Location, product cost and commission change the result most.'],
+      ['Are vending machines profitable?', 'They can be, but one machine rarely replaces a job. The example machine leaves $70.42 a month after paying the owner $20 an hour. Profit improves with busy locations, several machines on one route and low commission.'],
+      ['How many sales a day does a vending machine need?', 'Divide the monthly bills by the profit on each item, then by selling days. In the example, $55.59 ÷ $0.6867 ÷ 30 is about 2.7 items a day. To pay for your time too, it needs about 6.6 a day.'],
+      ['How long does it take to pay off a vending machine?', 'Divide the start-up cost by monthly profit. $4,500 ÷ $150.42 is about 30 months. A used machine at $2,500 with the same sales would take about 17 months.'],
       ['How much commission do vending machine locations take?', 'Published ranges run from 5% to 25% of sales. Some small businesses ask for nothing because they want the service for staff. Test the rate in the calculator before you agree to it.'],
       ['What sells best in a vending machine?', 'Cold drinks are the largest group, at about 25% of vended sales in 2024 according to figures quoted by NerdWallet. Start with well-known drinks and snacks, then replace anything that has not sold after a month.'],
     ],
@@ -167,7 +167,7 @@ export const nichePriceTools = {
   },
 
   'cake-pricing-calculator': {
-    mode:'profitTool', kind:'cake', category:'Food & menu pricing', reviewed,
+    mode:'profitTool', kind:'cake', category:'Food & menu pricing', reviewed:'2027-01-01',
     name:'Cake Pricing Calculator',
     title:'Cake Pricing Calculator for Home Bakers',
     description:'Work out how much to charge for a cake. Add ingredients, your hours, packaging and delivery to get a fair price, the price per serving and your real hourly pay.',
@@ -200,8 +200,8 @@ export const nichePriceTools = {
       ]},
       {id:'cake-tiers', title:'How to price a tiered or wedding cake', paragraphs:[
         'A cake with 10, 8 and 6 inch round tiers serves 38 + 24 + 12 = 74 wedding slices, or 60 larger party slices.',
-        'Example costs: $85 of ingredients, $25 for boards, dowels and boxes, $25 of overhead and 30 delivery miles at $0.76 ($22.80).',
-        'Time: 3 hours baking, 8 hours decorating, 1.5 hours of planning and cleanup and 1 hour of delivery and setup = 13.5 hours × $20 = $270. Total cost is $427.80.',
+        'Example costs: $85 of ingredients, $25 for boards, dowels and boxes, $25 of overhead and 30 delivery miles at $0.765 ($22.95).',
+        'Time: 3 hours baking, 8 hours decorating, 1.5 hours of planning and cleanup and 1 hour of delivery and setup = 13.5 hours × $20 = $270. Total cost is $427.95.',
         'Price: $560 with a 20% margin, which is $7.57 a serving.',
         'Check: The Knot’s study of couples married in 2025 found an average wedding cake cost of $540, with half paying $480 or less. Fondant, sugar flowers and hand painting take many more hours, so price them by time, not by size.',
       ]},
@@ -222,14 +222,14 @@ export const nichePriceTools = {
         'Search for “cottage food” on your state agriculture or health department website before you take orders. Add any permit and insurance cost to your overhead.',
       ]},
     ],
-    assumptions:'Prices are before sales tax. Servings come from Wilton’s guide and depend on how the cake is cut. The calculator does not guess hours from the size, because design matters more than size. Time your next three cakes and use those hours. The BLS median of $17.86 an hour covers employed bakers, so it is a starting point for your pay, not a limit. The IRS mileage rate (76 cents from July 1, 2026) is used as a simple estimate of vehicle cost.',
+    assumptions:'Prices are before sales tax. Servings come from Wilton’s guide and depend on how the cake is cut. The calculator does not guess hours from the size, because design matters more than size. Time your next three cakes and use those hours. The BLS median of $17.86 an hour covers employed bakers, so it is a starting point for your pay, not a limit. The IRS mileage rate (76.5 cents for 2027) is used as a simple estimate of vehicle cost.',
     faq:[
       ['How much should I charge for a homemade cake?', 'Add ingredients, packaging, your hours, overhead and delivery, then add your margin. In the example, an 8-inch custom cake that takes 3.5 hours comes to $145. A plain cake that takes 1.5 hours would cost much less.'],
       ['How much should I charge per serving for a cake?', 'Divide your full price by the servings. The two examples come to $7.25 and $7.57. Bakers listed on Thumbtack start from about $3.50–$4 a slice for buttercream and $5–$6 for fondant, and detailed designs cost more.'],
       ['Should I multiply ingredient cost by 3 to price a cake?', 'It is quick, but it ignores your time. For the example cake, $24 × 3 is $72, which is $38 less than the $110 it costs to make. The rule can work for simple cupcakes. It fails for decorated cakes.'],
       ['How much should I pay myself per hour for baking?', 'The US median for bakers was $17.86 an hour in May 2025, according to the Bureau of Labor Statistics. Skilled decorators often set a higher rate. Choose a figure you would accept from an employer, then raise it as you get faster.'],
       ['How many servings are in an 8-inch round cake?', 'Wilton lists 20 party slices or 24 wedding slices for an 8-inch round cake that is 3 to 6 inches high.'],
-      ['How much should I charge for cake delivery?', 'Charge for mileage and time. A 30-mile round trip at $0.76 a mile is $22.80, plus an hour at $20 for driving and setup, so about $43 before profit.'],
+      ['How much should I charge for cake delivery?', 'Charge for mileage and time. A 30-mile round trip at $0.765 a mile is $22.95, plus an hour at $20 for driving and setup, so about $43 before profit.'],
     ],
     sources:[
       ['Wilton: cake baking and serving guide', 'https://wilton.com/baking-inspiration/cake-baking-serving-guide/'],

@@ -9,7 +9,7 @@ export const sellerMakerDefaults = {
   poshmark: {price:'45', itemCost:'12', shipDiscount:'0', weight:'standard', upgrade:'0', supplies:'0.75', ads:'0', minutes:'30', goal:'20', offer:'20', offerShip:'2', bundle:'3'},
   mercari: {price:'40', weight:'lb1', label:'7.99', shipping:'buyer', itemCost:'10', supplies:'0.75', payout:'direct', cashOutSales:'5', minutes:'25', goal:'20', offer:'10'},
   candle: {channel:'etsy', fill:'8.5', load:'8', waxPrice:'108.47', waxLb:'45', oilPrice:'30.77', oilOz:'16', jar:'2.10', wick:'0.15', label:'0.40', box:'0.95', supplyShipping:'10', made:'24', loss:'4', hours:'3', laborRate:'20', monthlyOverhead:'150', monthlySales:'100', margin:'25', shipping:'9', boothFee:'75', fairSales:'40', wholesaleDiscount:'50', currentPrice:'16'},
-  grooming: {service:'full', size:'medium', coat:'curly', condition:'kept', minutes:'120', extraMinutes:'0', payType:'hourly', payRate:'22', commission:'50', payrollTax:'10', monthlyOverhead:'1800', monthlyHours:'120', supplies:'6', noShow:'5', driveMinutes:'0', miles:'0', mileCost:'0.76', margin:'15', feeRate:'2.6', feeFixed:'0.15', dayHours:'7', currentPrice:'85'},
+  grooming: {service:'full', size:'medium', coat:'curly', condition:'kept', minutes:'120', extraMinutes:'0', payType:'hourly', payRate:'22', commission:'50', payrollTax:'10', monthlyOverhead:'1800', monthlyHours:'120', supplies:'6', noShow:'5', driveMinutes:'0', miles:'0', mileCost:'0.765', margin:'15', feeRate:'2.6', feeFixed:'0.15', dayHours:'7', currentPrice:'85'},
 };
 export const sellerMakerCalculators = {poshmark:poshmarkProfit, mercari:mercariProfit, candle:candlePrice, grooming:groomingPrice};
 export const sellerMakerPanelTitles = {
@@ -199,7 +199,7 @@ function GroomingInputs({values, set}) {
       <Field id="dg-supplies" label="Shampoo, towels and supplies per dog ($)" value={values.supplies} onChange={v => set('supplies', v)}/>
       <Field id="dg-noshow" label="No-shows and late cancels (%)" step="1" value={values.noShow} onChange={v => set('noShow', v)}/>
       <Field id="dg-miles" label="Round-trip miles" help="Enter 0 if dogs come to you." step="1" value={values.miles} onChange={v => set('miles', v)}/>
-      <Field id="dg-mile-cost" label="Vehicle cost per mile ($)" help="0.76 is the IRS business rate from July 1, 2026." value={values.mileCost} onChange={v => set('mileCost', v)}/>
+      <Field id="dg-mile-cost" label="Vehicle cost per mile ($)" help="0.765 is the IRS business rate for 2027." step="0.005" value={values.mileCost} onChange={v => set('mileCost', v)}/>
       <Field id="dg-margin" label="Target profit margin (%)" help="Profit for the business after the groomer is paid." value={values.margin} onChange={v => set('margin', v)}/>
       <Field id="dg-fee" label="Card fee (%)" help="Square in person: 2.6% + $0.15." value={values.feeRate} onChange={v => set('feeRate', v)}/>
       <Field id="dg-fee-fixed" label="Fixed card fee ($)" value={values.feeFixed} onChange={v => set('feeFixed', v)}/>
