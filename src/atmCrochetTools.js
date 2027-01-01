@@ -38,7 +38,7 @@ export const atmCrochetTools = {
         'One hour per refill at $20 is $83.08. That leaves $259.85 after your time, and the $3,500 machine takes 13.5 months to pay off instead of 10.2.',
         'The interchange, insurance and repair figures are example inputs. Ask your processor and insurer for real ones.',
       ]},
-      {id:'atm-income', title:'How much does an ATM make per month?', paragraphs:[
+      {id:'atm-income', title:'Profit at 50, 200 and 500 withdrawals a month', paragraphs:[
         'The number of withdrawals decides it. ATM Marketplace uses 200 withdrawals a month for a quiet location and 500 for a busy one. Herring Bank says a spot with fewer than 50 a month may never cover its costs.',
         'With the example’s costs, those three locations look like this:',
       ], table:{caption:'Same machine, same costs, different locations', headers:['Withdrawals a month', 'Profit', 'After your time'], rows:[
@@ -89,6 +89,7 @@ export const atmCrochetTools = {
       ['IRS: Schedule C instructions, 2026 standard mileage rates', 'https://www.irs.gov/instructions/i1040sc'],
     ],
     related:[
+      ['See how much ATM machines make per month', '/blogs/how-much-do-atm-machines-make/'],
       ['Compare it with a vending machine', '/calculators/vending-machine-profit-calculator/'],
       ['Work out payback with uneven monthly profit', '/calculators/payback-period-calculator/'],
       ['Compare other small business ideas', '/blogs/small-business-ideas/'],

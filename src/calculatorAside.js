@@ -68,4 +68,5 @@ export const calculatorAside = {
   'atm-machine-profit-calculator': at('right'),
   'crochet-pricing-calculator': at('right'),
   'snow-removal-price-calculator': at('right'),
+  'lawn-area-calculator': at('right'),
 };

@@ -13,7 +13,7 @@ export const authorityPages = {
  ...n3ResourceMeta,
  ...cleaningPnlMeta,
  ...Object.fromEntries(Object.entries({...batchOneResources,...batchTwoResources}).map(([route, r])=>[route,[r.title+" | MyBreakeven",r.description,r.title]])),
- 'resources/income-statement-template':['Income Statement Template: Monthly & YTD Excel | MyBreakeven','Download an editable monthly and YTD income statement Excel template with a filled example. Reconcile net revenue, COGS, operating income and net income.','Income Statement Template'],
+ 'resources/income-statement-template':['Income Statement Template: Format + Sample | MyBreakeven','Free income statement template for Excel with a filled sample. See the format line by line, a basic one-page version and how to get from sales to net income.','Income Statement Template'],
  ...Object.fromEntries(Object.entries(detailedPlanResources).map(([route,p])=>[route,[p.seoTitle,p.description,p.title]])),
   ...Object.fromEntries(Object.entries(businessPlanTemplates).map(([key,p])=>[`resources/${key}-business-plan-template`,[`${p.title}: Free Word & Excel`,p.description,p.title]])),
   'resources/one-page-business-plan-template':['One-Page Business Plan Template: Word & PDF | MyBreakeven','Download a free one-page business plan template in Word and PDF with a completed service-business example. Check sales targets, capacity and startup cash.','One-Page Business Plan Template',!day6Release.published],
