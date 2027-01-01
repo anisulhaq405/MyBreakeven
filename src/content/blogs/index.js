@@ -1,3 +1,4 @@
+import {dayThreeGuides20270102} from './dayThreeGuides20270102.js';
 import {dayTwoGuides20270101} from './dayTwoGuides20270101.js';
 import {dayOneGuides20261231} from './dayOneGuides20261231.js';
 import {blogGuides20261230} from './blogGuides20261230.js';
@@ -313,7 +314,7 @@ import {semrushN2Guides} from './semrushN2Guides20261212.js';
 import {semrushN4Guides} from './semrushN4Guides20261214.js';
 import {nicheGuides20261220} from './nicheGuides20261220.js';
 import {excelGuides20261222} from './excelGuides20261222.js';
-export const blogPosts = [...dayTwoGuides20270101,...dayOneGuides20261231,...blogGuides20261230,...excelGuides20261222,...nicheGuides20261220,...semrushN4Guides,...semrushN2Guides,...semrushN1Guides,marketResearchSmallBusiness,businessPlanForLoan,marketAnalysisExample,salonBoothRenterGuide,...sellerAndWarehouseGuides,pendingOCIPost,...beforePendingBlogPosts.map(applyPendingClose)].filter(isPublishedGuide).map(applyCtrReview);
+export const blogPosts = [...dayThreeGuides20270102,...dayTwoGuides20270101,...dayOneGuides20261231,...blogGuides20261230,...excelGuides20261222,...nicheGuides20261220,...semrushN4Guides,...semrushN2Guides,...semrushN1Guides,marketResearchSmallBusiness,businessPlanForLoan,marketAnalysisExample,salonBoothRenterGuide,...sellerAndWarehouseGuides,pendingOCIPost,...beforePendingBlogPosts.map(applyPendingClose)].filter(isPublishedGuide).map(applyCtrReview);
 
 export const blogModels = Object.freeze(
   [...new Set(blogPosts.map(post => post.tag).filter(tag => tag && tag !== "Break-Even Concepts"))],

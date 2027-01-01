@@ -35,6 +35,7 @@ export const decisionIntent = [
   ["proration-calculator", "prorated bill, subscription change and partial paycheck by days", ["gross-pay-vs-net-pay"]],
   ["atm-machine-profit-calculator", "ATM owner monthly profit, cash tied up and break-even withdrawals", ["payback-period","small-business-ideas"]],
   ["crochet-pricing-calculator", "crochet item price from yarn weight and hours, and real hourly pay", ["cost-plus-pricing","start-home-based-business"]],
+  ["catering-food-quantity-calculator", "catering portions and food quantity per guest", ["food-truck-catering-pricing","restaurant-private-event-minimum-spend"]],
   ["lawn-area-calculator", "lawn square footage and area by shape", ["lawn-care-pricing-per-acre","landscaping-prices"]],
   ["snow-removal-price-calculator", "snow removal price per visit by depth, and seasonal deal visit limit", ["snow-removal-pricing","landscaping-prices"]],
   ["variable-cost-calculator", "total and average variable cost and average fixed cost", ["fixed-vs-variable-costs","marginal-cost"]],

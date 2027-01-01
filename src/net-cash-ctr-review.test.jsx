@@ -13,7 +13,8 @@ describe('net cash flow intent review (2026-12-09)', () => {
     expect(tool.description.length).toBeGreaterThanOrEqual(120);
     expect(tool.description.length).toBeLessThanOrEqual(160);
     expect(restoreToolCtr(tool)).toBe(netCashFlowBeforeCtr);
-    expect(tool.sections.slice(2)).toEqual(netCashFlowBeforeCtr.sections);
+    // January 2, 2027 adds five plain sections after the first one.
+    expect(tool.sections.slice(7)).toEqual(netCashFlowBeforeCtr.sections);
   });
   it('matches the calculator engine for every stated figure', () => {
     const r = calculateNetCash(netCashDefaults);

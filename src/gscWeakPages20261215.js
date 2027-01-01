@@ -97,6 +97,9 @@ const yoy = {
 export const yoyExtraFaq = [
   ['Can I use this as a month-over-month calculator?', 'Yes. Enter last month as the previous value and this month as the current value. From $9,200 in May to $9,800 in June, month-over-month growth is 6.52%.'],
   ['What does negative YoY growth mean?', 'The number went down compared with the same period last year. Units falling from 8,200 to 7,600 is −7.32%. To get back to 8,200 next year, you need 7.89% growth, because the base is now smaller.'],
+  // January 2, 2027: sales growth and multi-year average searches.
+  ['What is the YoY sales growth formula?', 'YoY sales growth = (this year’s sales − last year’s sales) ÷ last year’s sales × 100. From $80,000 to $92,000, sales grew 15%.'],
+  ['How do I calculate average year-over-year growth?', 'Work out the growth of each year, add the percentages and divide by the number of years. For +10%, −10% and +20% the average is 6.67%. To see the steady yearly rate between the first and last year, use CAGR, which is 5.91% here.'],
 ];
 
 // Items 8-9 of the same review (approved December 15, 2026):

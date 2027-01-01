@@ -16,6 +16,9 @@ import {fixedProrationTools} from './fixedProrationTools.js';
 import {atmCrochetTools} from './atmCrochetTools.js';
 import {snowRemovalTools} from './snowRemovalTool.js';
 import {reviewCashForecast} from './cashForecastReview20270101.js';
+import {cateringFoodTools} from './cateringFoodTool.js';
+import {toolReviews20270102} from './toolReview20270102.js';
+import {toolLinks20270102} from './toolLinks20270102.js';
 import {lawnAreaTools} from './lawnAreaTool.js';
 import {benchmarkTools} from './benchmarkTool.js';
 import {mortgageTools} from './mortgageTool.js';
@@ -103,7 +106,7 @@ freeTools['discount-break-even-calculator']=reviewDiscount(freeTools['discount-b
 // Combined sprint Day 1 adds only two distinct deposit-rate owners.
 Object.assign(freeTools,depositTools,householdTools);
 export const beforePendingTools={...freeTools};
-Object.assign(freeTools,mortgageTools,marketplaceTools,sellerAssetTools,foodTruckTools,businessExpenseTools,fundingTools,yoyTools,profitTools,cleaningPriceTools,variableCostTools,nichePriceTools,sellerMakerTools,bidChartCateringTools,fixedProrationTools,atmCrochetTools,snowRemovalTools,lawnAreaTools,benchmarkTools);
+Object.assign(freeTools,mortgageTools,marketplaceTools,sellerAssetTools,foodTruckTools,businessExpenseTools,fundingTools,yoyTools,profitTools,cleaningPriceTools,variableCostTools,nichePriceTools,sellerMakerTools,bidChartCateringTools,fixedProrationTools,atmCrochetTools,snowRemovalTools,lawnAreaTools,cateringFoodTools,benchmarkTools);
 for (const slug of Object.keys(toolCtrTitles)) freeTools[slug]=reviewToolTitle(slug,freeTools[slug]);
 freeTools['paypal-fee-calculator']=reviewPayPalCtr(freeTools['paypal-fee-calculator']);
 freeTools['cash-flow-forecast-template']=reviewCashForecast(freeTools['cash-flow-forecast-template']);
@@ -125,6 +128,10 @@ for (const [slug, related] of Object.entries(authorityToolLinks)) freeTools[slug
 
 // January 1, 2027: links to the day 2 pages.
 for (const [slug, related] of Object.entries(toolLinks20270101)) freeTools[slug]=registerToolOriginal({...freeTools[slug],related:[...(freeTools[slug].related||[]),related]},freeTools[slug]);
+
+// January 2, 2027: plain answers on two calculators, and links to the day 3 pages.
+for (const [slug, review] of Object.entries(toolReviews20270102)) freeTools[slug]=review(freeTools[slug]);
+for (const [slug, related] of Object.entries(toolLinks20270102)) freeTools[slug]=registerToolOriginal({...freeTools[slug],related:[...(freeTools[slug].related||[]),related]},freeTools[slug]);
 
 // December 15, 2026: each calculator in the topic-image batch shows its own worked example as the featured image.
 for (const [slug, tool] of Object.entries(freeTools)) {

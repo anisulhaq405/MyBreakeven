@@ -38,6 +38,7 @@ const tools = {
   "/calculators/proration-calculator": "src/routes/ProfitToolRoute.jsx",
   "/calculators/atm-machine-profit-calculator": "src/routes/ProfitToolRoute.jsx",
   "/calculators/crochet-pricing-calculator": "src/routes/ProfitToolRoute.jsx",
+  "/calculators/catering-food-quantity-calculator": "src/routes/ProfitToolRoute.jsx",
   "/calculators/lawn-area-calculator": "src/routes/ProfitToolRoute.jsx",
   "/calculators/snow-removal-price-calculator": "src/routes/ProfitToolRoute.jsx",
   "/calculators/etsy-fee-calculator": "src/routes/MarketplaceToolRoute.jsx",

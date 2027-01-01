@@ -46,6 +46,13 @@ export default function YoyCalculator() {
         <li>Divide the change by last year's number.</li>
         <li>Multiply by 100 to get the percentage. A minus sign means the number went down.</li>
       </ol><p>Example: $9,000 last March and $10,800 this March. Change = $10,800 − $9,000 = $1,800. Growth = $1,800 ÷ $9,000 × 100 = <strong>20%</strong>.</p></section>
+      <section id="yoy-sales-growth"><h2>YoY sales growth formula</h2><p><strong>YoY sales growth (%) = (this year’s sales − last year’s sales) ÷ last year’s sales × 100.</strong></p><p>You can also do it in one step: this year ÷ last year − 1. With $92,000 and $80,000, that is 1.15 − 1 = 0.15, or 15%. Both ways give the same answer.</p><p>Need a sales target? Work backward. To grow $92,000 by 10% next year, multiply by 1.10. The target is $101,200.</p></section>
+      <section id="average-yoy-growth"><h2>How to find average year-over-year growth</h2><p>Find the growth of each year first. Then add the percentages and divide by the number of years.</p><div className="article-table-scroll"><table><caption>Example: sales over four years</caption><thead><tr><th scope="col">Year</th><th scope="col">Sales</th><th scope="col">YoY growth</th></tr></thead><tbody>
+        <tr><th scope="row">2023</th><td>$100,000</td><td>Start</td></tr>
+        <tr><th scope="row">2024</th><td>$110,000</td><td>+10%</td></tr>
+        <tr><th scope="row">2025</th><td>$99,000</td><td>−10%</td></tr>
+        <tr><th scope="row">2026</th><td>$118,800</td><td>+20%</td></tr>
+      </tbody></table></div><p>Average: (10 − 10 + 20) ÷ 3 = <strong>6.67%</strong> a year.</p><p>But $100,000 growing 6.67% a year for three years would be about $121,400, not $118,800. Ups and downs make the simple average too high. The compound rate (CAGR) fixes this: ($118,800 ÷ $100,000)<sup>1/3</sup> − 1 = <strong>5.91%</strong>. In Excel, type <code>=(118800/100000)^(1/3)-1</code>.</p><p>Use the average to describe a typical year. Use CAGR for a plan or a report.</p></section>
       <section><h2>Monthly YoY example</h2><div className="article-table-scroll"><table><caption>Fictional monthly revenue</caption><thead><tr><th scope="col">Month</th><th scope="col">2025</th><th scope="col">2026</th><th scope="col">YoY growth</th></tr></thead><tbody>
         <tr><th scope="row">January</th><td>$10,000</td><td>$11,500</td><td>+15%</td></tr>
         <tr><th scope="row">February</th><td>$12,000</td><td>$11,400</td><td>−5%</td></tr>

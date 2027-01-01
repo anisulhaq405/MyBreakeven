@@ -57,6 +57,8 @@ for (const name of ['janitorial-bid-calculator','break-even-chart-maker','food-t
 optimized.add('small-business-benchmark-calculator-20261228.webp');
 // December 27, 2026 fixed cost and proration calculators.
 for (const name of ['fixed-cost-calculator','proration-calculator']) optimized.add(`${name}-20261227.webp`);
+// January 2, 2027 pages.
+for (const name of ['catering-food-quantity-calculator','mobile-car-wash-prices','how-much-does-it-cost-to-start-a-coffee-stand']) optimized.add(`${name}-20270102.webp`);
 // January 1, 2027 pages.
 for (const name of ['how-much-do-atm-machines-make','vending-machine-profit-calculator','how-many-vending-machines-to-make-5000-a-month']) optimized.add(`${name}-20270102.webp`);
 for (const name of ['lawn-area-calculator','annual-net-cash-inflow']) optimized.add(`${name}-20270101.webp`);
