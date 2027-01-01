@@ -2,13 +2,14 @@ export const batchOneDate = '2026-12-04';
 export const batchOneResources = {
   'resources/business-expense-tracker-template': {
     title: 'Business Expense Tracker Template',
-    description: 'Download an Excel business expense tracker. Record supplier transactions, separate one-time purchases, and reconcile monthly spending with the bank.',
+    updated: '2027-01-01',
+    description: 'Free business expense spreadsheet for Excel. Record each payment, sort fixed, variable and one-time costs, and check the monthly total against your bank.',
     file: 'business-expense-tracker',
     answer: 'Record one line per cleared business payment or refund. Compare total signed payments to a matched bank export before using the monthly category totals.',
     example: 'The example has $1,200 rent, $300 software, $180 supplies, a $30 supplies refund and a $900 one-time equipment purchase. Total payments net of refunds are $2,550. The recurring spend subtotal is $1,650. With $2,550 entered from the bank, the reconciliation difference is $0.',
     steps: ['Enter a date, vendor, category, reference and signed amount per transaction. Enter refunds as negative amounts.', 'Mark each row Recurring or One-time. Use the same category names on the Summary sheet.', 'Enter the first day of the statement month and the matching bank total. Investigate unclassified amounts and reconciliation differences before closing the month.'],
     limits: 'A bank withdrawal can include tax, inventory, equipment, owner transfers or loan principal. Review its accounting classification before using the register as an income statement. Reconcile each bank account separately and avoid counting card settlement and the underlying card purchases together.',
-    links: [['Understand operating expense classification','/blogs/operating-expenses/'],['Plan future spend','/resources/small-business-budget-template/'],['Normalize recurring bills','/calculators/business-expense-calculator/']],
+    links: [['Understand operating expense classification','/blogs/operating-expenses/'],['Plan future spend','/resources/small-business-budget-template/'],['Normalize recurring bills','/calculators/business-expense-calculator/'],['Work out variable cost per unit or job','/calculators/variable-cost-calculator/']],
   },
   'resources/small-business-budget-template': {
     title: 'Small Business Budget Template',

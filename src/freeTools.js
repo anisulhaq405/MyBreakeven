@@ -15,6 +15,8 @@ import {bidChartCateringTools} from './bidChartCateringTools.js';
 import {fixedProrationTools} from './fixedProrationTools.js';
 import {atmCrochetTools} from './atmCrochetTools.js';
 import {snowRemovalTools} from './snowRemovalTool.js';
+import {reviewCashForecast} from './cashForecastReview20270101.js';
+import {lawnAreaTools} from './lawnAreaTool.js';
 import {benchmarkTools} from './benchmarkTool.js';
 import {mortgageTools} from './mortgageTool.js';
 import {householdTools} from './householdTools.js';
@@ -100,9 +102,10 @@ freeTools['discount-break-even-calculator']=reviewDiscount(freeTools['discount-b
 // Combined sprint Day 1 adds only two distinct deposit-rate owners.
 Object.assign(freeTools,depositTools,householdTools);
 export const beforePendingTools={...freeTools};
-Object.assign(freeTools,mortgageTools,marketplaceTools,sellerAssetTools,foodTruckTools,businessExpenseTools,fundingTools,yoyTools,profitTools,cleaningPriceTools,variableCostTools,nichePriceTools,sellerMakerTools,bidChartCateringTools,fixedProrationTools,atmCrochetTools,snowRemovalTools,benchmarkTools);
+Object.assign(freeTools,mortgageTools,marketplaceTools,sellerAssetTools,foodTruckTools,businessExpenseTools,fundingTools,yoyTools,profitTools,cleaningPriceTools,variableCostTools,nichePriceTools,sellerMakerTools,bidChartCateringTools,fixedProrationTools,atmCrochetTools,snowRemovalTools,lawnAreaTools,benchmarkTools);
 for (const slug of Object.keys(toolCtrTitles)) freeTools[slug]=reviewToolTitle(slug,freeTools[slug]);
 freeTools['paypal-fee-calculator']=reviewPayPalCtr(freeTools['paypal-fee-calculator']);
+freeTools['cash-flow-forecast-template']=reviewCashForecast(freeTools['cash-flow-forecast-template']);
 for (const slug of [...Object.keys(semrushBatch2Tools), ...Object.keys(semrushBatch3Tools)]) freeTools[slug]=applySemrushBatch2Tool(slug,freeTools[slug]);
 // December 15, 2026: Search Console weak-page review (business loan, financial ratios, YoY).
 for (const slug of Object.keys(gscWeakTools)) freeTools[slug]=applyGscWeakTool(slug,freeTools[slug]);

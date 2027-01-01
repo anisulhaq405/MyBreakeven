@@ -138,7 +138,7 @@ for (const [route, [title, originalDescription, heading, privatePage = false]] o
     if (resourceFaq.length) pageSchema["@graph"].push({
       "@type":"FAQPage", mainEntity:resourceFaq.map(([q,a])=>({"@type":"Question",name:q,acceptedAnswer:{"@type":"Answer",text:a}})),
     });
-    if (resourceDepth[route]) page.dateModified = resourceDepthDate;
+    if (resourceDepth[route]) page.dateModified = batchOneResources[route]?.updated || resourceDepthDate;
     page.publisher = { "@id": "https://mybreakeven.com/#organization" };
     pageSchema["@graph"].push({ "@type": "BreadcrumbList", itemListElement: [
       { "@type": "ListItem", position: 1, name: "Home", item: "https://mybreakeven.com/" },
@@ -433,7 +433,7 @@ for (const route of Object.keys(authorityPages)) articleModified.set(`https://my
 for (const industry of ["restaurant", "cleaning", "ecommerce", "agency", "salon", "photography", "mobile-detailing", "landscaping"]) articleModified.set(`https://mybreakeven.com/guides/${industry}-business/`, "2026-10-14");
 articleModified.set(`https://mybreakeven.com/${founderCaseRoute}/`,founderCaseDate);
 for(const [route,date] of Object.entries(authorityReviewDates))articleModified.set(`https://mybreakeven.com/${route}/`,date);
-for(const route of Object.keys(resourceDepth))articleModified.set(`https://mybreakeven.com/${route}/`,resourceDepthDate);
+for(const route of Object.keys(resourceDepth))articleModified.set(`https://mybreakeven.com/${route}/`,batchOneResources[route]?.updated || resourceDepthDate);
 // The cluster gained a substantive founder-evidence section; the calculator only gained navigation.
 articleModified.set('https://mybreakeven.com/guides/ecommerce-business/',founderCaseDate);
 articleModified.set('https://mybreakeven.com/calculators/ecommerce-break-even-calculator/', '2026-11-12');

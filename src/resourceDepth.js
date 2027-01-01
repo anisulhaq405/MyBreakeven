@@ -65,6 +65,23 @@ export const resourceDepth = {
         'Recurring spend is the base your monthly prices must cover. In the example, $1,650 recurs. If every recurring item is billed monthly, that is about $19,800 a year. Check the billing frequency first, because an annual software plan entered once would make this projection wrong.',
         'One-time spend needs a decision about classification. The $900 equipment purchase is cash spent in January, but your accountant may record it as an asset and expense it over several years as depreciation. Keep it visible in the tracker and do not add it to the recurring base.',
       ] },
+      { h2: 'Fixed and variable expenses: how to tell them apart', paras: [
+        'A variable expense is a cost that goes up when you sell more and down when you sell less, such as materials, packaging and card fees. A fixed expense stays about the same each month, such as rent and software.',
+        'Recurring does not mean fixed. You may buy packaging every month, but the amount follows your sales, so it is variable.',
+      ], table: { caption: 'The January example, sorted by how each cost behaves', head: ['Expense', 'Type', 'Why', 'Amount'], rows: [
+        ['Rent', 'Fixed', 'Same bill in a slow or busy month', '$1,200'],
+        ['Software', 'Fixed', 'Same plan price each month', '$300'],
+        ['Supplies', 'Variable', 'More jobs use more supplies', '$150'],
+        ['Equipment', 'One-time', 'Bought once, used for years', '$900'],
+      ] } },
+      { h2: 'How to calculate variable expenses', list: [
+        'Filter the Transactions sheet to one month and add up the costs that follow sales. In the example that is $150 of supplies.',
+        'Divide by the jobs or items you sold. With 60 jobs, $150 ÷ 60 = $2.50 a job.',
+        'Use it to plan. If you expect 90 jobs next month, set aside 90 × $2.50 = $225.',
+        'Some bills are mixed. A $60 phone plan with $15 of extra use is $60 fixed and $15 variable.',
+      ], after: [
+        'To see what your variable costs do to profit, put the cost per job into the variable cost calculator linked at the end of this page.',
+      ] },
       { h2: 'Use it as an expense report or an income and expense sheet', paras: [
         'Expense report: filter the Transactions sheet to one month, one project or one employee, then print that view with the Summary sheet. Keep the reference column matched to each receipt so the report can be checked.',
         'Income and expense sheet: add your sales deposits on a separate sheet with the same date and reference columns. Sales minus net payments for the month shows the cash the business kept. It is not profit, because unpaid bills and depreciation are not included.',
@@ -77,6 +94,8 @@ export const resourceDepth = {
       ] },
     ],
     faq: [
+      ['What is a variable expense?', 'A cost that changes with how much you sell or make. Materials, packaging, delivery and card fees are common ones. Rent is not, because it stays the same when sales change.'],
+      ['Can I open this spreadsheet in Google Sheets?', 'Yes. Upload the .xlsx file to Google Drive and open it with Google Sheets. Check that the dates still show as dates and that the Summary totals match the example before you enter your own data.'],
       ['How often should I update an expense tracker?', 'Weekly is practical for most small businesses. At month end, enter the bank total for the month and clear any reconciliation difference before closing.'],
       ['Why are refunds entered as negative amounts?', 'A refund reduces what you actually spent. Entering it as a negative amount in the original category nets it against the purchase, as the $30 supplies refund does in the example.'],
       ['Is this the same as an income statement?', 'No. It records cash payments. An income statement also includes sales, unpaid costs that were incurred, and depreciation instead of the full equipment payment.'],

@@ -4,6 +4,7 @@ const loaders = {
   'whatnot-seller-fees': () => import('./WhatnotFeeWidget.jsx'),
   'profitability-index': () => import('./ProfitabilityIndexWidget.jsx'),
   'cash-flow-to-stockholders-and-creditors': () => import('./CashIdentityWidget.jsx'),
+  'annual-net-cash-inflow': () => import('./CashInflowWidget.jsx'),
 };
 const loaded = new Map();
 
