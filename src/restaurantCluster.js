@@ -19,6 +19,7 @@ export const restaurantClusters = [
       "how-to-start-coffee-shop",
       "coffee-shop-business-plan",
       "cafe-opening-costs",
+      "how-much-does-it-cost-to-start-a-coffee-stand",
       "coffee-shop-monthly-expenses",
       "coffee-shop-drink-contribution-margin",
       "how-much-do-coffee-shop-owners-make"

@@ -47,7 +47,7 @@ describe('December 15, 2026 Search Console weak-page review', () => {
     expect(calculateYoy('9200', '9800').growth.toFixed(2)).toBe('6.52');
     expect(calculateYoy('8200', '7600').growth.toFixed(2)).toBe('-7.32');
     expect(calculateYoy('7600', '8200').growth.toFixed(2)).toBe('7.89');
-    expect(freeTools['year-over-year-growth-calculator'].faq.slice(-2)).toEqual(yoyExtraFaq);
+    expect(freeTools['year-over-year-growth-calculator'].faq.slice(-4)).toEqual(yoyExtraFaq);
   });
 
   it('gives the market research guide an answer, market share and free sources', () => {

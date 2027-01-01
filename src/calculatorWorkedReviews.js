@@ -13,7 +13,7 @@ export const calculatorWorkedReviews = {
   },
   'calculators/future-value-calculator': {
     heading: 'Compare lump-sum growth and monthly deposit timing',
-    description: 'Calculate future value with compound growth and recurring deposits. Compare start versus end-of-month timing and see how much comes from your contributions.',
+    description: 'Free future value calculator with monthly or yearly contributions. See a chart of what $1,000 grows to, and how to add up cash flows that change each year.',
     answer: 'Future value combines the growth of your opening balance with the growth of each later deposit. A deposit made at the beginning of a period earns one more period of growth than the same deposit made at the end.',
     steps: [
       'At 6% nominal compounded monthly, the monthly rate is 0.5%. An opening $1,000 grows to $1,000 × 1.005¹² = $1,061.68 after a year.',

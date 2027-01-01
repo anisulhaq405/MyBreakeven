@@ -10,6 +10,7 @@ import {blogPosts,blogPostMap} from './testSupport/day7HistoricalView.js';
 import {november10RecoverySlugs,applyNovember10PositionRecovery} from './content/blogs/november10PositionRecovery.js';
 import BlogArticle from './BlogArticle.jsx';
 import {semrushN1GuideSlugs} from './content/blogs/semrushN1Guides20261211.js';
+import {dayThreeGuideSlugs20270102} from './content/blogs/dayThreeGuides20270102.js';
 import {dayTwoGuideSlugs20270101} from './content/blogs/dayTwoGuides20270101.js';
 import {dayOneGuideSlugs20261231} from './content/blogs/dayOneGuides20261231.js';
 import {blogGuideSlugs20261230} from './content/blogs/blogGuides20261230.js';
@@ -36,7 +37,7 @@ const p=blogPostMap[b.slug];expect(p.published,b.slug).toBe(b.published);expect(
  });
  it('renders one H1, unique anchors and valid internal destinations for every revised owner',()=>{
   for(const slug of november10RecoverySlugs){const p=blogPostMap[slug];const html=renderToStaticMarkup(<BlogArticle slug={slug} initialArticle={p}/>);expect((html.match(/<h1\b/g)||[]).length).toBe(1);const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);expect(new Set(ids).size,slug).toBe(ids.length);
-   for(const [,href] of html.matchAll(/href="(\/[^"#?]*)(?:[?#][^"]*)?"/g)){if(href.startsWith('/blogs/')&&href!='/blogs/')expect(blogPostMap[href.split('/')[2]]||([...semrushN1GuideSlugs,...semrushN2GuideSlugs,...nicheGuideSlugs20261220,...excelGuideSlugs20261222,...blogGuideSlugs20261230,...dayOneGuideSlugs20261231,...dayTwoGuideSlugs20270101].includes(href.split('/')[2])||undefined),href).toBeDefined();if(href.startsWith('/calculators/')&&href!='/calculators/')expect(calculatorSlugs.has(href.split('/')[2]),href).toBe(true);if(href.startsWith('/downloads/'))expect(existsSync('public'+href),href).toBe(true);}
+   for(const [,href] of html.matchAll(/href="(\/[^"#?]*)(?:[?#][^"]*)?"/g)){if(href.startsWith('/blogs/')&&href!='/blogs/')expect(blogPostMap[href.split('/')[2]]||([...semrushN1GuideSlugs,...semrushN2GuideSlugs,...nicheGuideSlugs20261220,...excelGuideSlugs20261222,...blogGuideSlugs20261230,...dayOneGuideSlugs20261231,...dayTwoGuideSlugs20270101,...dayThreeGuideSlugs20270102].includes(href.split('/')[2])||undefined),href).toBeDefined();if(href.startsWith('/calculators/')&&href!='/calculators/')expect(calculatorSlugs.has(href.split('/')[2]),href).toBe(true);if(href.startsWith('/downloads/'))expect(existsSync('public'+href),href).toBe(true);}
   }
  });
  it('reconciles independent worked examples without altering calculator formulas',()=>{

@@ -22,6 +22,7 @@ import {gscFastRankGuideReview, gscFastRankLinkFixes} from './gscFastRank2026122
 import {authorityLinkFixes} from './authorityLinks20261228.js';
 import {benchmarkLinkFixes} from './benchmarkLinks20261228.js';
 import {gscOpportunityLinkFixes} from './gscOpportunities20261229.js';
+import {blogReview20270102, blogReviewLinkFixes20270102} from './blogReview20270102.js';
 import {blogReviewLinkFixes20270101} from './blogReview20270101.js';
 import {blogReview20261231, blogReviewLinkFixes20261231} from './blogReview20261231.js';
 import {blogReview20261230, blogReviewLinkFixes20261230} from './blogReview20261230.js';
@@ -176,7 +177,7 @@ export const ctrReview = {
 
 // December 11, 2026: Semrush keyword review, batch 2. Merged into any earlier review of the same
 // guide so earlier titles, answer boxes and FAQ additions are kept.
-for (const [slug, update] of [...Object.entries(semrushBatch2Review), ...Object.entries(semrushBatch3Review), ...Object.entries(semrushBatch4Review), ...Object.entries(semrushN4Review), ...Object.entries(gscWeakPagesGuideReview), ...Object.entries(untouchedPagesGuideReview), ...Object.entries(oldPagesGuideReview), ...Object.entries(malaysiaCaseStudyReview), ...Object.entries(ratioGuideMergeReview), ...Object.entries(gscFastRankGuideReview), ...Object.entries(blogReview20261230), ...Object.entries(blogReview20261231)]) {
+for (const [slug, update] of [...Object.entries(semrushBatch2Review), ...Object.entries(semrushBatch3Review), ...Object.entries(semrushBatch4Review), ...Object.entries(semrushN4Review), ...Object.entries(gscWeakPagesGuideReview), ...Object.entries(untouchedPagesGuideReview), ...Object.entries(oldPagesGuideReview), ...Object.entries(malaysiaCaseStudyReview), ...Object.entries(ratioGuideMergeReview), ...Object.entries(gscFastRankGuideReview), ...Object.entries(blogReview20261230), ...Object.entries(blogReview20261231), ...Object.entries(blogReview20270102)]) {
   const earlier = ctrReview[slug] || {};
   const faqAdd = [...(earlier.faqAdd || []), ...(update.faqAdd || [])];
   ctrReview[slug] = {...earlier, ...update, ...(faqAdd.length ? {faqAdd} : {})};
@@ -240,7 +241,7 @@ export const ctrLinkFixes = {
 };
 
 // December 10, 2026 on-page review: plain-language headings, added after any earlier fixes.
-for (const [slug, fixes] of [...Object.entries(onPageHeadingFixes), ...Object.entries(industrySourceFixes), ...Object.entries(semrushBatch1LinkFixes), ...Object.entries(semrushBatch2LinkFixes), ...Object.entries(semrushBatch3LinkFixes), ...Object.entries(semrushN1LinkFixes), ...Object.entries(semrushBatch4LinkFixes), ...Object.entries(semrushN2LinkFixes), ...Object.entries(semrushN3LinkFixes), ...Object.entries(semrushN4LinkFixes), ...Object.entries(gscWeakPagesGuideLinkFixes), ...Object.entries(gscInternalLinkFixes), ...Object.entries(untouchedPagesGuideLinkFixes), ...Object.entries(oldPagesGuideLinkFixes), ...Object.entries(malaysiaCaseStudyLinkFixes), ...Object.entries(ratioGuideMergeLinkFixes), ...Object.entries(nichePagesLinkFixes), ...Object.entries(gscFastRankLinkFixes), ...Object.entries(authorityLinkFixes), ...Object.entries(benchmarkLinkFixes), ...Object.entries(gscOpportunityLinkFixes), ...Object.entries(blogReviewLinkFixes20261230), ...Object.entries(blogReviewLinkFixes20261231), ...Object.entries(blogReviewLinkFixes20270101)]) ctrLinkFixes[slug] = [...(ctrLinkFixes[slug] || []), ...fixes];
+for (const [slug, fixes] of [...Object.entries(onPageHeadingFixes), ...Object.entries(industrySourceFixes), ...Object.entries(semrushBatch1LinkFixes), ...Object.entries(semrushBatch2LinkFixes), ...Object.entries(semrushBatch3LinkFixes), ...Object.entries(semrushN1LinkFixes), ...Object.entries(semrushBatch4LinkFixes), ...Object.entries(semrushN2LinkFixes), ...Object.entries(semrushN3LinkFixes), ...Object.entries(semrushN4LinkFixes), ...Object.entries(gscWeakPagesGuideLinkFixes), ...Object.entries(gscInternalLinkFixes), ...Object.entries(untouchedPagesGuideLinkFixes), ...Object.entries(oldPagesGuideLinkFixes), ...Object.entries(malaysiaCaseStudyLinkFixes), ...Object.entries(ratioGuideMergeLinkFixes), ...Object.entries(nichePagesLinkFixes), ...Object.entries(gscFastRankLinkFixes), ...Object.entries(authorityLinkFixes), ...Object.entries(benchmarkLinkFixes), ...Object.entries(gscOpportunityLinkFixes), ...Object.entries(blogReviewLinkFixes20261230), ...Object.entries(blogReviewLinkFixes20261231), ...Object.entries(blogReviewLinkFixes20270101), ...Object.entries(blogReviewLinkFixes20270102)]) ctrLinkFixes[slug] = [...(ctrLinkFixes[slug] || []), ...fixes];
 
 export function applyCtrReview(post) {
   const reviewed = removeInternalNotes(applyReviewFields(post));
@@ -254,8 +255,9 @@ function applyReviewFields(post) {
   const sourceAppend = industrySourceAppends[post.slug];
   const topicImage = topicFeatureImageFor(`blogs/${post.slug}`);
   if (!review && !linkFixes && !sourceAppend && !topicImage) return post;
-  const {faqAdd, ...fields} = review || {};
+  const {faqAdd, sectionLinksAdd, ...fields} = review || {};
   const reviewed = {...post, ...fields};
+  if (sectionLinksAdd) reviewed.sectionLinks = [...sectionLinksAdd, ...(post.sectionLinks || [])];
   if (faqAdd) reviewed.faq = [...(post.faq || []), ...faqAdd];
   for (const [from, to] of linkFixes || []) {
     if (!reviewed.html?.includes(from)) throw new Error(`Link fix not found in ${post.slug}`);

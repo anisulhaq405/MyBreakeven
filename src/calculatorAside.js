@@ -69,4 +69,5 @@ export const calculatorAside = {
   'crochet-pricing-calculator': at('right'),
   'snow-removal-price-calculator': at('right'),
   'lawn-area-calculator': at('right'),
+  'catering-food-quantity-calculator': at('right'),
 };

@@ -14,6 +14,7 @@ import {sellerMakerCalculators, sellerMakerDefaults, sellerMakerInputs, sellerMa
 import {bidChartCateringCalculators, bidChartCateringDefaults, bidChartCateringInputs, bidChartCateringPanelTitles, bidChartCateringResults} from './bidChartCateringViews.jsx';
 import {fixedProrationCalculators, fixedProrationDefaults, fixedProrationInputs, fixedProrationPanelTitles, fixedProrationResults} from './fixedProrationViews.jsx';
 import {snowCalculators, snowDefaults, snowInputs, snowPanelTitles, snowResults} from './snowRemovalViews.jsx';
+import {cateringFoodCalculators, cateringFoodDefaults, cateringFoodInputs, cateringFoodPanelTitles, cateringFoodResults} from './cateringFoodViews.jsx';
 import {lawnAreaCalculators, lawnAreaDefaults, lawnAreaInputs, lawnAreaPanelTitles, lawnAreaResults} from './lawnAreaViews.jsx';
 import {atmCrochetCalculators, atmCrochetDefaults, atmCrochetInputs, atmCrochetPanelTitles, atmCrochetResults} from './atmCrochetViews.jsx';
 
@@ -45,10 +46,11 @@ export const profitToolDefaults = {
   ...atmCrochetDefaults,
   ...snowDefaults,
   ...lawnAreaDefaults,
+  ...cateringFoodDefaults,
 };
 
 const usdMoney = money;
-const calculators = {contribution:contributionMargin, markup:markupMargin, codb:photographyCodb, tiktok:tiktokShop, shopify:shopifyProfit, salesMix, payback:paybackPeriod, carpet:carpetCleaningPrice, cleaningQuote, variableCost, ...nicheCalculators, ...sellerMakerCalculators, ...bidChartCateringCalculators, ...fixedProrationCalculators, ...atmCrochetCalculators, ...snowCalculators, ...lawnAreaCalculators};
+const calculators = {contribution:contributionMargin, markup:markupMargin, codb:photographyCodb, tiktok:tiktokShop, shopify:shopifyProfit, salesMix, payback:paybackPeriod, carpet:carpetCleaningPrice, cleaningQuote, variableCost, ...nicheCalculators, ...sellerMakerCalculators, ...bidChartCateringCalculators, ...fixedProrationCalculators, ...atmCrochetCalculators, ...snowCalculators, ...lawnAreaCalculators, ...cateringFoodCalculators};
 const panelTitles = {
   contribution:['Your product','Contribution margin'], markup:['Your cost and price','Price, markup and margin'],
   codb:['Your yearly numbers','Your cost of doing business'], tiktok:['Your TikTok Shop order','Fees and profit per order'],
@@ -63,6 +65,7 @@ const panelTitles = {
   ...atmCrochetPanelTitles,
   ...snowPanelTitles,
   ...lawnAreaPanelTitles,
+  ...cateringFoodPanelTitles,
 };
 export const tiktokUkDefaults = {region:'uk', price:'30', shipping:'0', discount:'0', referralRate:'9', affiliateRate:'15', vatRate:'20', itemCost:'9', label:'4', packaging:'1', other:'0', goal:'10'};
 export const officeQuoteDefaults = {property:'office', sqft:'5000', sqftPerHour:'2000', cleaners:'1', laborRate:'25', supplies:'10', travel:'10', overhead:'30', margin:'25', addOns:'0', visits:'4'};
@@ -470,8 +473,8 @@ function VariableCostResults({r}) {
   </>;
 }
 
-const inputs = {contribution:ContributionInputs, markup:MarkupInputs, codb:CodbInputs, tiktok:TiktokInputs, shopify:ShopifyInputs, carpet:CarpetInputs, variableCost:VariableCostInputs, ...nicheInputs, ...sellerMakerInputs, ...bidChartCateringInputs, ...fixedProrationInputs, ...atmCrochetInputs, ...snowInputs, ...lawnAreaInputs};
-const results = {contribution:ContributionResults, markup:MarkupResults, codb:CodbResults, tiktok:TiktokResults, shopify:ShopifyResults, salesMix:SalesMixResults, payback:PaybackResults, carpet:CarpetResults, cleaningQuote:CleaningQuoteResults, variableCost:VariableCostResults, ...nicheResults, ...sellerMakerResults, ...bidChartCateringResults, ...fixedProrationResults, ...atmCrochetResults, ...snowResults, ...lawnAreaResults};
+const inputs = {contribution:ContributionInputs, markup:MarkupInputs, codb:CodbInputs, tiktok:TiktokInputs, shopify:ShopifyInputs, carpet:CarpetInputs, variableCost:VariableCostInputs, ...nicheInputs, ...sellerMakerInputs, ...bidChartCateringInputs, ...fixedProrationInputs, ...atmCrochetInputs, ...snowInputs, ...lawnAreaInputs, ...cateringFoodInputs};
+const results = {contribution:ContributionResults, markup:MarkupResults, codb:CodbResults, tiktok:TiktokResults, shopify:ShopifyResults, salesMix:SalesMixResults, payback:PaybackResults, carpet:CarpetResults, cleaningQuote:CleaningQuoteResults, variableCost:VariableCostResults, ...nicheResults, ...sellerMakerResults, ...bidChartCateringResults, ...fixedProrationResults, ...atmCrochetResults, ...snowResults, ...lawnAreaResults, ...cateringFoodResults};
 
 // A kit brings its own form, engine and results, for a tool with data that other calculators should not load.
 export default function ProfitToolCalculator({tool, slug, kit}) {
